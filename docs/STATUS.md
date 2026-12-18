@@ -1,6 +1,6 @@
 # 项目交接
 
-**2026-12-18 · Phase 0.5 工程规范建设 · 复核后补充统一编号和版本管理，待用户验收**
+**2026-12-18 · Phase 0.5 已通过验收并归档 · 当前讨论 Agentic RAG 项目定位与整体架构**
 
 | 恢复项 | 当前记录 |
 |---|---|
@@ -8,9 +8,10 @@
 | GitHub 基线 | [InsistedG/Agentic_Rag](https://github.com/InsistedG/Agentic_Rag) 的 `main` 独立起始，使用当前检出的分支与 HEAD 核实版本。禁止推送或合并含旧配置的历史 |
 | 复核补充 | 用户要求后续业务开发采用 [统一编号](engineering/identifiers.md) 并纳入 Git 版本管理。当前流程场景、任务和复核项的对应关系见阶段记录第 5 节 |
 | 实施依据 | 用户批准独立完成八项工程规范建设，范围见 [阶段记录](reviews/phase-0.5.md) |
-| 活动变更 | `establish-engineering-workflow` · [提案](../openspec/changes/establish-engineering-workflow/proposal.md) · [流程规格](../openspec/changes/establish-engineering-workflow/specs/phase-governance/spec.md) · [设计](../openspec/changes/establish-engineering-workflow/design.md) · [任务](../openspec/changes/establish-engineering-workflow/tasks.md) |
-| 上次停止点 | 已提交阶段验收材料，未归档。尚无已接受的业务架构 ADR。Phase 1 未授权 |
-| 下一步 | 等待用户验收或指出需调整的项。通过后仅完成本阶段合并、归档与交接。技术方案仍需另行讨论 |
+| 生效规格 | [阶段治理](../openspec/specs/phase-governance/spec.md) · [验收决定及验证证据](reviews/phase-0.5.md) |
+| 已归档 | [提案](../openspec/changes/archive/2026-12-18-establish-engineering-workflow/proposal.md) · [增量规格](../openspec/changes/archive/2026-12-18-establish-engineering-workflow/specs/phase-governance/spec.md) · [设计](../openspec/changes/archive/2026-12-18-establish-engineering-workflow/design.md) · [任务](../openspec/changes/archive/2026-12-18-establish-engineering-workflow/tasks.md) |
+| 当前边界 | 无活动变更。用户已授权讨论项目定位和整体技术架构。尚无已接受的业务 ADR，Phase 1 未获实施授权 |
+| 下一步 | 用实际产品问题确认首要用户、正确行为和成功指标，再比较方案。讨论结果经用户确认后再形成相应规格和启动材料 |
 
 ## 换会话时
 

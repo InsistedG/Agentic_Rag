@@ -1,6 +1,6 @@
 # Phase 0.5 · 工程规范建设验收单
 
-**2026-12-15　实施方自检完成，待用户验收。** 本阶段只改变工程协作方式。业务代码、测试、运行配置和历史方案均保留原状。未执行正式规格合并、归档、提交或下一阶段实施。
+**2026-12-18　Phase 0.5 正式验收通过。** 本页第 1 至 4 节保留 12 月 15 日的实施方自检记录。编号和版本管理的补充复核见第 5 节，最终决定和归档证据见第 6 节。
 
 ## 1. 启动依据与范围
 
@@ -23,7 +23,7 @@
 | 0.5.7 | 2.3 | [启动模板](start-template.md)、[验收模板](end-template.md)、本记录 | 两次用户决定分开记录。未预填用户验收结论 |
 | 0.5.8 | 2.4 | [状态与交接](../STATUS.md) | 可按文档恢复当前变更、核对工作树与待决事项，停止在验收节点 |
 
-变更名为 `establish-engineering-workflow`。其目录含 [元数据](../../openspec/changes/establish-engineering-workflow/.openspec.yaml)、[提案](../../openspec/changes/establish-engineering-workflow/proposal.md)、[设计](../../openspec/changes/establish-engineering-workflow/design.md)、[流程增量规格](../../openspec/changes/establish-engineering-workflow/specs/phase-governance/spec.md)、[任务清单](../../openspec/changes/establish-engineering-workflow/tasks.md)。另有官方初始化的 `openspec/specs/.gitkeep` 与 `openspec/changes/archive/.gitkeep`。共修改 1 个已有文件，新增 19 个文件，含两个目录占位文件。原 AGENTS.md 及 docs 目录在启动时即未被跟踪。
+变更名为 `establish-engineering-workflow`。归档保留 [元数据](../../openspec/changes/archive/2026-12-18-establish-engineering-workflow/.openspec.yaml)、[提案](../../openspec/changes/archive/2026-12-18-establish-engineering-workflow/proposal.md)、[设计](../../openspec/changes/archive/2026-12-18-establish-engineering-workflow/design.md)、[流程增量规格](../../openspec/changes/archive/2026-12-18-establish-engineering-workflow/specs/phase-governance/spec.md)、[任务清单](../../openspec/changes/archive/2026-12-18-establish-engineering-workflow/tasks.md)。另有官方初始化的 `openspec/specs/.gitkeep` 与 `openspec/changes/archive/.gitkeep`。首次交付共修改 1 个已有文件，新增 19 个文件，含两个目录占位文件。原 AGENTS.md 及 docs 目录在启动时即未被跟踪。
 
 ## 3. 验证证据
 
@@ -40,9 +40,9 @@
 
 保护范围为 `knowledge/`、`scripts/`、`docs/plans/`、原 Phase 0 报告、根 main.py、.gitignore、CLAUDE.md 和既有 .claude 设置的已跟踪及非忽略的未跟踪路径。不读取被忽略的密钥或整个虚拟环境。按路径排序，逐行组合文件摘要和相对路径，缺失文件记为 missing。汇总 SHA-256 为 `FB138A92C9C17442E66464FD0C188AC6BCAB32600232DD12303FBC10E815DD98`。
 
-### 可复查的交接演练
+### 归档前的交接演练
 
-从 [状态页](../STATUS.md) 核对基点和用户授权。按照 [文档导航](../README.md) 的 PowerShell 片段取得 `$os`，再执行以下只读命令。
+以下命令记录变更仍在活动目录时的演练。归档后复核请使用第 6 节的命令。
 
 ```powershell
 git status --short --branch
@@ -55,13 +55,13 @@ $change = 'establish-engineering-workflow'
 & $os list --specs
 ```
 
-演练中已观察到规划齐全时任务可为 0/8。本次实施任务现已完成 8/8，仍须检查真实验收记录。活动变更保留、正式规格尚空符合本阶段的停止条件。此处的 `instructions archive` 只读取指引。尚未实际执行归档或独立新会话接管。
+演练中观察到规划齐全时任务可为 0/8。实施任务全部完成时，活动变更仍保留，正式规格尚空。此处的 `instructions archive` 只读取指引。当时未执行归档或独立新会话接管。
 
 ## 4. 偏差、风险和回退
 
 - **工具边界**　只用官方 CLI、Markdown 和项目规则。CLI 检查结构，无法强制先写测试或验证用户身份与批准。当前依赖执行者遵守规则和用户复核。
 - **环境边界**　工具位于 npm 缓存。清理缓存或换机后按导航准备同版本。未修改全局工具配置或 Python 依赖。
-- **存量风险**　受跟踪的 CLAUDE.md 仍有旧凭证配置示例，本次未修改。若含有效凭证，应另行评估清理与轮换。工作树材料尚未提交，跨机器使用前需另行保存。
+- **存量风险**　原工作树受跟踪的 CLAUDE.md 仍有旧凭证配置示例，本次未修改。若含有效凭证，应另行评估清理与轮换。后续建立的 GitHub 基线排除了该文件和原仓库历史。
 - **回退**　先核对本清单与后续编辑，保留所有他人改动。仅撤回本阶段新增内容，逐段恢复必要的旧入口约定，禁止恢复明文凭证。若已有后续 Change，先评估其引用关系。
 
 ## 5. 编号与复核补充记录
@@ -77,9 +77,30 @@ $change = 'establish-engineering-workflow'
 | SPEC-002 | SC-005 | TASK-006 | TEST-005 | 核对混合题集 SHA-256、评测门槛和会话隔离说明，未运行模型评测 |
 | SPEC-002 | SC-006 | TASK-002、TASK-005 | TEST-006 | 执行 OpenSpec 严格校验、链接检查与离线回归，检查范围见第 3 节 |
 | SPEC-003 | SC-007 | TASK-008 | TEST-007 | 按交接页核对分支、工作树和授权，推演状态冲突时暂停的步骤，未制造真实冲突 |
-| SPEC-003 | SC-008 | TASK-007、TASK-008 | TEST-008 | 对照 CLI 和交接页，任务全部完成时仍保留活动变更并等待验收 |
-| SPEC-003 | SC-009 | TASK-007、TASK-008 | TEST-009 | 检查验收模板和归档指引，下一阶段需另行批准。正式归档尚待用户验收 |
+| SPEC-003 | SC-008 | TASK-007、TASK-008 | TEST-008 | 归档前核对 CLI 和交接页，8 项任务完成后仍保留活动变更，直至用户授权验收 |
+| SPEC-003 | SC-009 | TASK-007、TASK-008 | TEST-009 | 验收后复核正式规格、归档路径和交接页。只开始定位与架构讨论，Phase 1 未启动 |
 
 ## 6. 第二次审批
 
-**待用户决定。** 可通过、退回指定项或暂缓。验收通过后记录用户决定，复核增量合并与归档，更新状态和活动链接。Phase 1 仍需单独批准。
+**2026-12-18　通过。** 用户明确授权正式通过 Phase 0.5 并完成 OpenSpec 归档。验收范围为八项工程规范、统一编号与 Git 版本管理。核对版本为原始工作树的 `e88c35c` 和 [GitHub 基线](https://github.com/InsistedG/Agentic_Rag/commit/284d14e06fd5e30b38d58fc41bbda42599e411d6)，两份活动变更的 Git 目录对象一致。
+
+用户同时授权开始讨论 Agentic RAG 的项目定位和整体架构。业务方案、架构决策和 Phase 1 实施仍须另行确认。
+
+### 归档结果
+
+| 检查 | 2026-12-18 复核结果 |
+|---|---|
+| 合并和归档 | OpenSpec 2.4.1 已创建 [阶段治理正式规格](../../openspec/specs/phase-governance/spec.md)。[归档目录](../../openspec/changes/archive/2026-12-18-establish-engineering-workflow/) 的 5 个文件与归档前内容一致，当前没有活动变更 |
+| 规格和编号 | 除规格标题和用途外，3 条要求与 9 个场景的正文逐项一致。8 项任务与 9 个检查编号均能反查。正式规格和归档严格校验各通过 1 项，无失败 |
+| 交接 | 已更新状态页与路线图，检查两个工作树内的相对链接。原始工作树与 GitHub 基线独立维护，归档未合并旧历史 |
+| 离线回归 | 两个工作树分别按第 3 节所列查询回归范围运行，各通过相同的 10 项测试。复用同一 Python 环境，核对导入路径归属。未运行外部服务、模型评测或基准测试 |
+
+按 [文档导航](../README.md) 取得 `$os` 后，可在仓库根目录复查生效规格和归档状态。
+
+```powershell
+& $os list
+& $os list --specs
+& $os validate --all --strict --no-interactive
+& $os validate --archived --strict --no-interactive
+& $os show phase-governance --type spec
+```
