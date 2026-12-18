@@ -1,0 +1,34 @@
+schema: spec-driven
+
+context: |
+  Language: 简体中文
+  正文用简体中文，保留 OpenSpec 结构标题与 SHALL/MUST 等关键字。
+  Shopkeeper Brain 是存量 Python + FastAPI + LangGraph 项目。先读 AGENTS.md、
+  docs/STATUS.md 和相关工作树源码。以实际分支和未提交改动核实当前行为。
+  已验收行为查 openspec/specs/，阶段内变更查已批准的增量规格。
+  历史设计、审计建议、任务勾选及 CLI 完成状态均不授予执行或验收权限。
+  按 docs/engineering/identifiers.md 使用 PRD-NNN、ADR-NNN、SPEC-NNN、
+  SC-NNN、TASK-NNN、TEST-NNN。按类型独立递增，归档保留原编号。
+
+rules:
+  proposal:
+    - 明确业务场景、目标、非目标、影响范围、例外及对应阶段，引用相关 PRD 和 ADR。
+    - 既有缺陷与预期行为分开描述。涉及新边界时先列备选方案和待决策点。
+  specs:
+    - 在 Requirement 和 Scenario 标题中分别使用 SPEC-NNN 和 SC-NNN，注明验证方式，描述可观察的输入、输出、失败路径和兼容性。
+    - 区分固定断言与统计评测，不将未批准的建议当作现行契约。
+  design:
+    - 记录影响文件、依赖、风险、验证和回滚，跨阶段取舍引用 ADR。明确尚待确认的治理或业务边界。
+  tasks:
+    - 保留复选框和步骤序号，随后写 TASK-NNN、关联的 SC-NNN 和 TEST-NNN 及验证方法。新行为和缺陷修复记录 RED、GREEN、REFACTOR。
+    - 单列回归、文档同步与验收证据。涉及模型或检索质量时，先冻结对照条件和阈值。
+
+operations:
+  apply:
+    guidance:
+      - 先核验用户的阶段启动批准和对应范围。范围、契约、验收标准或架构变化时暂停受影响的任务并申请复审。
+      - 按 docs/engineering/tdd.md 逐项验证，未验证不得勾选。更新 docs/STATUS.md 后提交验收，停止等待。
+  archive:
+    guidance:
+      - 仅在用户明确验收该阶段后归档。检查规格合并和历史链接，重跑严格校验，更新 docs/STATUS.md。
+      - 验收通过不自动启动下一阶段。
