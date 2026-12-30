@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; style-src 'sha256-%%STYLE%%'; script-src 'sha256-%%TOKEN%%'">
+<title>证据能回答问题吗？ · 掌柜智库 16</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#172e31;--muted:#486666;--line:#d6e0df;--teal:#046953;--pale:#e6f5ee;--warn:#884215;--sand:#fff0d9;--bg:#f4f6f3}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.62 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main,header>div{width:min(1150px,94%);margin:auto}
+header{background:#133c3d;color:#fff}
+header>div,.row,.topline,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header>div{padding:13px 0;font-size:14px}
+.brand{letter-spacing:.09em;font-weight:650}
+header small{color:#d6e7e3}
+header b{color:#a5ecd4;margin-right:10px}
+main{padding:26px 0 42px}
+h1,h2,h3,p,blockquote{margin:0}
+h1{font-size:clamp(25px,3.2vw,36px);line-height:1.3;letter-spacing:-.03em;margin-bottom:6px}
+h2{font-size:19px}h3{font-size:16px}
+p,small,.muted,label{color:var(--muted)}
+small,.small,label{font-size:13px}
+code,.ref{font:13px/1.6 Consolas,monospace;overflow-wrap:anywhere}
+button,select{font:inherit;border:1px solid #afc3bf;color:var(--ink);background:#fff;border-radius:8px;padding:8px 11px;min-height:40px}
+button,select,summary{cursor:pointer}
+button:hover:not(:disabled),select:hover{border-color:var(--teal);background:#f1faf6}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #1978b3;outline-offset:3px}
+.statset{display:grid;grid-template-columns:repeat(5,1fr);margin:19px 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 0}
+.stat{padding:0 20px;display:grid;gap:1px}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat strong{font-size:26px;font-variant-numeric:tabular-nums;line-height:1.36}
+.stat:first-child strong,.good{color:var(--teal)}
+.negative{color:var(--warn)}
+.split{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px;align-items:start}
+.panel{border:1px solid var(--line);background:#fff;border-radius:14px;min-width:0}
+aside{padding:16px 11px 10px}
+aside>.row,.filters{padding:0 6px}
+.filters,.decisions,.controls,.details{display:grid;gap:10px}
+.filters{grid-template-columns:1.23fr 1fr;margin:12px 0}
+label{display:grid;gap:4px;min-width:0}
+select{width:100%;font-size:14px}
+#rowList{max-height:506px;overflow:auto;scrollbar-width:thin;padding:5px;display:grid;gap:6px}
+.entry{display:grid;text-align:left;gap:4px;border:1px solid transparent;border-bottom-color:var(--line);padding:10px;line-height:1.5}
+.entry[aria-pressed=true]{border-color:var(--teal);background:var(--pale)}
+.entry .row{font-size:13px}
+.tag{border-radius:6px;padding:2px 7px;background:#edf2f1;color:var(--muted);font-size:13px;font-weight:600}
+.tag.good{color:var(--teal);background:var(--pale)}
+.tag.negative{color:var(--warn);background:var(--sand)}
+article{padding:20px 22px}
+#record{display:grid;gap:13px}
+.bar{justify-content:start;gap:8px}
+#pair{margin-left:auto;font-size:13px}
+blockquote{border-left:3px solid #5c978a;background:#f5f8f7;padding:10px 14px;line-height:1.75;border-radius:0 8px 8px 0}
+blockquote small{display:block}
+.decisions{grid-template-columns:repeat(3,1fr)}
+.decisions>div{border:1px solid var(--line);border-radius:9px;display:grid;gap:3px;padding:9px 12px}
+.decisions strong{font-size:17px}
+#explain{color:var(--ink)}
+.details{gap:5px}
+.line{border-top:1px solid var(--line);padding:8px 0 0;color:var(--muted);font-size:14px}
+#sim{margin-top:16px;padding:14px 16px;background:#edf4f5;border-radius:11px}
+#reset{font-size:13px;min-height:36px;padding:5px 10px}
+.controls{grid-template-columns:1fr 1.2fr 1.3fr;margin:12px 0 10px}
+#result{font-size:15px;font-weight:600;color:#174c53;margin-bottom:4px}
+details{padding:15px 20px;margin-top:17px}
+summary{font-weight:650}
+#gates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin:14px 0}
+#gates .row{padding:6px 0;border-bottom:1px solid var(--line)}
+details p{margin:9px 0}
+footer{font-size:13px;color:var(--muted);padding-top:14px}
+[hidden]{display:none!important}
+@media(max-width:870px){
+.split{grid-template-columns:255px minmax(0,1fr);gap:12px}.stat{padding:0 12px}.stat strong{font-size:23px}
+article{padding:16px}.controls{grid-template-columns:1fr 1fr}.controls label:last-child{grid-column:1/-1}
+}
+@media(max-width:730px){
+body{font-size:14px}main{padding:19px 0}header>div{padding:10px 0;gap:2px 12px}
+.split{grid-template-columns:1fr}#rowList{max-height:164px}
+.statset{grid-template-columns:repeat(3,1fr);gap:12px 0;padding:11px 0;margin:14px 0}
+.stat{padding:0 10px}.stat:nth-child(4){border:none}.stat strong{font-size:21px}
+.stat small,.decisions small{font-size:12px}.stat:nth-child(5){grid-column:2/-1}
+aside{padding:12px 9px 7px}.filters{margin:6px 0}.entry{padding:6px 10px}
+h2{font-size:17px}.decisions{gap:5px}.decisions>div{padding:7px}.decisions strong{font-size:15px}
+#sim{padding:12px}.controls{gap:8px}select{padding:7px 6px}
+#gates{grid-template-columns:1fr}.bar{gap:4px}#pair{margin:0 0 0 auto}
+}
+</style>
+</head>
+<body>
+<header><div><span class="brand"><b>掌柜智库</b>手册复核</span><small>PHASE 16　/　离线诊断</small></div></header>
+<main>
+<h1>证据能回答问题吗？</h1>
+<p>同一组手册原文和模型标签，比较两版规则的判断。这里的 48 问来自已见合成样例，无法代表真实问答准确率。</p>
+<div class="statset" id="metric"></div>
+<div class="split">
+<aside class="panel">
+<div class="row"><h2>逐问核对</h2><small id="count" aria-live="polite"></small></div>
+<div class="filters">
+<label for="issue">结果<select id="issue"><option value="focus">改对与未解决</option><option value="gain">仅改对</option><option value="error">仅未解决</option><option value="steady">一直正确</option><option value="all">全部结果</option></select></label>
+<label for="group">问题类型<select id="group"><option value="all">全部类型</option></select></label>
+</div>
+<div id="rowList" aria-label="问题列表"></div>
+</aside>
+<article class="panel" id="detail">
+<div id="record" aria-live="polite">
+<div class="bar"><span class="ref" id="ref"></span><span class="tag" id="badge"></span><button id="pair" type="button">查看配对问法</button></div>
+<h2 id="question"></h2>
+<blockquote id="lines"></blockquote>
+<div class="decisions">
+<div><small>参考结论</small><strong id="target"></strong></div>
+<div><small>历史实测 · 15</small><strong id="before"></strong></div>
+<div><small>离线回放 · 16</small><strong id="after"></strong></div>
+</div>
+<p id="explain"></p>
+<div class="details" id="checks"></div>
+</div>
+<section id="sim" aria-labelledby="simTitle">
+<div class="row"><h3 id="simTitle">改票模拟</h3><button id="reset" type="button">恢复记录</button></div>
+<p class="small">仅替换所选一句的标签，初选方向作用于整组原文。切换句子会还原标签。模拟不改成绩。</p>
+<div class="controls">
+<label for="focusLine">替换哪一句<select id="focusLine"></select></label>
+<label for="prior">初选方向<select id="prior"><option value="supports">正向证据</option><option value="refutes">反向证据</option></select></label>
+<label for="vote">模型标签<select id="vote"></select></label>
+</div>
+<div id="result" aria-live="polite"></div>
+<p id="hint" class="small"></p>
+</section>
+</article>
+</div>
+<details class="panel">
+<summary id="conclusion">外验条件与复算依据</summary>
+<div id="gates"></div>
+<p>历史实测取自 Phase 15 首批的 48 次模型复核，仅计原始记录。Phase 16 复用相同输入与标签，逐项核对请求结构。模拟结果由新旧版复核器提前算出，全程离线。</p>
+<p>每对两问全部正确才计作整对通过。误拒指原本可下结论却被拒绝。冲突若只给出一方，视为单边采信。通过这些条件仅可申请外验，默认问答不变。</p>
+<small>原始批次 SHA-256</small><br><code id="original"></code><br>
+<small>回放记录 SHA-256</small><br><code id="hash"></code>
+</details>
+<footer>本机离线文件　·　无新增模型请求　·　不写入聊天与记忆</footer>
+</main>
+<script id="data" type="application/json">%%DATA%%</script>
+<script>%%SCRIPT%%</script>
+</body>
+</html>

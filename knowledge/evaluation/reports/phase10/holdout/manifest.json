@@ -1,0 +1,10 @@
+{
+  "start": "2026-12-28T12:43:44.649195+00:00",
+  "model": "deepseek-flash",
+  "stage": "holdout",
+  "cases": "00a345a000f7911ad2547cfaacc6de696b13a986854f413f21d69bc4db8fc85d",
+  "corpus": "de17377badc7f96a1519be1a0a5d92af14682591aadc12758688b4b8ea441934",
+  "ownership": "b327e073bf5ec212bade5818f9c09ae2ce13caa4b3a394c0853919b2e3e769e8",
+  "end": "2026-12-28T12:47:32.842881+00:00",
+  "complete": true
+}

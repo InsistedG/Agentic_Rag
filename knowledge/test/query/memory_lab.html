@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="same-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<title>掌柜智库 · 设备记忆实验室</title>
+<style>
+:root {
+  color-scheme:light; --ink:#182f29; --muted:#587068; --line:#dbe6e0;
+  --green:#08634d; --tint:#e4f5ec; --paper:#f5f8f6; --amber:#9a5714;
+  color:var(--ink); background:white;
+  font:15px/1.6 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;
+}
+* {box-sizing:border-box}
+body,h1,h2,h3,p,ol {margin:0}
+body {height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+button,input,textarea {color:inherit;font:inherit}
+button {border:none;background:none;cursor:pointer;padding:0;border-radius:10px;transition:background .15s,border-color .15s}
+button:disabled {opacity:.5;cursor:default}
+button:not(:disabled):active {transform:translateY(1px)}
+:focus-visible {outline:3px solid #42ad91;outline-offset:2px}
+svg {display:block;flex-shrink:0}
+[hidden] {display:none!important}
+header,.brand,.tools,.button,.section-title,.foot,.toggle,.byline,.title {display:flex;align-items:center}
+header {justify-content:space-between;gap:16px;min-height:72px;padding:0 28px;border-bottom:1px solid var(--line)}
+.brand {gap:10px;font-size:19px;font-weight:700}
+.brand small {margin-left:9px;border-left:1px solid #d8e4de;padding-left:18px;font-size:14px;font-weight:500;color:var(--muted)}
+.tag {padding:3px 9px;background:var(--tint);color:var(--green);font-size:12px;font-weight:500;border-radius:7px}
+.tools {gap:10px}
+.button {justify-content:center;gap:7px;border:1px solid var(--line);font-size:14px;font-weight:600;padding:8px 14px}
+.button:hover:not(:disabled) {border-color:#91b5a8;background:var(--paper)}
+.primary {background:var(--green);color:white;border-color:transparent}
+.primary:hover:not(:disabled) {background:#054c3b;border-color:transparent}
+.wrap {display:grid;grid-template-columns:clamp(268px,23vw,320px) minmax(0,1fr);min-height:0}
+aside {padding:24px 21px;background:var(--paper);border-right:1px solid var(--line);overflow:auto}
+.snapshot {padding:14px 16px;border:1px solid #cdded6;border-radius:16px;background:white;box-shadow:0 4px 9px #1a47330a}
+.title {gap:7px;color:var(--muted);font-size:13px;font-weight:600}
+.title svg {color:var(--green)}
+#refreshFocus {margin-left:auto;color:var(--green);font-size:12px;padding:4px}
+#refreshFocus:hover {background:var(--tint)}
+#focus {margin-top:6px;overflow-wrap:anywhere}
+#focus strong {font-size:16px;line-height:1.5}
+#focus p {margin-top:5px;font-size:13px;color:var(--muted)}
+#focus.waiting strong {color:var(--amber)}
+#focus.known strong {color:var(--green)}
+.section-title {justify-content:space-between;gap:8px;color:var(--muted);margin:24px 5px 9px;font-size:13px}
+.section-title h2 {font-weight:600;font-size:14px;color:var(--ink)}
+.steps {display:grid;gap:5px}
+.steps button {display:flex;align-items:center;gap:12px;min-height:46px;padding:6px 10px;text-align:left;font-size:14px}
+.steps button span {width:28px;height:28px;display:grid;place-items:center;color:#536e62;border-radius:50%;
+  font:600 12px/1 "Segoe UI",sans-serif;border:1px solid var(--line);background:white}
+.steps button:hover:not(:disabled),.steps button[aria-pressed="true"] {background:#dfeedf;color:var(--green)}
+.steps button[aria-pressed="true"] span {color:white;border-color:var(--green);background:var(--green)}
+.help {font-size:12px;color:var(--muted);padding:16px 5px 0;border-top:1px solid var(--line);margin-top:22px}
+.help b {display:block;font-size:13px;margin-bottom:4px}
+main {min-width:0;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#scroll {overflow:auto;scrollbar-gutter:stable both-edges;overscroll-behavior:contain}
+.inner {width:min(750px,calc(100% - 64px));margin-inline:auto}
+#home {min-height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;
+  text-align:center;padding:24px 0}
+.hero {width:min(358px,84%);margin-bottom:17px}
+h1 {font-size:clamp(23px,2.4vw,33px);letter-spacing:-.5px;line-height:1.45}
+#home p {font-size:14px;color:var(--muted);margin:11px 0 24px}
+.suggestions {display:grid;gap:10px;width:min(550px,100%)}
+.suggestions button {background:white;border:1px solid var(--line);padding:13px 17px;display:flex;
+  align-items:center;gap:12px;text-align:left;font-size:14px}
+.suggestions button:hover {border-color:#8abfa9;background:#f9fcfa}
+.suggestions b {background:var(--tint);color:var(--green);font-size:12px;border-radius:6px;padding:4px 8px;flex-shrink:0}
+.suggestions button:last-child b {background:#fff1da;color:#85511f}
+.suggestions button::after {content:"↗";color:var(--muted);margin-left:auto;font-size:17px}
+#dialog {padding:8px 0 20px;overflow-wrap:anywhere}
+.user {background:#e9f5ee;max-width:90%;width:fit-content;margin:24px 0 20px auto;padding:12px 18px;
+  border-radius:17px 17px 4px 17px;white-space:pre-wrap}
+article {border-bottom:1px solid #ebf1ee;padding-bottom:22px}
+.byline {gap:9px;font-weight:600;font-size:14px}
+.byline svg {width:26px;height:26px}
+.answer,details {margin:10px 0 0 35px}
+.answer {scroll-margin-top:46px}
+.answer h2 {font-size:17px;line-height:1.6}
+.answer p {margin-top:9px}
+.live {font-size:14px;color:var(--green)}
+.proof {background:#f3f8f5;border-left:3px solid #78b89a;border-radius:2px 10px 10px 2px;padding:11px 15px}
+.proof small {display:block;color:var(--muted);font-size:12px;margin-top:4px;user-select:all}
+.proof .origin {display:block;margin-top:2px;font-size:12px;color:var(--ink);overflow-wrap:anywhere}
+.limit {background:#fff8eb;border-color:#df9a46}
+details,summary {font-size:13px;color:var(--muted)}
+details.receipt {margin:7px 0 13px;color:var(--muted)}
+.receipt summary {font-weight:600;color:var(--green);padding:3px 0;border-radius:3px}
+.receipt ol {padding:8px 12px 8px 31px;background:var(--paper);border-radius:10px;line-height:1.85}
+.receipt li::marker {color:var(--green)}
+summary {cursor:pointer;width:fit-content}
+ol {margin-top:6px;padding-left:22px}
+footer {padding:12px 0 max(13px,env(safe-area-inset-bottom))}
+.examples {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px;font-size:13px;color:var(--muted)}
+.examples button {padding:4px 11px;border:1px solid var(--line);border-radius:16px;color:var(--green)}
+.examples button:hover:not(:disabled) {background:var(--tint);border-color:#96c5b6}
+#home .examples {justify-content:center;margin:13px 0 0}
+#home .port-tip {font-size:13px;color:var(--green);margin:14px 0 0}
+#portExample {display:block;color:var(--muted);user-select:all}
+#fills button {min-width:40px;min-height:34px;font-weight:600;background:var(--paper)}
+#notice {font-size:13px;color:#734a1c;background:#fff5e2;border-radius:10px;padding:10px 14px;margin-bottom:10px}
+#notice:empty {display:none}
+form {padding:14px 14px 12px 18px;border:1px solid #cbdad1;box-shadow:0 5px 24px #1639290d;border-radius:19px}
+form:focus-within {border-color:#68aa93;box-shadow:0 0 0 3px #e3f4ec}
+textarea {width:100%;display:block;resize:none;line-height:24px;height:54px;outline:none!important;
+  background:none;border:0;padding:0}
+textarea::placeholder {color:#70857c}
+.foot {justify-content:space-between;gap:10px}
+.toggle {gap:8px;font-size:13px;cursor:pointer;color:var(--muted)}
+.toggle input {appearance:none;width:33px;padding:3px;border-radius:21px;background:#aec1b7;cursor:pointer;margin:0}
+.toggle input::before {content:"";display:block;background:white;width:14px;height:14px;border-radius:50%}
+.toggle input:checked {background:var(--green)}
+.toggle input:checked::before {transform:translateX(13px)}
+.hint {margin-left:auto;font-size:12px;color:var(--muted)}
+.caption {text-align:center;color:var(--muted);font-size:12px;margin-top:9px}
+@media (max-height:750px) {
+  header {min-height:58px}
+  aside {padding-top:15px}
+  .hero {width:255px}
+  .section-title {margin-top:17px}
+  .steps button {min-height:37px;padding-block:3px}
+  #home {padding:18px 0}
+  #home p {margin-bottom:16px}
+}
+@media (max-width:820px) {
+  header {padding:0 15px;min-height:60px;gap:8px}
+  .brand {font-size:17px;gap:7px}
+  .brand small,.help,.section-title,.hint {display:none}
+  .brand svg {width:28px}
+  .tools {gap:6px}
+  .button {font-size:13px;padding:8px 11px;gap:4px}
+  .wrap {grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);min-width:0}
+  aside {padding:11px 14px 7px;overflow:visible;min-width:0;border:0;border-bottom:1px solid var(--line)}
+  .snapshot {display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:center;
+    border-radius:12px;padding:9px 12px;position:relative}
+  .title {font-size:12px}
+  #refreshFocus {position:absolute;right:7px;top:7px}
+  #focus {margin:0 32px 0 0;line-height:1.4}
+  #focus strong {font-size:14px}
+  #focus p {font-size:12px;margin-top:2px}
+  .track {display:flex;gap:6px;overflow-x:auto;padding:9px 3px 4px;scrollbar-width:thin}
+  .steps {display:flex;gap:6px;flex:none}
+  .steps button {border:1px solid var(--line);border-radius:22px;background:white;gap:7px;
+    font-size:13px;white-space:nowrap;min-height:37px;padding:5px 10px}
+  .steps button span {width:20px;height:20px;font-size:11px;border:0;background:var(--tint)}
+  .inner {width:calc(100% - 34px)}
+  #scroll {scrollbar-gutter:auto}
+  #home {padding:17px 0}
+  .hero {width:min(245px,75%);margin-bottom:10px}
+  #home p {font-size:13px;margin-bottom:16px}
+  .suggestions button {font-size:13px;gap:8px;padding:10px}
+  .suggestions b {padding:3px 6px}
+  .answer,details {margin-left:2px}
+  footer {padding-top:7px}
+  .examples {gap:5px;font-size:12px;margin-bottom:7px}
+  .examples button {padding:5px 8px}
+  form {padding:10px 12px}
+  textarea {font-size:16px;height:49px}
+  .caption {font-size:11px}
+}
+@media (max-width:470px) {
+  .button svg,.title svg {display:none}
+  header {padding-inline:12px}
+  .button {padding-inline:9px}
+  .tag {font-size:11px;padding:2px 5px}
+}
+@media (max-width:370px) {
+  .tag {display:none}
+  .examples button {padding-inline:5px}
+  #fills button {min-width:31px}
+}
+@media (max-width:820px) and (max-height:840px) {
+  .hero {width:178px;margin-bottom:5px}
+  #home {padding:8px 0}
+  #home p {margin:6px 0 10px}
+  #home .examples {margin-top:8px}
+}
+@media (max-height:600px) and (max-width:820px) {
+  .hero,.caption {display:none}
+  header {min-height:46px}
+  aside {padding-top:6px;padding-bottom:2px}
+  textarea {height:29px}
+}
+/* 横屏或软键盘挤压对话区时只保留整页纵向滚动。 */
+@media (max-height:480px) {
+  body {display:block;height:auto;overflow:auto}
+  .wrap {grid-template-rows:auto;align-items:start}
+  main {display:block}
+  #scroll {overflow:visible;overscroll-behavior:auto}
+  .hero,.caption {display:none}
+}
+@media (prefers-reduced-motion:reduce) {
+  * {transition:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg id="logo" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+      <rect width="36" height="36" rx="11" fill="#08634d"/>
+      <path fill="#eaffef" d="M8 9h9l3 3h8v13H17l-3 3v-3H8z"/>
+      <path fill="none" stroke="#08634d" stroke-width="2" stroke-linecap="round" d="M12 16h12m-12 5h7"/>
+    </svg>
+    掌柜智库<small>设备记忆实验室</small><span class="tag">离线模拟</span>
+  </div>
+  <div class="tools">
+    <button class="button" id="clearSession" disabled>
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <path d="M2 5h16M7 5V2h6v3M4 5l1 13h10l1-13M8 8v7m4-7v7"/>
+      </svg><span id="clearLabel">清空会话</span>
+    </button>
+    <button class="button primary" id="newSession">
+      <svg width="16" height="16" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M2 10h16M10 2v16"/>
+      </svg>新会话
+    </button>
+  </div>
+</header>
+<div class="wrap">
+  <aside aria-label="会话记忆与样例">
+    <section class="snapshot">
+      <div class="title">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <rect x="2" y="3" width="16" height="11" rx="2"/>
+          <path d="M6 17h8M10 14v3"/>
+        </svg>
+        当前设备
+        <button id="refreshFocus" aria-label="刷新当前设备" disabled>刷新</button>
+      </div>
+      <div id="focus" aria-live="polite" aria-atomic="true">
+        <strong>尚未选择</strong>
+        <p>仅限本会话 · 试试下方样例</p>
+      </div>
+    </section>
+    <div class="track">
+      <div>
+        <div class="section-title"><h2>双屏接法</h2>按顺序点击</div>
+        <div class="steps" role="group" aria-label="双屏接法">
+          <button data-query="H1 通过扩展坞同时连接 S1 和 S2，1080p 75Hz 可行吗？"><span>1</span>咨询双屏接法</button>
+          <button data-query="D1" data-targets="pending" disabled><span>2</span>补充型号 D1</button>
+          <button data-query="更正为 D2" data-targets="setup" disabled><span>3</span>更正为 D2</button>
+          <button data-query="再查一下" data-targets="setup single" disabled><span>4</span>再查一下</button>
+          <button data-query="忘记这套设备" data-targets="pending setup single pending_compare pending_mode" disabled><span>5</span>忘记这套设备</button>
+        </div>
+      </div>
+      <div>
+        <div class="section-title"><h2>单品追问</h2>两轮体验</div>
+        <div class="steps" role="group" aria-label="单品追问">
+          <button data-query="A1 有哪些接口？"><span>1</span>查询 A1 接口</button>
+          <button data-query="它有哪些接口？" data-targets="single" disabled><span>2</span>它有哪些接口？</button>
+        </div>
+      </div>
+    </div>
+    <p class="help"><b>记忆如何生效？</b>追问时沿用当前设备，每次重新查证商品资料。刷新页面只恢复设备。忘记设备会停止沿用配置，清空会话会一并清理本会话记录。</p>
+  </aside>
+  <main>
+    <div id="scroll" tabindex="0" aria-label="对话区">
+      <section class="inner" id="home">
+        <svg class="hero" viewBox="0 0 360 145" aria-hidden="true">
+          <ellipse cx="178" cy="128" rx="142" ry="10" fill="#eff6f1"/>
+          <g fill="none" stroke="#6aa793" stroke-width="2.5">
+            <path d="M99 102v16q0 8 9 8h48m104-25v16q0 9-10 9h-48"/>
+            <path d="M180 113V47" stroke-dasharray="4 5"/>
+          </g>
+          <g stroke="#135d50" stroke-width="2.5" stroke-linejoin="round">
+            <path fill="#c5e5d9" d="M89 86h19v23H89zm-18 23h55v4H71zm180-23h19v23h-19zm-18 23h55v4h-55z"/>
+            <rect x="40" y="21" width="117" height="76" fill="white" rx="8"/>
+            <rect x="202" y="21" width="117" height="76" fill="white" rx="8"/>
+          </g>
+          <rect x="46" y="27" width="105" height="56" fill="#b5e4cd" rx="4"/>
+          <path d="m46 68 34-27 31 23 18-17 22 17v15q0 4-4 4H50q-4 0-4-4z" fill="#57b58e"/>
+          <path d="m77 83 29-21 16 10 29-16v23q0 4-4 4z" fill="#187d6b"/>
+          <circle cx="112" cy="42" r="7" fill="#ffdf89"/>
+          <rect x="208" y="27" width="105" height="56" fill="#d3eee3" rx="4"/>
+          <circle cx="237" cy="43" r="8" fill="#ffd480"/>
+          <path d="m208 73 45-28 26 21 15-12 19 8v17q0 4-4 4h-97q-4 0-4-4z" fill="#74caa8"/>
+          <path d="m239 83 47-30 27 21v5q0 4-4 4z" fill="#278771"/>
+          <rect x="146" y="113" width="68" height="20" rx="6" fill="#116a55"/>
+          <path stroke="white" stroke-width="3" d="M156 123h10m6 0h10"/>
+          <circle cx="203" cy="123" r="2.5" fill="#f9d583"/>
+          <circle cx="180" cy="44" r="15" fill="#f9e1aa"/>
+          <path d="m173 44 5 5 9-11" fill="none" stroke="#895114" stroke-linecap="round" stroke-width="3"/>
+        </svg>
+        <h1>先问接法，再补型号</h1>
+        <p>试着分几次告诉我你的设备。记错了，随时可以更正。</p>
+        <div class="suggestions">
+          <button data-query="H1 通过扩展坞同时连接 S1 和 S2，1080p 75Hz 可行吗？"><b>双屏</b>H1 通过扩展坞同时连接 S1 和 S2，1080p 75Hz 可行吗？</button>
+          <button data-query="A1 有哪些接口？"><b>单品</b>A1 有哪些接口？</button>
+        </div>
+        <div class="examples" role="group" aria-label="试填多轮问题，确认后再发送">
+          <span>试填追问</span>
+          <button type="button" data-followup="A1 和 B 系列有哪些接口？">A1 对比 B 系列</button>
+          <button type="button" data-followup="H1 通过 D2 同时连接 S1 和 S2，1080p 可行吗？">双屏补刷新率</button>
+        </div>
+        <p class="port-tip">标明两台屏幕的端口后，也可以先写 HDMI 屏
+          <span id="portExample">H1 通过 D2 同时连接 S2（HDMI）和 S1（VGA），1080p 75Hz 可行吗？</span>
+        </p>
+      </section>
+      <div id="dialog" class="inner" role="log" aria-label="本页问答" hidden></div>
+    </div>
+    <footer class="inner">
+      <div id="fills" class="examples" role="group" aria-label="试填待补条件，确认后再发送" hidden></div>
+      <div id="dockExamples" class="examples" role="group" aria-label="试填双屏问题，确认后再发送">
+        <span>试填</span>
+        <button type="button" data-dock="D4">D4 补查</button>
+        <button type="button" data-dock="D3">D3 缺证</button>
+        <button type="button" data-dock="D5">D5 冲突</button>
+        <button type="button" id="replan" data-replan="H1 通过 D2 同时连接 S5 和 S6，1080p 75Hz 可行吗？">跨渠道补查</button>
+      </div>
+      <div id="notice" role="status"></div>
+      <form id="form" autocomplete="off">
+        <textarea id="query" aria-label="输入问题或设备型号" maxlength="2000" rows="2" required
+          placeholder="提个问题，或接着补充型号…" autocomplete="off" spellcheck="false"></textarea>
+        <div class="foot">
+          <label class="toggle"><input id="stream" type="checkbox" checked>实时进度</label>
+          <span class="hint">Shift + Enter 换行</span>
+          <button type="submit" class="button primary" id="send">发送
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M8 15V2M2 8l6-6 6 6"/>
+            </svg>
+          </button>
+        </div>
+      </form>
+      <p class="caption">仅使用本机合成资料 · 勿输入个人信息</p>
+    </footer>
+  </main>
+</div>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+function make(tag, value, cls) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  node.textContent = value;
+  return node;
+}
+const query = el('query'), dialog = el('dialog'), pane = el('scroll');
+const defaultHint = query.placeholder;
+const samples = document.querySelectorAll('[data-query]');
+const examples = [
+  ...Array.from(document.querySelectorAll('[data-dock]')).filter(item => item.dataset.dock),
+  ...Array.from(document.querySelectorAll('[data-followup]')).filter(item => item.dataset.followup),
+  ...Array.from(document.querySelectorAll('[data-replan]')).filter(item => item.dataset.replan)
+];
+const storageKey = 'shopkeeper.memory.v1';
+const validSid = id => typeof id === 'string' && /^[a-f0-9]{48}$/.test(id);
+const validRevision = n => typeof n === 'string' && /^(?:0|[1-9][0-9]{0,18})$/.test(n);
+const validGeneration = n => Number.isSafeInteger(n) && n > 0;
+// 唯一可序列化的结构。不恢复旧问答、设备、任务或身份凭证。
+function sessionRecord(sid, generation, pending = null) {
+  if (!validSid(sid) || !validGeneration(generation)) throw Error();
+  if (pending !== null) {
+    if (typeof pending.key !== 'string' ||
+        !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(pending.key) ||
+        !validGeneration(pending.generation) || pending.generation > generation) throw Error();
+    // 旧页面的待清理记录没有设备版本，只允许查询已存在的跨代收据。
+    const version = pending.version ?? 'unknown';
+    if (version !== 'unknown' && !validRevision(version)) throw Error();
+    pending = {key: pending.key, generation: pending.generation, version};
+  }
+  return {session_id: sid, generation, pending};
+}
+function focusLabel(target) {
+  if (target === null) return ['尚未选择', '仅限本会话 · 试试下方样例'];
+  const model = v => typeof v === 'string' && /^[A-Z0-9][A-Z0-9_-]{0,63}$/.test(v);
+  const {kind, item, host, left, right, mode, options} = target;
+  if (kind === 'pending_compare') {
+    if (!model(item) || !Array.isArray(options) || options.length !== 2 || !options.every(model) ||
+        new Set([item, ...options]).size !== 3 || ![host, left, right, mode].every(v => v === '')) throw Error();
+    return ['待补充对比型号', item + ' 对比 ' + options.join(' 或 '), 'waiting'];
+  }
+  if (options !== undefined) throw Error();
+  if (kind === 'single' && model(item)) return [item, '单品接口 · 仅限本会话', 'known'];
+  const devices = [host, left, right];
+  if (!devices.every(model) || new Set(devices).size !== 3 || typeof mode !== 'string') throw Error();
+  if (kind === 'pending_mode' && model(item) && !devices.includes(item)) {
+    const setup = host + ' → ' + item + ' → ' + left + ' + ' + right + ' · ' + mode;
+    if (/^[1-9]\d{2,3}p$/.test(mode)) return ['待补充刷新率', setup, 'waiting'];
+    if (/^[1-9]\d{1,2}Hz$/.test(mode)) return ['待补充分辨率', setup, 'waiting'];
+    throw Error();
+  }
+  if (!/^[1-9]\d{2,3}p [1-9]\d{1,2}Hz$/.test(mode)) throw Error();
+  const summary = host + ' → ' + left + ' + ' + right + ' · ' + mode;
+  if (kind === 'pending' && item === '') return ['待补充扩展坞', summary, 'waiting'];
+  if (kind === 'setup' && model(item) && !devices.includes(item)) return ['扩展坞 ' + item, summary, 'known'];
+  throw Error();
+}
+let session = null, busy = false, expired = false, unconfirmed = false, writable = true;
+let targetKind = '', deviceVersion = null;
+let fillSpec = null, draftOrigin = '';
+// 只在当前页面计时。墙钟覆盖休眠，单调时钟避免回拨延长旧条件。
+let focusDeadline = null;
+const focusClock = () => ({wall:Date.now(), mono:globalThis.performance?.now?.() ?? 0});
+function focusRemaining(deadline) {
+  const now = focusClock();
+  return deadline.ttl - Math.max(now.wall - deadline.wall, now.mono - deadline.mono, 0);
+}
+function clearFocusDeadline() {
+  if (focusDeadline) clearTimeout(focusDeadline.timer);
+  focusDeadline = null;
+}
+function refreshIfExpired() {
+  if (!focusDeadline || focusRemaining(focusDeadline) > 0) return false;
+  if (!busy) refreshFocus(true);
+  return true;
+}
+function scheduleFocus(target, ttl, start) {
+  if (ttl == null) return; // 旧宿主不提供剩余时间，仍由服务端核对版本。
+  if (!target || typeof ttl !== 'string' || !/^[1-9]\d{0,7}$/.test(ttl) ||
+      Number(ttl) > (target.kind.startsWith('pending') ? 300000 : 86400000)) throw Error();
+  const current = {...start, ttl:Number(ttl)};
+  const delay = focusRemaining(current);
+  if (!(delay > 0)) throw Error(); // 请求已耗尽期限，只允许手动重读。
+  function wake() {
+    if (focusDeadline !== current || refreshIfExpired()) return;
+    current.timer = setTimeout(wake, Math.ceil(focusRemaining(current)));
+  }
+  current.timer = setTimeout(wake, Math.ceil(delay));
+  focusDeadline = current;
+}
+window.addEventListener('focus', refreshIfExpired);
+document.addEventListener?.('visibilitychange', () => {
+  if (!document.hidden && document.visibilityState !== 'hidden') refreshIfExpired();
+});
+// 仅对通过 focusLabel 校验且属于本机目录的目标提供试填，不把参数示例当作能力结论。
+function fillOptions(target) {
+  if (!target) return null;
+  const {kind, item, host, left, right, mode, options} = target;
+  if (kind === 'pending_compare' && item === 'A1' && options.includes('B1') && options.includes('B2')) {
+    return {label:'型号选项', hint:'补充对比型号，如「选 B2」', values:options};
+  }
+  const knownPair = (left === 'S1' && right === 'S2') || (left === 'S5' && right === 'S6');
+  if (host !== 'H1' || !knownPair) return null;
+  if (kind === 'setup' && typeof document !== 'undefined' && document.body?.dataset?.manual === 'dual' &&
+      left === 'S1' && right === 'S2' && ['D1','D2','D3','D5'].includes(item) &&
+      (mode === '1080p 75Hz' || mode === '1080p 60Hz')) {
+    const change = mode === '1080p 75Hz' ? '刷新率改成 60 Hz' : '刷新率改成 75 Hz';
+    return {label:'更正条件', hint:'试填后发送，重新查证当前接法', values:[change]};
+  }
+  const docks = ['D1','D2','D3','D4','D5'];
+  if (kind === 'pending') return {label:'扩展坞选项', hint:'补充扩展坞，如「选 D2」', values:docks};
+  if (kind !== 'pending_mode' || !docks.includes(item)) return null;
+  return mode.endsWith('p')
+    ? {label:'刷新率示例', hint:'输入目标刷新率，如 75 Hz', values:['75 Hz','120 Hz']}
+    : {label:'分辨率示例', hint:'输入目标分辨率，如 1080p', values:['1080p']};
+}
+function tryFill(text, temporary = false) {
+  if (query.readOnly || refreshIfExpired()) return;
+  if (query.value) {
+    notify('已保留草稿。清空输入框后即可重新试填。');
+  } else {
+    notify();
+    query.value = text;
+    draftOrigin = temporary ? 'pending' : 'example';
+  }
+  query.focus();
+}
+query.addEventListener('input', () => { draftOrigin = 'manual'; });
+function showFills(blocked) {
+  if (blocked) {
+    fillSpec = null;
+    if (draftOrigin === 'pending') {
+      query.value = '';
+      draftOrigin = '';
+    }
+  }
+  const box = el('fills'), spec = fillSpec;
+  box.hidden = !spec;
+  el('dockExamples').hidden = !!spec;
+  query.placeholder = spec?.hint || defaultHint;
+  if (!spec) return box.replaceChildren();
+  const buttons = spec.values.map(value => {
+    const button = make('button', value);
+    button.type = 'button';
+    button.title = '仅填入输入框，发送后再查证';
+    button.onclick = () => {
+      if (fillSpec === spec) tryFill(value, true);
+    };
+    return button;
+  });
+  box.replaceChildren(make('span', '试填 · ' + spec.label), ...buttons);
+}
+function notify(message = '') {
+  const hint = writable ? '' : '浏览器临时存储不可用，刷新后可能无法恢复会话。';
+  el('notice').textContent = [message, hint].filter(Boolean).join(' ');
+}
+function save(record) {
+  session = record;
+  try {
+    if (session) sessionStorage.setItem(storageKey, JSON.stringify(session));
+    else sessionStorage.removeItem(storageKey);
+    writable = true;
+  } catch {
+    writable = false;
+    notify();
+  }
+}
+function showFocus(title, detail, cls = '') {
+  const box = el('focus');
+  box.className = cls;
+  box.replaceChildren(make('strong', title), make('p', detail));
+}
+function controls(lock) {
+  busy = lock;
+  const pending = !!session?.pending;
+  const blocked = busy || pending || expired || unconfirmed;
+  if (blocked) clearFocusDeadline();
+  el('newSession').disabled = busy;
+  el('refreshFocus').disabled = busy || !session || expired || pending;
+  el('clearSession').disabled = busy || !session || expired || (!pending && unconfirmed);
+  el('clearLabel').textContent = pending ? '重试清理' : '清空会话';
+  const filling = targetKind === 'pending_compare' || targetKind === 'pending_mode';
+  for (const item of samples) {
+    const targets = item.dataset.targets;
+    const unrelated = !!targets && !targets.split(' ').includes(targetKind);
+    item.disabled = blocked || unrelated;
+    item.hidden = filling && unrelated;
+  }
+  el('send').disabled = el('stream').disabled = blocked;
+  for (const item of examples) item.disabled = blocked;
+  query.readOnly = blocked;
+  showFills(blocked);
+}
+function active(text) {
+  for (const item of samples) item.setAttribute('aria-pressed', String(item.dataset.query === text));
+}
+function resetView() {
+  clearFocusDeadline();
+  deviceVersion = null;
+  targetKind = '';
+  fillSpec = null;
+  draftOrigin = '';
+  query.value = '';
+  active('');
+  dialog.replaceChildren();
+  dialog.hidden = true;
+  el('home').hidden = false;
+  pane.scrollTop = 0;
+}
+function invalidate() {
+  expired = true;
+  resetView();
+  showFocus('会话不可用', '请显式开启新会话', 'waiting');
+  notify(session?.pending ? '会话已失效，无法确认清理结果。' : '授权或会话已失效，请点击「新会话」。');
+}
+el('newSession').onclick = () => {
+  if (busy) return;
+  if (session?.pending && !confirm('清理结果尚未确认。新会话将放弃当前重试入口，确定继续吗？')) return;
+  save(null);
+  expired = unconfirmed = false;
+  resetView();
+  showFocus(...focusLabel(null));
+  controls(false);
+  notify();
+  query.focus();
+};
+// 仅按真实 HTTP 回执判定版本冲突，网络异常可能发生在服务端接单之后。
+class HttpStatusError extends Error {}
+async function request(path, options = {}) {
+  const response = await fetch(path, {...options, mode: 'same-origin', credentials: 'same-origin',
+    redirect: 'error', cache: 'no-store', signal: options.signal || AbortSignal.timeout(8000)});
+  if ([401, 403, 404].includes(response.status)) invalidate();
+  if (!response.ok) throw new HttpStatusError(String(response.status));
+  return {status: response.status, data: await response.json(), headers: response.headers};
+}
+const historyPath = () => '/history/' + encodeURIComponent(session.session_id);
+async function refresh() {
+  if (!session || expired || session.pending) return;
+  showFocus('正在刷新…', '仅限本会话');
+  try {
+    const started = focusClock();
+    const {data, headers} = await request(historyPath() + '/focus');
+    const version = headers.get('X-Device-Version');
+    if (!validRevision(version)) throw Error();
+    const record = sessionRecord(session.session_id, data.generation);
+    if (record.generation < session.generation) throw Error();
+    if (record.generation > session.generation) {
+      resetView();
+      save(record);
+      notify('会话已变化，已移除之前的问答。请确认当前设备后再提交。');
+    }
+    showFocus(...focusLabel(data.target));
+    scheduleFocus(data.target, headers.get('X-Device-TTL-Ms'), started);
+    fillSpec = fillOptions(data.target);
+    deviceVersion = version;
+    targetKind = data.target?.kind || '';
+    unconfirmed = false;
+  } catch {
+    if (expired) return;
+    unconfirmed = true;
+    showFocus('暂时无法读取', '请刷新确认当前设备', 'waiting');
+    notify('设备状态未确认，请点击「刷新」重试或开启新会话。');
+  }
+}
+async function refreshFocus(automatic = false) {
+  if (busy) return;
+  const before = session;
+  controls(true);
+  notify();
+  try {
+    await refresh();
+    if (automatic && before === session && !unconfirmed && !expired) {
+      notify('设备条件已到期，已重新读取。请核对当前设备后再发送。');
+    }
+  } finally { controls(false); }
+}
+el('refreshFocus').onclick = () => refreshFocus();
+function pendingNotice() {
+  showFocus('等待清理确认', '请使用「重试清理」', 'waiting');
+  notify('清理尚未完成，请重试。只会清理原会话版本。');
+}
+el('clearSession').onclick = async () => {
+  if (busy || !session || expired) return;
+  if (!session.pending) {
+    if (unconfirmed || refreshIfExpired()) return;
+    if (!confirm('确定清空本会话的问答和设备记忆吗？') || refreshIfExpired()) return;
+  }
+  controls(true);
+  notify();
+  try {
+    const pending = session.pending || {key: crypto.randomUUID(), generation: session.generation, version: deviceVersion};
+    save(sessionRecord(session.session_id, session.generation, pending));
+    resetView();
+    showFocus('正在清理…', '等待服务确认');
+    const {status, data} = await request(historyPath(), {method: 'DELETE',
+      headers: {'Idempotency-Key': pending.key, 'If-Match': String(pending.generation),
+                'X-Device-Version': pending.version}});
+    if (!validGeneration(data.generation) || data.generation <= pending.generation ||
+        data.generation < session.generation) throw Error();
+    if (status === 202 && data.status === 'pending') {
+      save(sessionRecord(session.session_id, data.generation, pending));
+      pendingNotice();
+      return;
+    }
+    if (status !== 200 || data.status !== 'completed') throw Error();
+    save(sessionRecord(session.session_id, data.generation));
+    notify('已清理原会话版本。');
+    await refresh();
+  } catch (error) {
+    if (expired) return;
+    if (error.message === '409') {
+      save(sessionRecord(session.session_id, session.generation));
+      unconfirmed = true;
+      showFocus('会话已变化', '刷新后再确认', 'waiting');
+      notify('清理请求与当前会话冲突，未重发。请先刷新核对。');
+    } else if (session.pending) pendingNotice();
+    else notify('无法生成清理请求，请稍后重试。');
+  } finally {
+    controls(false);
+  }
+};
+function subscribe(task, signal, progress) {
+  if (typeof task !== 'string' || !/^q_[0-9a-f]{32}$/.test(task) || signal.aborted) throw Error();
+  return new Promise((resolve, reject) => {
+    const stream = new EventSource('/stream/' + encodeURIComponent(task));
+    const disconnect = () => finish(null);
+    function finish(data) {
+      stream.close();
+      signal.removeEventListener('abort', disconnect);
+      if (data) resolve(data);
+      else reject(Error());
+    }
+    signal.addEventListener('abort', disconnect, {once: true});
+    stream.onerror = disconnect;
+    stream.addEventListener('progress', event => {
+      try { progress(JSON.parse(event.data)); } catch { disconnect(); }
+    });
+    stream.addEventListener('final', event => {
+      try { finish(JSON.parse(event.data)); } catch { disconnect(); }
+    });
+  });
+}
+function verificationSummary(result, citations) {
+  // 只把本轮公开的完成事件映射为固定文案。不能用阶段总数推算工具调用数。
+  if (!result || result.status !== 'completed' || result.error !== '' ||
+      !['facts', 'yes', 'no', 'conflict', 'unknown'].includes(result.outcome) ||
+      typeof result.answer !== 'string' || !result.answer.trim() ||
+      !Array.isArray(result.running_list) || result.running_list.length !== 0 ||
+      !Number.isSafeInteger(citations) || citations < 0) return null;
+  const done = result.done_list;
+  if (!Array.isArray(done) || done.length > 13) return null;
+  let i = 0, rounds = 0;
+  const take = (...labels) => labels.every(label => done[i++] === label);
+  if (!take('确认会话范围', '路径与取证', '核对必要条件')) return null;
+  const steps = ['检索当前问题的资料', '核对必要条件'];
+  if (done[i] === '定向补查 1') {
+    if (!take('定向补查 1', '复核条件 1')) return null;
+    rounds = 1;
+    steps.push('针对缺少依据的条件补查，再核对结果');
+    if (done[i] === '重排剩余任务') {
+      if (!take('重排剩余任务', '定向补查 2', '复核条件 2')) return null;
+      rounds = 2;
+      steps.push('重新规划剩余任务，完成第二轮补查与复核');
+    }
+  }
+  if (!take('整理可见证据', '核验陈述和来源', '答案已核验')) return null;
+  if (done[i] === '沿用已确认条件') i++;
+  if (['更新会话目标', '已撤回旧目标', '记忆暂不可用', '旧记录待清理'].includes(done[i])) i++;
+  if (i !== done.length) return null;
+  steps.push('核验答案和引用来源');
+  return {rounds, citations, steps};
+}
+function render(body, text) {
+  const lines = text.split('\n').map(line => line.trim()).filter(Boolean);
+  body.replaceChildren(make('h2', lines.shift()));
+  for (const line of lines) {
+    // 有符号 INT64 的正负界限不同。只对同长度的十进制串作字典序比较。
+    const citation = line.match(/^(.+)〔([^〔〕]+ · 原片 (0|-?[1-9][0-9]{0,18}))〕$/u);
+    const id = citation?.[3] || '';
+    const digits = id.replace(/^-/, '');
+    const limit = id.startsWith('-') ? '9223372036854775808' : '9223372036854775807';
+    if (!citation || (digits.length === 19 && digits > limit)) {
+      body.append(make('p', line));
+      continue;
+    }
+    const proof = make('p', citation[1], /不支持|不能|互斥/.test(citation[1]) ? 'proof limit' : 'proof');
+    proof.append(make('small', citation[2]));
+    body.append(proof);
+  }
+}
+function showOrigins(refs, origins, rounds) {
+  if (!Array.isArray(origins) || !origins.length || origins.length > 64) return;
+  // render 已校验有符号 INT64。直接比对原片文字，避免十进制编号转 Number 丢失精度。
+  const visible = new Set(Array.from(refs, ref => ref.textContent));
+  if (visible.size !== origins.length) return;
+  const channels = new Map([['embedding', '向量检索'], ['hyde', 'HyDE 检索'], ['kg', '图谱回查']]);
+  const phases = ['首轮', '补查 1', '补查 2'];
+  const labels = new Map(), ids = new Set();
+  for (const row of origins) {
+    if (!row || typeof row !== 'object' || Array.isArray(row) || Object.keys(row).length !== 3) return;
+    const {item, chunk_id, hits} = row;
+    if (typeof item !== 'string' || !/^[A-Z0-9][A-Z0-9_-]{0,63}$/.test(item) ||
+        typeof chunk_id !== 'string' || !/^(?:0|-?[1-9][0-9]{0,18})$/.test(chunk_id) || ids.has(chunk_id) ||
+        !Array.isArray(hits) || !hits.length || hits.length > 9) return;
+    const key = item + ' · 原片 ' + chunk_id;
+    if (!visible.has(key)) return;
+    ids.add(chunk_id);
+    const texts = new Set();
+    for (const hit of hits) {
+      if (!hit || typeof hit !== 'object' || Array.isArray(hit) || Object.keys(hit).length !== 2 ||
+          !channels.has(hit.channel) || !Number.isInteger(hit.round) ||
+          hit.round < 1 || hit.round > rounds + 1) return;
+      texts.add(phases[hit.round - 1] + ' · ' + channels.get(hit.channel));
+    }
+    if (texts.size !== hits.length) return;
+    labels.set(key, [...texts].join('　/　'));
+  }
+  // 所有引用与来源一一核对后再写入。多句引用同一原片时复用同一条来源。
+  for (const ref of refs) ref.after(make('span', labels.get(ref.textContent), 'origin'));
+}
+function showVerification(body, result) {
+  const refs = body.querySelectorAll('.proof small');
+  const record = verificationSummary(result, refs.length);
+  if (!record) return;
+  const details = make('details', '', 'receipt');
+  const label = record.rounds ? '补查 ' + record.rounds + ' 轮' : '首轮核验';
+  let count = record.citations ? '引用 ' + record.citations + ' 条原片' : '无可引用原片';
+  if (record.citations && typeof document !== 'undefined' && document.body?.dataset?.manual === 'dual') {
+    const sources = new Set(Array.from(refs, ref => ref.textContent));
+    count = record.citations + ' 处引文 · ' + sources.size + ' 片原文';
+  }
+  const list = make('ol', '');
+  for (const step of record.steps) list.append(make('li', step));
+  details.append(make('summary', label + ' · ' + count + ' · 核验过程'), list);
+  body.firstElementChild.after(details);
+  showOrigins(refs, result.citation_origins, record.rounds);
+}
+const bottom = () => { pane.scrollTop = pane.scrollHeight; };
+function startTurn(text) {
+  active(text);
+  el('home').hidden = true;
+  dialog.hidden = false;
+  const article = make('article', ''), byline = make('div', '', 'byline');
+  const icon = el('logo').cloneNode(true);
+  icon.removeAttribute('id');
+  byline.append(icon, document.createTextNode('掌柜智库'));
+  const body = make('div', '', 'answer');
+  const live = make('p', '正在核对问题…', 'live');
+  body.append(live);
+  article.append(byline, body);
+  dialog.append(make('p', text, 'user'), article);
+  bottom();
+  return {body, progress(data) {
+    const count = Array.isArray(data.done_list) ? data.done_list.length : 0;
+    live.textContent = count ? '已完成 ' + count + ' 个步骤，正在核对结果…' : '正在处理…';
+  }};
+}
+async function send(text) {
+  const fromForm = text === query;
+  if (fromForm) text = query.value.trim();
+  if (!text || el('send').disabled || refreshIfExpired()) return;
+  const original = fromForm && draftOrigin === 'manual' && session ? query.value : '';
+  const owner = session;
+  let conflict = false;
+  if (fromForm) {
+    query.value = '';
+    draftOrigin = '';
+  }
+  controls(true);
+  notify();
+  const turn = startTurn(text);
+  showFocus('正在更新…', '仅限本会话');
+  try {
+    const streaming = el('stream').checked;
+    const payload = {query: text, is_stream: streaming};
+    const headers = {'Content-Type': 'application/json'};
+    if (session) {
+      payload.session_id = session.session_id;
+      headers['If-Match'] = String(session.generation);
+      headers['X-Device-Version'] = deviceVersion;
+    }
+    const signal = AbortSignal.timeout(35000);
+    const {data} = await request('/query', {method: 'POST', signal, headers, body: JSON.stringify(payload)});
+    const record = sessionRecord(data.session_id, data.generation);
+    if (session && (session.session_id !== record.session_id || session.generation !== record.generation)) {
+      throw Error();
+    }
+    save(record);
+    const result = streaming ? await subscribe(data.task_id, signal, turn.progress) : data;
+    if (result.status !== 'completed' || typeof result.answer !== 'string' || !result.answer.trim()) throw Error();
+    render(turn.body, result.answer);
+    showVerification(turn.body, result);
+  } catch (error) {
+    conflict = error instanceof HttpStatusError && error.message === '409';
+    const tip = conflict ? '还有查询正在进行或会话已变化，请核对设备后重试。'
+      : '未能确认本次结果，请先核对设备状态再决定是否重试。';
+    turn.body.replaceChildren(make('h2', '本次查询未完成'), make('p', tip));
+  } finally {
+    if (session) await refresh();
+    else if (!expired) showFocus(...focusLabel(null));
+    controls(false);
+    // refresh 在换代时会更换会话记录。原设备版本允许变化，草稿必须由用户再次确认。
+    if (conflict && original && session === owner && !query.readOnly && !query.value && !draftOrigin) {
+      query.value = original;
+      draftOrigin = 'manual';
+      notify('已恢复草稿，请核对当前设备后再发送。');
+    }
+    if (turn.body.isConnected) turn.body.scrollIntoView({block: 'start', inline: 'nearest'});
+    if (!query.readOnly && window.innerWidth > 820) query.focus({preventScroll: true});
+  }
+}
+for (const item of samples) {
+  item.title = item.dataset.query;
+  item.onclick = () => send(item.dataset.query);
+}
+for (const item of examples) {
+  const model = item.dataset.dock;
+  const question = item.dataset.followup || item.dataset.replan ||
+    'H1 通过 ' + model + ' 同时连接 S1 和 S2，1080p 75Hz 可行吗？';
+  item.title = '填入问题，可编辑后发送';
+  item.onclick = () => {
+    if (!item.disabled) tryFill(question);
+  };
+}
+query.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && !event.shiftKey && !event.isComposing && event.keyCode !== 229) {
+    event.preventDefault();
+    if (!busy) el('form').requestSubmit();
+  }
+});
+el('form').onsubmit = event => {
+  event.preventDefault();
+  send(query);
+};
+async function restore() {
+  controls(true);
+  resetView();
+  try {
+    let raw;
+    try { raw = sessionStorage.getItem(storageKey); }
+    catch { writable = false; notify(); return; }
+    if (raw === null) return;
+    const saved = JSON.parse(raw);
+    save(sessionRecord(saved.session_id, saved.generation, saved.pending));
+    if (session.pending) pendingNotice();
+    else await refresh();
+  } catch {
+    invalidate();
+  } finally {
+    controls(false);
+  }
+}
+window.addEventListener('pageshow', event => {
+  if (event.persisted) window.location.reload();
+});
+restore();
+</script>
+</body>
+</html>

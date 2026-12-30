@@ -68,24 +68,26 @@ class BaseNode(ABC):
             from knowledge.utils.task_utils import add_running_task
             add_running_task(task_id, self.name)
 
-        self.logger.info(f"--- {self.name} 开始 ---")
-
+        completed = False
         try:
+            self.logger.info(f"--- {self.name} 开始 ---")
             result = self.process(state)
             self.logger.info(f"--- {self.name} 完成 ---")
             if task_id:
                 from knowledge.utils.task_utils import add_done_task
                 add_done_task(task_id, self.name)
+            completed = True
             return result
         except ImportProcessError:
             raise
         except Exception as e:
-            self.logger.error(f"{self.name} 执行失败: {e}")
-            raise ImportProcessError(
-                message=str(e),
-                node_name=self.name,
-                cause=e
-            )
+            self.logger.error("%s 执行失败", self.name)
+            raise ImportProcessError("导入节点执行失败", node_name=self.name, cause=e) from None
+        finally:
+            # 成功时 add_done_task 已清理。失败和取消只撤销当前节点的运行标记。
+            if task_id and not completed:
+                from knowledge.utils.task_utils import remove_running_task
+                remove_running_task(task_id, self.name)
 
     @abstractmethod
     def process(self, state: T) -> T:

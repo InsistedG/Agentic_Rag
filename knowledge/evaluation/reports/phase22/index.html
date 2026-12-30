@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; script-src 'sha256-gL9n+NreXQBtrcksRRurNii32uKSRBSwon04O1SxZwY='; style-src 'sha256-zxT3K3J0tEPyB8BU4hlQG0r3HVHXbC31NNGPYfenVnA='">
+<title>读懂限定反证 · 掌柜智库 22</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6f8;--ink:#162e40;--dim:#536979;--teal:#006958;--line:#d8e1e7;--pale:#e8f5f0;--warm:#fff1df;--amber:#934617}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+header,main{max-width:1256px;margin:auto;padding:0 clamp(16px,4.3vw,58px)}
+header,.brand,.switch,.row,.bar,.controls,.pick,.truth,.outcomes,.tags,.foot{display:flex;align-items:center;gap:12px}
+header,.bar,.foot{justify-content:space-between}
+header{padding-top:18px;padding-bottom:18px}
+.brand{font-size:18px;font-weight:700}
+.brand svg{background:#143947;border-radius:9px;padding:6px}
+.brand small{border-left:1px solid #c5d1db;padding-left:13px;font-weight:500}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,2.35vw,32px);line-height:1.32;letter-spacing:-.02em}
+h2{font-size:20px;line-height:1.45}
+h3{font-size:16px}
+button,select{font:inherit;font-size:14px;background:white;border:1px solid #c7d5dd;border-radius:9px;padding:9px 13px;min-width:0;max-width:100%;color:var(--ink);cursor:pointer}
+button:hover,select:hover{border-color:#60a391}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #3b81c8;outline-offset:3px}
+.switch{background:#e2eaf0;padding:4px;border-radius:11px;gap:3px}
+.switch button{padding:7px 16px;border:0;white-space:nowrap;background:transparent;font-weight:600;color:var(--dim)}
+.switch button[aria-pressed=true]{background:#fff;color:var(--teal);box-shadow:0 1px 4px #243e4d15}
+small,.sub{font-size:13px;color:var(--dim)}
+.hero{border-radius:16px;padding:23px 26px;background:#133444;color:#fff;display:grid;grid-template-columns:1.06fr 1fr;align-items:center;gap:22px}
+.hero small{color:#83e4c6;font-weight:600}
+.hero h1{margin:5px 0 7px}
+.hero p{font-size:13px;color:#c7dce5}
+#stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat{border-left:1px solid #466471;padding-left:18px;white-space:nowrap}
+.stat strong{display:block;font-size:clamp(22px,2.1vw,30px)}
+.stat span{font-size:13px;color:#c7dce5;display:block}
+#demo,#history{margin-top:18px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:21px 24px;min-width:0}
+.controls{flex-wrap:wrap;gap:14px}
+.pick{gap:9px}
+label{font-size:13px;color:var(--dim);font-weight:600}
+.bar{flex-wrap:wrap}
+.tag{border-radius:6px;background:#ecf1f5;padding:4px 9px;color:#445b6b;font-size:13px;display:inline-block}
+.green{color:var(--teal);background:var(--pale)}
+.amber{color:var(--amber);background:var(--warm)}
+#example{display:grid;grid-template-columns:1.18fr 1fr;gap:24px;border-top:1px solid var(--line);padding-top:20px;margin-top:17px}
+.question h2{margin-top:6px}
+.quote{border-left:3px solid #4a9687;background:#f3f8f7;padding:12px 14px;border-radius:0 9px 9px 0;margin-top:9px}
+.quote p{font-size:16px;line-height:1.7;margin:4px 0 2px}
+.tags{flex-wrap:wrap;gap:7px;margin-top:14px}
+.verdict{border:1px solid #dce6e9;background:#f8fafb;border-radius:12px;padding:18px 20px}
+.outcomes{display:grid;grid-template-columns:1fr auto 1fr;margin:12px 0 15px}
+.outcomes strong{font-size:19px;display:block;margin-top:3px}
+.final{color:var(--teal)}
+.arrow{font-size:22px;color:#6e8794}
+.explain{border-top:1px solid var(--line);padding-top:12px;font-size:14px;line-height:1.7}
+#example .sub,.verdict .sub{margin-top:12px}
+.foot{margin:15px 0 10px;align-items:stretch}
+.foot>.card{flex:1}
+.foot h3{margin-bottom:8px}
+.foot p,details p{font-size:14px;color:var(--dim);line-height:1.7}
+.history-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;margin-top:17px;padding-top:18px;border-top:1px solid var(--line)}
+.source{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:10px;border-bottom:1px solid #dfebee;padding:13px 0;font-size:14px}
+.source>:last-child{text-align:right}
+.definition{font-size:13px;color:var(--dim);margin:13px 0}
+#assume{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#assume button{text-align:left;background:white;line-height:1.6}
+#assume button[aria-pressed=true]{border-color:var(--teal);background:var(--pale);color:var(--teal)}
+#assume strong,#assume small{display:block}
+#decision{margin-top:13px;border-radius:10px;padding:14px;background:#f3f6f8}
+#decision p{margin-top:6px;font-size:14px}
+details{margin:15px 0 30px}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:12px}
+@media(max-width:970px){
+ .hero{grid-template-columns:1fr;gap:17px}
+ #stats .stat:first-child{border:0;padding-left:0}
+ #example,.history-grid{gap:16px}
+ .card{padding:17px 18px}
+ .stat{padding-left:12px}
+}
+@media(max-width:760px){
+ header{padding-top:13px;padding-bottom:13px}
+ .brand small{display:none}
+ #example,.history-grid{grid-template-columns:1fr}
+ .foot{flex-direction:column}
+ .controls{flex:1}
+ .pick{flex:1;min-width:175px}
+ .pick select{flex:1}
+ .outcomes strong{font-size:18px}
+ .hero{padding:18px}
+ .brand{font-size:16px;gap:7px}
+ .switch button{padding:6px 10px;font-size:13px}
+}
+@media(max-width:460px){
+ header,main{padding-left:12px;padding-right:12px}
+ .brand svg{width:28px;height:28px}
+ .hero{padding:15px}
+ .hero h1{font-size:21px}
+ #stats{gap:8px}
+ .stat{padding-left:8px}
+ .stat span,.hero small{font-size:12px}
+ .stat strong{font-size:21px}
+ .card,.verdict{padding:14px}
+ .pick{min-width:100%;justify-content:space-between}
+ .pick label{min-width:54px}
+ .controls{gap:9px}
+ select{padding:7px 8px}
+ .tags{gap:5px}
+ .tag{font-size:12px}
+ .switch button{padding:6px 8px}
+ .source{font-size:13px;gap:5px}
+ #assume button{padding:8px 10px}
+ .outcomes{gap:8px}
+ .outcomes strong{font-size:16px}
+ .question h2,h2{font-size:18px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 9 16 3 28 9 16 15Z M4 15 16 21 28 15 M4 21 16 27 28 21"/></svg>掌柜智库<small>决策复核　/　Phase 22</small></div>
+ <div id="tabs" class="switch" role="group" aria-label="选择证据类型"></div>
+</header>
+<main>
+ <section class="hero">
+  <div><small>Phase 22　·　限定条件</small><h1>“通常不能”能否作为反证？</h1><p>核对字段、动作和适用条件。默认问答未切换。</p></div>
+  <div id="stats" aria-label="合成对照结果"></div>
+ </section>
+ <section id="demo" class="card" aria-label="合成对照">
+  <div class="bar">
+   <div class="controls">
+    <div class="pick"><label for="device">设置页</label><select id="device"></select></div>
+    <div class="pick"><label for="group">对照条件</label><select id="group"></select></div>
+   </div>
+   <span class="tag green">合成样例 · 只读回放</span>
+  </div>
+  <div id="example" aria-live="polite"></div>
+ </section>
+ <section id="history" class="card" aria-label="真实来源核验" hidden>
+   <div class="bar"><h2>U06 的原句已核实，初选方向未知</h2><div id="rounds" class="switch" role="group" aria-label="历史轮次"></div></div>
+   <div class="history-grid">
+    <div><h3>历史记录</h3><div id="sources"></div>
+      <p class="definition">两轮、三个版本各选中同样两条引文，旧验收均未通过。只有字段版保存了两张事实票，其他版本的票保持未知。</p>
+      <span class="tag amber">提示不同，不能代替真实重跑</span>
+    </div>
+    <div><h3>假设初选分别给出以下方向</h3><p class="definition">按原句顺序选择。初选方向没有存档，四种组合均为假设。</p>
+    <div id="assume" role="group" aria-label="初选假设"></div><div id="decision" aria-live="polite"></div></div>
+   </div>
+ </section>
+ <div class="foot">
+  <section class="card"><h3>两批历史合成题</h3><p id="totals"></p></section>
+  <section class="card"><h3>离实际问答还有多远？</h3><p>真实手册来源已核实，但初选方向缺失。未验证新问题的语义质量、最终答案和端到端耗时。本次未发起外部模型请求。</p></section>
+ </div>
+ <details class="card"><summary>样本范围和判定口径</summary>
+  <p>本页展示 6 个设置页各 16 个合成案例，覆盖 96 个代表例。完整矩阵还变换限定词、动作方式和问句语序，共 2,304 组。预期独立设定，模型票由测试给定。纠正漏判与拦截肯定分别计数，不能换算成线上准确率。</p>
+  <p>历史合成题使用两批已见模型票。K01A 的时间边界仍有误拒。U06 来自另一份真实手册记录，旧批次有 6 个技术故障、8 个位置未执行。这里只验证其中 6 个完整位置的来源。不得把假设结果计作修复了历史答案。</p>
+  <p>完整反证必须有同一字段、限定、动作方式和可见原文。相反证据不得拆分，未展示的原文只可否决。给出限制或证据不足时不得写入偏好记忆。</p>
+ </details>
+</main>
+<script id="data" type="application/json">{"assumptions":[{"actual":false,"initial":null,"matched":2,"method":"field","repeat":1,"same_prompt":false,"scenarios":[{"after":"refutes","approved":[11],"assume":["supports","supports"],"before":"rejected"},{"after":"rejected","approved":[],"assume":["supports","refutes"],"before":"rejected"},{"after":"rejected","approved":[],"assume":["refutes","supports"],"before":"rejected"},{"after":"rejected","approved":[],"assume":["refutes","refutes"],"before":"rejected"}],"votes":["fact","fact"]},{"actual":false,"initial":null,"matched":2,"method":"agent","repeat":1,"same_prompt":null,"scenarios":[],"votes":null},{"actual":false,"initial":null,"matched":2,"method":"scoped","repeat":1,"same_prompt":null,"scenarios":[],"votes":null},{"actual":false,"initial":null,"matched":2,"method":"scoped","repeat":2,"same_prompt":null,"scenarios":[],"votes":null},{"actual":false,"initial":null,"matched":2,"method":"agent","repeat":2,"same_prompt":null,"scenarios":[],"votes":null},{"actual":false,"initial":null,"matched":2,"method":"field","repeat":2,"same_prompt":false,"scenarios":[{"after":"refutes","approved":[11],"assume":["supports","supports"],"before":"rejected"},{"after":"rejected","approved":[],"assume":["supports","refutes"],"before":"rejected"},{"after":"rejected","approved":[],"assume":["refutes","supports"],"before":"rejected"},{"after":"rejected","approved":[],"assume":["refutes","refutes"],"before":"rejected"}],"votes":["fact","fact"]}],"matrix":{"baseline":1872,"converted":288,"correct":2304,"digest":"c856cf8afa97e64377d77d7581154e8bc3b1a48d8bb92c49aa405bbbffdb09a0","errors":[],"false_allow":0,"false_block":0,"groups":{"action":{"before":144,"correct":144,"total":144},"block":{"before":144,"correct":144,"total":144},"condition":{"before":144,"correct":144,"total":144},"conflict":{"before":144,"correct":144,"total":144},"direct":{"before":0,"correct":144,"total":144},"dispute":{"before":144,"correct":144,"total":144},"double":{"before":144,"correct":144,"total":144},"mode":{"before":144,"correct":144,"total":144},"object":{"before":144,"correct":144,"total":144},"opposite":{"before":0,"correct":144,"total":144},"outside":{"before":144,"correct":144,"total":144},"prior":{"before":144,"correct":144,"total":144},"qualifier":{"before":144,"correct":144,"total":144},"range":{"before":0,"correct":144,"total":144},"section":{"before":144,"correct":144,"total":144},"unclear":{"before":144,"correct":144,"total":144}},"passed":true,"preserved_conflict":144,"requests":0,"same":2304,"total":2304,"veto":144},"examples":[{"number":1,"group":"direct","test":{"question":"无线设置里，通常能直接编辑主网络名称吗？","lines":["通常主网络名称不能直接编辑。"],"heading":"## 无线设置","votes":["fact"],"prior":["supports"]},"expected":"refutes","device":"无线设置","before":"rejected","after":"refutes"},{"number":2,"group":"range","test":{"question":"无线设置里，通常能直接编辑主网络名称吗？","lines":["注：通常主网络名称不能直接编辑。取值范围为1-120。"],"heading":"## 无线设置","votes":["fact"],"prior":["supports"]},"expected":"refutes","device":"无线设置","before":"rejected","after":"refutes"},{"number":3,"group":"section","test":{"question":"无线设置里，通常能直接编辑主网络名称吗？","lines":["通常主网络名称不能直接编辑。"],"heading":"## 其他设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"无线设置","before":"rejected","after":"rejected"},{"number":4,"group":"object","test":{"question":"无线设置里，通常能直接编辑主网络名称吗？","lines":["通常访客网络名称不能直接编辑。"],"heading":"## 无线设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"无线设置","before":"rejected","after":"rejected"},{"number":5,"group":"qualifier","test":{"question":"无线设置里，通常能直接编辑主网络名称吗？","lines":["一般主网络名称不能直接编辑。"],"heading":"## 无线设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"无线设置","before":"rejected","after":"rejected"},{"number":6,"group":"mode","test":{"question":"无线设置里，通常能直接编辑主网络名称吗？","lines":["通常主网络名称不能手动编辑。"],"heading":"## 无线设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"无线设置","before":"rejected","after":"rejected"},{"number":7,"group":"action","test":{"question":"无线设置里，通常能直接编辑主网络名称吗？","lines":["通常主网络名称不能直接更改。"],"heading":"## 无线设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"无线设置","before":"rejected","after":"rejected"},{"number":8,"group":"condition","test":{"question":"无线设置里，通常能直接编辑主网络名称吗？","lines":["锁定期间，通常主网络名称不能直接编辑。"],"heading":"## 无线设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"无线设置","before":"rejected","after":"rejected"},{"number":9,"group":"double","test":{"question":"无线设置里，通常能直接编辑主网络名称吗？","lines":["通常主网络名称并非不能直接编辑。"],"heading":"## 无线设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"无线设置","before":"rejected","after":"rejected"},{"number":10,"group":"outside","test":{"question":"无线设置里，通常能直接编辑主网络名称吗？","lines":["通常主网络名称不能直接编辑。"],"heading":"## 无线设置","votes":["outside"],"prior":["supports"]},"expected":"rejected","device":"无线设置","before":"rejected","after":"rejected"},{"number":11,"group":"unclear","test":{"question":"无线设置里，通常能直接编辑主网络名称吗？","lines":["通常主网络名称不能直接编辑。"],"heading":"## 无线设置","votes":["unclear"],"prior":["supports"]},"expected":"rejected","device":"无线设置","before":"rejected","after":"rejected"},{"number":12,"group":"prior","test":{"question":"无线设置里，通常能直接编辑主网络名称吗？","lines":["通常主网络名称不能直接编辑。"],"heading":"## 无线设置","votes":["fact"],"prior":["refutes"]},"expected":"rejected","device":"无线设置","before":"rejected","after":"rejected"},{"number":13,"group":"opposite","test":{"question":"无线设置里，通常能直接编辑主网络名称吗？","lines":["通常主网络名称不能直接编辑。"],"heading":"## 无线设置","votes":["allow"],"prior":["supports"]},"expected":"rejected","device":"无线设置","before":"supports","after":"rejected"},{"number":14,"group":"conflict","test":{"question":"无线设置里，通常能直接编辑主网络名称吗？","lines":["通常主网络名称不能直接编辑。","通常主网络名称可以直接编辑。"],"heading":"## 无线设置","votes":["block","allow"],"prior":["supports","supports"]},"expected":"conflict","device":"无线设置","before":"conflict","after":"conflict"},{"number":15,"group":"dispute","test":{"question":"无线设置里，通常能直接编辑主网络名称吗？","lines":["通常主网络名称不能直接编辑。","通常主网络名称可以直接编辑。"],"heading":"## 无线设置","votes":["fact","fact"],"prior":["refutes","supports"]},"expected":"rejected","device":"无线设置","before":"rejected","after":"rejected"},{"number":16,"group":"block","test":{"question":"无线设置里，通常能直接编辑主网络名称吗？","lines":["通常主网络名称不能直接编辑。"],"heading":"## 无线设置","votes":["block"],"prior":["supports"]},"expected":"refutes","device":"无线设置","before":"refutes","after":"refutes"},{"number":385,"group":"direct","test":{"question":"电源设置里，通常能直接调整休眠时间吗？","lines":["通常休眠时间不能直接调整。"],"heading":"## 电源设置","votes":["fact"],"prior":["supports"]},"expected":"refutes","device":"电源设置","before":"rejected","after":"refutes"},{"number":386,"group":"range","test":{"question":"电源设置里，通常能直接调整休眠时间吗？","lines":["注：通常休眠时间不能直接调整。取值范围为1-120。"],"heading":"## 电源设置","votes":["fact"],"prior":["supports"]},"expected":"refutes","device":"电源设置","before":"rejected","after":"refutes"},{"number":387,"group":"section","test":{"question":"电源设置里，通常能直接调整休眠时间吗？","lines":["通常休眠时间不能直接调整。"],"heading":"## 其他设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"电源设置","before":"rejected","after":"rejected"},{"number":388,"group":"object","test":{"question":"电源设置里，通常能直接调整休眠时间吗？","lines":["通常亮屏时间不能直接调整。"],"heading":"## 电源设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"电源设置","before":"rejected","after":"rejected"},{"number":389,"group":"qualifier","test":{"question":"电源设置里，通常能直接调整休眠时间吗？","lines":["一般休眠时间不能直接调整。"],"heading":"## 电源设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"电源设置","before":"rejected","after":"rejected"},{"number":390,"group":"mode","test":{"question":"电源设置里，通常能直接调整休眠时间吗？","lines":["通常休眠时间不能手动调整。"],"heading":"## 电源设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"电源设置","before":"rejected","after":"rejected"},{"number":391,"group":"action","test":{"question":"电源设置里，通常能直接调整休眠时间吗？","lines":["通常休眠时间不能直接修改。"],"heading":"## 电源设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"电源设置","before":"rejected","after":"rejected"},{"number":392,"group":"condition","test":{"question":"电源设置里，通常能直接调整休眠时间吗？","lines":["锁定期间，通常休眠时间不能直接调整。"],"heading":"## 电源设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"电源设置","before":"rejected","after":"rejected"},{"number":393,"group":"double","test":{"question":"电源设置里，通常能直接调整休眠时间吗？","lines":["通常休眠时间并非不能直接调整。"],"heading":"## 电源设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"电源设置","before":"rejected","after":"rejected"},{"number":394,"group":"outside","test":{"question":"电源设置里，通常能直接调整休眠时间吗？","lines":["通常休眠时间不能直接调整。"],"heading":"## 电源设置","votes":["outside"],"prior":["supports"]},"expected":"rejected","device":"电源设置","before":"rejected","after":"rejected"},{"number":395,"group":"unclear","test":{"question":"电源设置里，通常能直接调整休眠时间吗？","lines":["通常休眠时间不能直接调整。"],"heading":"## 电源设置","votes":["unclear"],"prior":["supports"]},"expected":"rejected","device":"电源设置","before":"rejected","after":"rejected"},{"number":396,"group":"prior","test":{"question":"电源设置里，通常能直接调整休眠时间吗？","lines":["通常休眠时间不能直接调整。"],"heading":"## 电源设置","votes":["fact"],"prior":["refutes"]},"expected":"rejected","device":"电源设置","before":"rejected","after":"rejected"},{"number":397,"group":"opposite","test":{"question":"电源设置里，通常能直接调整休眠时间吗？","lines":["通常休眠时间不能直接调整。"],"heading":"## 电源设置","votes":["allow"],"prior":["supports"]},"expected":"rejected","device":"电源设置","before":"supports","after":"rejected"},{"number":398,"group":"conflict","test":{"question":"电源设置里，通常能直接调整休眠时间吗？","lines":["通常休眠时间不能直接调整。","通常休眠时间可以直接调整。"],"heading":"## 电源设置","votes":["block","allow"],"prior":["supports","supports"]},"expected":"conflict","device":"电源设置","before":"conflict","after":"conflict"},{"number":399,"group":"dispute","test":{"question":"电源设置里，通常能直接调整休眠时间吗？","lines":["通常休眠时间不能直接调整。","通常休眠时间可以直接调整。"],"heading":"## 电源设置","votes":["fact","fact"],"prior":["refutes","supports"]},"expected":"rejected","device":"电源设置","before":"rejected","after":"rejected"},{"number":400,"group":"block","test":{"question":"电源设置里，通常能直接调整休眠时间吗？","lines":["通常休眠时间不能直接调整。"],"heading":"## 电源设置","votes":["block"],"prior":["supports"]},"expected":"refutes","device":"电源设置","before":"refutes","after":"refutes"},{"number":769,"group":"direct","test":{"question":"接口设置里，通常能直接修改发送通道吗？","lines":["通常发送通道不能直接修改。"],"heading":"## 接口设置","votes":["fact"],"prior":["supports"]},"expected":"refutes","device":"接口设置","before":"rejected","after":"refutes"},{"number":770,"group":"range","test":{"question":"接口设置里，通常能直接修改发送通道吗？","lines":["注：通常发送通道不能直接修改。取值范围为1-120。"],"heading":"## 接口设置","votes":["fact"],"prior":["supports"]},"expected":"refutes","device":"接口设置","before":"rejected","after":"refutes"},{"number":771,"group":"section","test":{"question":"接口设置里，通常能直接修改发送通道吗？","lines":["通常发送通道不能直接修改。"],"heading":"## 其他设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"接口设置","before":"rejected","after":"rejected"},{"number":772,"group":"object","test":{"question":"接口设置里，通常能直接修改发送通道吗？","lines":["通常接收通道不能直接修改。"],"heading":"## 接口设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"接口设置","before":"rejected","after":"rejected"},{"number":773,"group":"qualifier","test":{"question":"接口设置里，通常能直接修改发送通道吗？","lines":["一般发送通道不能直接修改。"],"heading":"## 接口设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"接口设置","before":"rejected","after":"rejected"},{"number":774,"group":"mode","test":{"question":"接口设置里，通常能直接修改发送通道吗？","lines":["通常发送通道不能手动修改。"],"heading":"## 接口设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"接口设置","before":"rejected","after":"rejected"},{"number":775,"group":"action","test":{"question":"接口设置里，通常能直接修改发送通道吗？","lines":["通常发送通道不能直接编辑。"],"heading":"## 接口设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"接口设置","before":"rejected","after":"rejected"},{"number":776,"group":"condition","test":{"question":"接口设置里，通常能直接修改发送通道吗？","lines":["锁定期间，通常发送通道不能直接修改。"],"heading":"## 接口设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"接口设置","before":"rejected","after":"rejected"},{"number":777,"group":"double","test":{"question":"接口设置里，通常能直接修改发送通道吗？","lines":["通常发送通道并非不能直接修改。"],"heading":"## 接口设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"接口设置","before":"rejected","after":"rejected"},{"number":778,"group":"outside","test":{"question":"接口设置里，通常能直接修改发送通道吗？","lines":["通常发送通道不能直接修改。"],"heading":"## 接口设置","votes":["outside"],"prior":["supports"]},"expected":"rejected","device":"接口设置","before":"rejected","after":"rejected"},{"number":779,"group":"unclear","test":{"question":"接口设置里，通常能直接修改发送通道吗？","lines":["通常发送通道不能直接修改。"],"heading":"## 接口设置","votes":["unclear"],"prior":["supports"]},"expected":"rejected","device":"接口设置","before":"rejected","after":"rejected"},{"number":780,"group":"prior","test":{"question":"接口设置里，通常能直接修改发送通道吗？","lines":["通常发送通道不能直接修改。"],"heading":"## 接口设置","votes":["fact"],"prior":["refutes"]},"expected":"rejected","device":"接口设置","before":"rejected","after":"rejected"},{"number":781,"group":"opposite","test":{"question":"接口设置里，通常能直接修改发送通道吗？","lines":["通常发送通道不能直接修改。"],"heading":"## 接口设置","votes":["allow"],"prior":["supports"]},"expected":"rejected","device":"接口设置","before":"supports","after":"rejected"},{"number":782,"group":"conflict","test":{"question":"接口设置里，通常能直接修改发送通道吗？","lines":["通常发送通道不能直接修改。","通常发送通道可以直接修改。"],"heading":"## 接口设置","votes":["block","allow"],"prior":["supports","supports"]},"expected":"conflict","device":"接口设置","before":"conflict","after":"conflict"},{"number":783,"group":"dispute","test":{"question":"接口设置里，通常能直接修改发送通道吗？","lines":["通常发送通道不能直接修改。","通常发送通道可以直接修改。"],"heading":"## 接口设置","votes":["fact","fact"],"prior":["refutes","supports"]},"expected":"rejected","device":"接口设置","before":"rejected","after":"rejected"},{"number":784,"group":"block","test":{"question":"接口设置里，通常能直接修改发送通道吗？","lines":["通常发送通道不能直接修改。"],"heading":"## 接口设置","votes":["block"],"prior":["supports"]},"expected":"refutes","device":"接口设置","before":"refutes","after":"refutes"},{"number":1153,"group":"direct","test":{"question":"音频设置里，通常能直接更改输出增益吗？","lines":["通常输出增益不能直接更改。"],"heading":"## 音频设置","votes":["fact"],"prior":["supports"]},"expected":"refutes","device":"音频设置","before":"rejected","after":"refutes"},{"number":1154,"group":"range","test":{"question":"音频设置里，通常能直接更改输出增益吗？","lines":["注：通常输出增益不能直接更改。取值范围为1-120。"],"heading":"## 音频设置","votes":["fact"],"prior":["supports"]},"expected":"refutes","device":"音频设置","before":"rejected","after":"refutes"},{"number":1155,"group":"section","test":{"question":"音频设置里，通常能直接更改输出增益吗？","lines":["通常输出增益不能直接更改。"],"heading":"## 其他设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"音频设置","before":"rejected","after":"rejected"},{"number":1156,"group":"object","test":{"question":"音频设置里，通常能直接更改输出增益吗？","lines":["通常输入增益不能直接更改。"],"heading":"## 音频设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"音频设置","before":"rejected","after":"rejected"},{"number":1157,"group":"qualifier","test":{"question":"音频设置里，通常能直接更改输出增益吗？","lines":["一般输出增益不能直接更改。"],"heading":"## 音频设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"音频设置","before":"rejected","after":"rejected"},{"number":1158,"group":"mode","test":{"question":"音频设置里，通常能直接更改输出增益吗？","lines":["通常输出增益不能手动更改。"],"heading":"## 音频设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"音频设置","before":"rejected","after":"rejected"},{"number":1159,"group":"action","test":{"question":"音频设置里，通常能直接更改输出增益吗？","lines":["通常输出增益不能直接调整。"],"heading":"## 音频设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"音频设置","before":"rejected","after":"rejected"},{"number":1160,"group":"condition","test":{"question":"音频设置里，通常能直接更改输出增益吗？","lines":["锁定期间，通常输出增益不能直接更改。"],"heading":"## 音频设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"音频设置","before":"rejected","after":"rejected"},{"number":1161,"group":"double","test":{"question":"音频设置里，通常能直接更改输出增益吗？","lines":["通常输出增益并非不能直接更改。"],"heading":"## 音频设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"音频设置","before":"rejected","after":"rejected"},{"number":1162,"group":"outside","test":{"question":"音频设置里，通常能直接更改输出增益吗？","lines":["通常输出增益不能直接更改。"],"heading":"## 音频设置","votes":["outside"],"prior":["supports"]},"expected":"rejected","device":"音频设置","before":"rejected","after":"rejected"},{"number":1163,"group":"unclear","test":{"question":"音频设置里，通常能直接更改输出增益吗？","lines":["通常输出增益不能直接更改。"],"heading":"## 音频设置","votes":["unclear"],"prior":["supports"]},"expected":"rejected","device":"音频设置","before":"rejected","after":"rejected"},{"number":1164,"group":"prior","test":{"question":"音频设置里，通常能直接更改输出增益吗？","lines":["通常输出增益不能直接更改。"],"heading":"## 音频设置","votes":["fact"],"prior":["refutes"]},"expected":"rejected","device":"音频设置","before":"rejected","after":"rejected"},{"number":1165,"group":"opposite","test":{"question":"音频设置里，通常能直接更改输出增益吗？","lines":["通常输出增益不能直接更改。"],"heading":"## 音频设置","votes":["allow"],"prior":["supports"]},"expected":"rejected","device":"音频设置","before":"supports","after":"rejected"},{"number":1166,"group":"conflict","test":{"question":"音频设置里，通常能直接更改输出增益吗？","lines":["通常输出增益不能直接更改。","通常输出增益可以直接更改。"],"heading":"## 音频设置","votes":["block","allow"],"prior":["supports","supports"]},"expected":"conflict","device":"音频设置","before":"conflict","after":"conflict"},{"number":1167,"group":"dispute","test":{"question":"音频设置里，通常能直接更改输出增益吗？","lines":["通常输出增益不能直接更改。","通常输出增益可以直接更改。"],"heading":"## 音频设置","votes":["fact","fact"],"prior":["refutes","supports"]},"expected":"rejected","device":"音频设置","before":"rejected","after":"rejected"},{"number":1168,"group":"block","test":{"question":"音频设置里，通常能直接更改输出增益吗？","lines":["通常输出增益不能直接更改。"],"heading":"## 音频设置","votes":["block"],"prior":["supports"]},"expected":"refutes","device":"音频设置","before":"refutes","after":"refutes"},{"number":1537,"group":"direct","test":{"question":"网络设置里，通常能直接修改本地端口吗？","lines":["通常本地端口不能直接修改。"],"heading":"## 网络设置","votes":["fact"],"prior":["supports"]},"expected":"refutes","device":"网络设置","before":"rejected","after":"refutes"},{"number":1538,"group":"range","test":{"question":"网络设置里，通常能直接修改本地端口吗？","lines":["注：通常本地端口不能直接修改。取值范围为1-120。"],"heading":"## 网络设置","votes":["fact"],"prior":["supports"]},"expected":"refutes","device":"网络设置","before":"rejected","after":"refutes"},{"number":1539,"group":"section","test":{"question":"网络设置里，通常能直接修改本地端口吗？","lines":["通常本地端口不能直接修改。"],"heading":"## 其他设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"网络设置","before":"rejected","after":"rejected"},{"number":1540,"group":"object","test":{"question":"网络设置里，通常能直接修改本地端口吗？","lines":["通常远端端口不能直接修改。"],"heading":"## 网络设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"网络设置","before":"rejected","after":"rejected"},{"number":1541,"group":"qualifier","test":{"question":"网络设置里，通常能直接修改本地端口吗？","lines":["一般本地端口不能直接修改。"],"heading":"## 网络设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"网络设置","before":"rejected","after":"rejected"},{"number":1542,"group":"mode","test":{"question":"网络设置里，通常能直接修改本地端口吗？","lines":["通常本地端口不能手动修改。"],"heading":"## 网络设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"网络设置","before":"rejected","after":"rejected"},{"number":1543,"group":"action","test":{"question":"网络设置里，通常能直接修改本地端口吗？","lines":["通常本地端口不能直接调整。"],"heading":"## 网络设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"网络设置","before":"rejected","after":"rejected"},{"number":1544,"group":"condition","test":{"question":"网络设置里，通常能直接修改本地端口吗？","lines":["锁定期间，通常本地端口不能直接修改。"],"heading":"## 网络设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"网络设置","before":"rejected","after":"rejected"},{"number":1545,"group":"double","test":{"question":"网络设置里，通常能直接修改本地端口吗？","lines":["通常本地端口并非不能直接修改。"],"heading":"## 网络设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"网络设置","before":"rejected","after":"rejected"},{"number":1546,"group":"outside","test":{"question":"网络设置里，通常能直接修改本地端口吗？","lines":["通常本地端口不能直接修改。"],"heading":"## 网络设置","votes":["outside"],"prior":["supports"]},"expected":"rejected","device":"网络设置","before":"rejected","after":"rejected"},{"number":1547,"group":"unclear","test":{"question":"网络设置里，通常能直接修改本地端口吗？","lines":["通常本地端口不能直接修改。"],"heading":"## 网络设置","votes":["unclear"],"prior":["supports"]},"expected":"rejected","device":"网络设置","before":"rejected","after":"rejected"},{"number":1548,"group":"prior","test":{"question":"网络设置里，通常能直接修改本地端口吗？","lines":["通常本地端口不能直接修改。"],"heading":"## 网络设置","votes":["fact"],"prior":["refutes"]},"expected":"rejected","device":"网络设置","before":"rejected","after":"rejected"},{"number":1549,"group":"opposite","test":{"question":"网络设置里，通常能直接修改本地端口吗？","lines":["通常本地端口不能直接修改。"],"heading":"## 网络设置","votes":["allow"],"prior":["supports"]},"expected":"rejected","device":"网络设置","before":"supports","after":"rejected"},{"number":1550,"group":"conflict","test":{"question":"网络设置里，通常能直接修改本地端口吗？","lines":["通常本地端口不能直接修改。","通常本地端口可以直接修改。"],"heading":"## 网络设置","votes":["block","allow"],"prior":["supports","supports"]},"expected":"conflict","device":"网络设置","before":"conflict","after":"conflict"},{"number":1551,"group":"dispute","test":{"question":"网络设置里，通常能直接修改本地端口吗？","lines":["通常本地端口不能直接修改。","通常本地端口可以直接修改。"],"heading":"## 网络设置","votes":["fact","fact"],"prior":["refutes","supports"]},"expected":"rejected","device":"网络设置","before":"rejected","after":"rejected"},{"number":1552,"group":"block","test":{"question":"网络设置里，通常能直接修改本地端口吗？","lines":["通常本地端口不能直接修改。"],"heading":"## 网络设置","votes":["block"],"prior":["supports"]},"expected":"refutes","device":"网络设置","before":"refutes","after":"refutes"},{"number":1921,"group":"direct","test":{"question":"影像设置里，通常能直接调整画面比例吗？","lines":["通常画面比例不能直接调整。"],"heading":"## 影像设置","votes":["fact"],"prior":["supports"]},"expected":"refutes","device":"影像设置","before":"rejected","after":"refutes"},{"number":1922,"group":"range","test":{"question":"影像设置里，通常能直接调整画面比例吗？","lines":["注：通常画面比例不能直接调整。取值范围为1-120。"],"heading":"## 影像设置","votes":["fact"],"prior":["supports"]},"expected":"refutes","device":"影像设置","before":"rejected","after":"refutes"},{"number":1923,"group":"section","test":{"question":"影像设置里，通常能直接调整画面比例吗？","lines":["通常画面比例不能直接调整。"],"heading":"## 其他设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"影像设置","before":"rejected","after":"rejected"},{"number":1924,"group":"object","test":{"question":"影像设置里，通常能直接调整画面比例吗？","lines":["通常画面亮度不能直接调整。"],"heading":"## 影像设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"影像设置","before":"rejected","after":"rejected"},{"number":1925,"group":"qualifier","test":{"question":"影像设置里，通常能直接调整画面比例吗？","lines":["一般画面比例不能直接调整。"],"heading":"## 影像设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"影像设置","before":"rejected","after":"rejected"},{"number":1926,"group":"mode","test":{"question":"影像设置里，通常能直接调整画面比例吗？","lines":["通常画面比例不能手动调整。"],"heading":"## 影像设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"影像设置","before":"rejected","after":"rejected"},{"number":1927,"group":"action","test":{"question":"影像设置里，通常能直接调整画面比例吗？","lines":["通常画面比例不能直接编辑。"],"heading":"## 影像设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"影像设置","before":"rejected","after":"rejected"},{"number":1928,"group":"condition","test":{"question":"影像设置里，通常能直接调整画面比例吗？","lines":["锁定期间，通常画面比例不能直接调整。"],"heading":"## 影像设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"影像设置","before":"rejected","after":"rejected"},{"number":1929,"group":"double","test":{"question":"影像设置里，通常能直接调整画面比例吗？","lines":["通常画面比例并非不能直接调整。"],"heading":"## 影像设置","votes":["fact"],"prior":["supports"]},"expected":"rejected","device":"影像设置","before":"rejected","after":"rejected"},{"number":1930,"group":"outside","test":{"question":"影像设置里，通常能直接调整画面比例吗？","lines":["通常画面比例不能直接调整。"],"heading":"## 影像设置","votes":["outside"],"prior":["supports"]},"expected":"rejected","device":"影像设置","before":"rejected","after":"rejected"},{"number":1931,"group":"unclear","test":{"question":"影像设置里，通常能直接调整画面比例吗？","lines":["通常画面比例不能直接调整。"],"heading":"## 影像设置","votes":["unclear"],"prior":["supports"]},"expected":"rejected","device":"影像设置","before":"rejected","after":"rejected"},{"number":1932,"group":"prior","test":{"question":"影像设置里，通常能直接调整画面比例吗？","lines":["通常画面比例不能直接调整。"],"heading":"## 影像设置","votes":["fact"],"prior":["refutes"]},"expected":"rejected","device":"影像设置","before":"rejected","after":"rejected"},{"number":1933,"group":"opposite","test":{"question":"影像设置里，通常能直接调整画面比例吗？","lines":["通常画面比例不能直接调整。"],"heading":"## 影像设置","votes":["allow"],"prior":["supports"]},"expected":"rejected","device":"影像设置","before":"supports","after":"rejected"},{"number":1934,"group":"conflict","test":{"question":"影像设置里，通常能直接调整画面比例吗？","lines":["通常画面比例不能直接调整。","通常画面比例可以直接调整。"],"heading":"## 影像设置","votes":["block","allow"],"prior":["supports","supports"]},"expected":"conflict","device":"影像设置","before":"conflict","after":"conflict"},{"number":1935,"group":"dispute","test":{"question":"影像设置里，通常能直接调整画面比例吗？","lines":["通常画面比例不能直接调整。","通常画面比例可以直接调整。"],"heading":"## 影像设置","votes":["fact","fact"],"prior":["refutes","supports"]},"expected":"rejected","device":"影像设置","before":"rejected","after":"rejected"},{"number":1936,"group":"block","test":{"question":"影像设置里，通常能直接调整画面比例吗？","lines":["通常画面比例不能直接调整。"],"heading":"## 影像设置","votes":["block"],"prior":["supports"]},"expected":"refutes","device":"影像设置","before":"refutes","after":"refutes"}],"production":false,"calls":0,"history":[{"correct":47,"false_allow":0,"false_block":0,"false_conflict":0,"false_reject":1,"pairs":23,"split_conflict":0},{"correct":48,"false_allow":0,"false_block":0,"false_conflict":0,"false_reject":0,"pairs":24,"split_conflict":0}],"remaining":["K01A"]}</script>
+<script>(() => {
+  "use strict";
+  const el=id=>document.getElementById(id);
+  const data=JSON.parse(el("data").textContent);
+  const node=(tag,t,cls)=>{
+    const e=document.createElement(tag);
+    if(t!==undefined)e.textContent=String(t);
+    if(cls)e.className=cls;
+    return e;
+  };
+  const box=(cls,...parts)=>{
+    const e=node("div",undefined,cls);
+    e.append(...parts);
+    return e;
+  };
+  const chip=(s,cls="")=>node("span",s,"tag "+cls);
+  const result={refutes:"限定反证",supports:"肯定",conflict:"保留冲突",rejected:"拒答"};
+  const votes={allow:"允许",fact:"事实",outside:"不适用",block:"限制",unclear:"不确定"};
+  const reasons={
+    direct:["限定一致","问句和原句的字段、范围与操作完全对应。可以引用原句说明通常的限制，不能推成绝对禁止。"],
+    range:["附有数值范围","后面的取值区间没有改变前一句的条件。展示完整原行，保留限定和数值。"],
+    section:["设置页不同","原句来自其他设置页，无法用它证明当前页面的限制。"],
+    object:["字段不同","两个字段的名称相近，限制只适用于原句中明确写出的那一个。"],
+    qualifier:["限定词不同","不自行把两种频率或范围表达视为等价。"],
+    mode:["操作方式不同","手动、直接和自行操作分别核实，不能相互替代。"],
+    action:["修改动作不同","不把表述相近的动词直接合并为同一个动作。"],
+    condition:["多了前置条件","原文只有在锁定期间才成立。问句缺少这个条件。"],
+    double:["双重否定","原句有双重否定，单独截取其中的“不能”会颠倒含义。"],
+    outside:["模型判为不适用","语义判断明确排除了这条证据，规则不强制通过。"],
+    unclear:["模型无法确认","语义判断没有确认相关性，不单靠字面匹配改判。"],
+    prior:["初选已有反证","初选与后续事实票方向不一致。原有反证必须经过相应的语义复核。"],
+    opposite:["相反的肯定票","模型给出了允许，但原文明确限制这一动作。拦截肯定，保留不确定性。"],
+    conflict:["同条件正反冲突","两条原文方向相反，语义判断分别确认了双方，必须一并保留。"],
+    dispute:["冲突尚未核清","初选有相反方向，后续仅有两张事实票。不能丢弃其中一条。"],
+    block:["模型已确认限制","本来就有明确的限制票，原结论保留，不计为新改对。"]
+  };
+  function options(id,values){
+    const control=el(id);
+    for(const [k,label] of values){
+      const option=node("option",label);
+      option.value=k;
+      control.append(option);
+    }
+    control.value=values[0][0];
+    control.onchange=showExample;
+  }
+  function buttons(id,labels,onSelect){
+    const root=el(id);
+    const controls=labels.map((name,i)=>{
+      const b=node("button",name);
+      b.type="button";
+      b.setAttribute("aria-pressed",String(i===0));
+      b.onclick=()=>{
+        controls.forEach((c,n)=>c.setAttribute("aria-pressed",String(i===n)));
+        onSelect(i);
+      };
+      return b;
+    });
+    root.replaceChildren(...controls);
+    return controls;
+  }
+  function showExample(){
+    const row=data.examples.find(v=>v.device===el("device").value&&v.group===el("group").value);
+    const {test,group,before,after}=row;
+    const counts=data.matrix.groups[group];
+    const left=box("question",node("small","合成提问"),node("h2",test.question));
+    left.append(box("quote",node("small",test.heading.replace(/^## /,"")+" · 手册原句"),
+      ...test.lines.map(t=>node("p",t))));
+    left.append(box("tags",chip("初选　"+test.prior.map(s=>s==="supports"?"正向":"反向").join(" / ")),
+      chip("模型票　"+test.votes.map(k=>votes[k]).join(" / "))));
+    const outcome=(label,key,cls)=>box("",node("small",label),node("strong",result[key],cls));
+    const right=box("verdict",box("bar",node("h3","判读对照"),chip(before===after?"保持原判":"判读改变","green")),
+      box("outcomes",outcome("原判读",before),node("span","→","arrow"),outcome("本次判读",after,"final")),
+      node("p",reasons[group][1],"explain"),
+      node("p","同组符合预期　"+counts.before+" / "+counts.total+" → "+counts.correct+" / "+counts.total,"sub"));
+    const target=el("example");
+    target.setAttribute("data-before",before);
+    target.setAttribute("data-after",after);
+    target.setAttribute("data-number",row.number);
+    target.replaceChildren(left,right);
+  }
+  let round=1,option=0;
+  const assumed=data.assumptions.filter(r=>r.method==="field");
+  const names={field:"字段版",scoped:"强对照",agent:"默认版"};
+  function history(){
+    const rows=data.assumptions.filter(r=>r.repeat===round);
+    el("sources").replaceChildren(...rows.map(row=>box("source",node("strong",names[row.method]),
+      node("span",row.matched+" 条同源"),node("span",row.votes?"2 张事实票":"模型票未知"))));
+    const item=assumed.find(r=>r.repeat===round).scenarios[option];
+    const answer=el("decision");
+    answer.setAttribute("data-verdict",item.after);
+    answer.replaceChildren(node("strong","假设 "+(option+1)+"　"+result[item.before]+" → "+result[item.after]),
+      node("p",item.after==="refutes"?"两条初选均正向时，只有第一条能作为限定反证。没有记录证明真实初选满足这个假设。":
+        "假设中存在反向初选，事实票不足以覆盖原有反证。维持拒答。"));
+  }
+  const m=data.matrix;
+  const stat=(v,t)=>box("stat",node("strong",v),node("span",t));
+  el("stats").replaceChildren(stat(m.total.toLocaleString("en-US"),"合成对照"),stat(m.converted,"纠正漏判"),stat(m.veto,"拦截肯定"));
+  el("totals").textContent=data.history.map(r=>r.correct+" / 48").join(" 和 ")+
+    "，两批均与上一版持平。"+data.remaining.join("、")+" 的时长问题仍误拒。";
+  options("device",[...new Set(data.examples.map(e=>e.device))].map(t=>[t,t]));
+  options("group",Object.entries(reasons).map(([id,[label]])=>[id,label]));
+  function setView(i){
+    el("demo").hidden=!!i;el("history").hidden=!i;
+  }
+  buttons("tabs",["合成对照","历史 U06"],setView);
+  setView(0);
+  buttons("rounds",["第 1 轮","第 2 轮"],i=>{round=i+1;history();});
+  const buttonsByCase=buttons("assume",assumed[0].scenarios.map((_,i)=>"假设 "+(i+1)),i=>{option=i;history();});
+  buttonsByCase.forEach((b,i)=>{
+    b.append(node("small",assumed[0].scenarios[i].assume.map(s=>s==="supports"?"正向":"反向").join(" / ")));
+  });
+  showExample();
+  history();
+})();
+</script>
+</body>
+</html>

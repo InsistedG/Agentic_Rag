@@ -1,0 +1,275 @@
+[
+  {
+    "id": "P01",
+    "title": "双计时器",
+    "lines": [
+      "连续采样时间不能超过90秒。"
+    ],
+    "tests": [
+      {
+        "question": "采样1.5分钟是否超时？",
+        "expected": "supports"
+      },
+      {
+        "question": "连续采样91000毫秒还能满足上限吗？",
+        "expected": "refutes"
+      }
+    ]
+  },
+  {
+    "id": "P02",
+    "title": "冷却间隔",
+    "lines": [
+      "每轮结束后需等待至少2分钟。"
+    ],
+    "tests": [
+      {
+        "question": "下一轮前等待119秒行吗？",
+        "expected": "refutes"
+      },
+      {
+        "question": "等满120秒再开始，符合等待要求吗？",
+        "expected": "supports"
+      }
+    ]
+  },
+  {
+    "id": "P03",
+    "title": "直流测量",
+    "lines": [
+      "在500mA量程下，测量时间不得超过60秒。"
+    ],
+    "tests": [
+      {
+        "question": "在0.5A量程下测量80秒会不会超限？",
+        "expected": "refutes"
+      },
+      {
+        "question": "在2A量程下测量80秒是不是也超限？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "P04",
+    "title": "电源范围",
+    "lines": [
+      "输入电压为9V至12V。"
+    ],
+    "tests": [
+      {
+        "question": "使用12000mV的输入电压，是否符合范围？",
+        "expected": "supports"
+      },
+      {
+        "question": "输入电压8.99V是否满足范围？",
+        "expected": "refutes"
+      }
+    ]
+  },
+  {
+    "id": "P05",
+    "title": "工作环境",
+    "lines": [
+      "工作温度范围为-5℃至35℃。"
+    ],
+    "tests": [
+      {
+        "question": "工作温度-5℃是否满足要求？",
+        "expected": "supports"
+      },
+      {
+        "question": "工作温度36℃能否达标？",
+        "expected": "refutes"
+      }
+    ]
+  },
+  {
+    "id": "P06",
+    "title": "严格小于",
+    "lines": [
+      "单次运行时间必须小于1小时。"
+    ],
+    "tests": [
+      {
+        "question": "运行3600秒算不算超出允许范围？",
+        "expected": "refutes"
+      },
+      {
+        "question": "运行59分钟能否满足时长要求？",
+        "expected": "supports"
+      }
+    ]
+  },
+  {
+    "id": "P07",
+    "title": "端口与电压",
+    "lines": [
+      "输出电压最高为12V。"
+    ],
+    "tests": [
+      {
+        "question": "输入电压15V是否符合规格？",
+        "expected": "rejected"
+      },
+      {
+        "question": "输出电压15V是否超限？",
+        "expected": "refutes"
+      }
+    ]
+  },
+  {
+    "id": "P08",
+    "title": "全称与存在",
+    "lines": [
+      "仅部分型号支持双频定位。"
+    ],
+    "tests": [
+      {
+        "question": "每个型号都支持双频定位吗？",
+        "expected": "refutes"
+      },
+      {
+        "question": "至少一种型号支持双频定位吗？",
+        "expected": "supports"
+      }
+    ]
+  },
+  {
+    "id": "P09",
+    "title": "版本边界",
+    "lines": [
+      "只有部分机型支持语音唤醒。"
+    ],
+    "tests": [
+      {
+        "question": "我手上这台能用语音唤醒吗？",
+        "expected": "rejected"
+      },
+      {
+        "question": "所有机型是不是都能语音唤醒？",
+        "expected": "refutes"
+      }
+    ]
+  },
+  {
+    "id": "P10",
+    "title": "只读状态",
+    "lines": [
+      "在只读模式下无法修改标签。"
+    ],
+    "tests": [
+      {
+        "question": "只读模式下能否修改标签？",
+        "expected": "refutes"
+      },
+      {
+        "question": "只读模式下是不是并不能修改标签？",
+        "expected": "refutes"
+      }
+    ]
+  },
+  {
+    "id": "P11",
+    "title": "供电状态",
+    "lines": [
+      "电池供电时禁止启动照明，外接电源时允许启动照明。"
+    ],
+    "tests": [
+      {
+        "question": "只用电池是不是开不了照明？",
+        "expected": "refutes"
+      },
+      {
+        "question": "外接电源可以启动照明吗？",
+        "expected": "supports"
+      }
+    ]
+  },
+  {
+    "id": "P12",
+    "title": "前提缺失",
+    "lines": [
+      "有线连接时可以上传日志。"
+    ],
+    "tests": [
+      {
+        "question": "无线连接时能上传日志吗？",
+        "expected": "rejected"
+      },
+      {
+        "question": "有线连接时能上传日志吗？",
+        "expected": "supports"
+      }
+    ]
+  },
+  {
+    "id": "P13",
+    "title": "无需安装",
+    "lines": [
+      "预览文档无需安装客户端。"
+    ],
+    "tests": [
+      {
+        "question": "不安装客户端也可以预览文档吗？",
+        "expected": "supports"
+      },
+      {
+        "question": "没安装客户端是不是就不能预览文档？",
+        "expected": "supports"
+      }
+    ]
+  },
+  {
+    "id": "P14",
+    "title": "互斥分支",
+    "lines": [
+      "标准模式允许保存快照，游客模式禁止保存快照。"
+    ],
+    "tests": [
+      {
+        "question": "标准模式下是不是无法保存快照？",
+        "expected": "supports"
+      },
+      {
+        "question": "游客模式下允许保存快照吗？",
+        "expected": "refutes"
+      }
+    ]
+  },
+  {
+    "id": "P15",
+    "title": "同条件冲突",
+    "lines": [
+      "增强模式允许导出图片。",
+      "增强模式禁止导出图片。"
+    ],
+    "tests": [
+      {
+        "question": "增强模式下能导出图片吗？",
+        "expected": "conflict"
+      },
+      {
+        "question": "增强模式下是不是不能导出图片？",
+        "expected": "conflict"
+      }
+    ]
+  },
+  {
+    "id": "P16",
+    "title": "独立动作",
+    "lines": [
+      "仅在手动模式下允许更新固件。"
+    ],
+    "tests": [
+      {
+        "question": "自动模式下能够更新固件吗？",
+        "expected": "refutes"
+      },
+      {
+        "question": "手动模式下更新固件可以吗？",
+        "expected": "supports"
+      }
+    ]
+  }
+]

@@ -4,7 +4,7 @@
 """
 
 import hashlib
-from typing import List, Dict, Any, Tuple
+from typing import List, Dict, Any
 
 from knowledge.processor.query_process.base import BaseNode, setup_logging
 from knowledge.processor.query_process.state import QueryGraphState
@@ -19,92 +19,49 @@ class RrfNode(BaseNode):
     name = "rrf"
 
     def process(self, state: QueryGraphState) -> QueryGraphState:
-        # Step 1: 收集四路检索结果
-        sources = {
-            "embedding": (
-                self._extract_entities(state.get("embedding_chunks")),
-                1.0,
-            ),
-            "hyde": (
-                self._extract_entities(state.get("hyde_embedding_chunks")),
-                1.0,
-            ),
-            "kg": (
-                self._extract_entities(state.get("kg_chunks")),
-                self.config.rrf_kg_weight,
-            ),
-            "web": (
-                self._normalize_web_docs(state.get("web_search_docs")),
-                self.config.rrf_kg_weight,
-            ),
+        if getattr(self, "retrieval", None) is not None:
+            from ..retrieval.contracts import EvidencePool
+            from ..retrieval.evidence import fuse, materialize
+
+            import json
+            pool = EvidencePool.model_validate_json(json.dumps(state["evidence_pool"], allow_nan=False))
+            rows = fuse(pool, self.config).get("root", [])
+            return {"rrf_chunks": materialize(pool, rows), "task_rankings": {"root": {"fused": rows}}}
+
+        channels = {
+            "embedding": self._extract_entities(state.get("embedding_chunks")),
+            "hyde": self._extract_entities(state.get("hyde_embedding_chunks")),
+            "kg": self._extract_entities(state.get("kg_chunks")),
+            "web": self._normalize_web_docs(state.get("web_search_docs")),
         }
-
-        self.logger.info(
-            f"RRF 输入: {', '.join(f'{k}={len(v[0])}' for k, v in sources.items())}"
-        )
-
-        # Step 2-5: 执行 RRF 融合
-        source_weights = list(sources.values())
-        rrf_results = self._reciprocal_rank_fusion(
-            source_weights,
-            k=self.config.rrf_k,
-            max_results=self.config.rrf_max_results,
-        )
-
-        # Step 6: 输出结果
-        rrf_chunks = [doc for doc, _ in rrf_results]
-        self.logger.info(f"RRF 融合完成，返回 {len(rrf_chunks)} 条结果")
-
-        if rrf_results:
-            scores = [s for _, s in rrf_results]
-            self.logger.info(f"分数范围: [{min(scores):.6f}, {max(scores):.6f}]")
-
-        return {"rrf_chunks": rrf_chunks}
-
-    # ================================================================== #
-    #                      RRF 算法实现                                   #
-    # ================================================================== #
-
-    @staticmethod
-    def _reciprocal_rank_fusion(
-        source_weights: List[Tuple[List[Dict], float]],
-        k: int = 60,
-        max_results: int = None,
-    ) -> List[Tuple[Dict, float]]:
-        """带权重的 RRF 融合。
-
-        公式: score(d) = Σ weight_i / (k + rank_i(d))
-
-        Args:
-            source_weights: [(文档列表, 权重), ...]
-            k: RRF 常数。默认 60。
-            max_results: 返回前 N 个，None 则全部返回。
-
-        Returns:
-            [(文档, 得分), ...] 按得分降序。
-        """
-        score_map: Dict[str, float] = {}
-        chunk_map: Dict[str, Dict] = {}
-
-        for rank_list, weight in source_weights:
-            for pos, item in enumerate(rank_list, start=1):
-                chunk_id = item.get("chunk_id")
-                if not chunk_id:
+        # Python 的稳定排序按固定渠道顺序、原位置打破同分。
+        pool = {}
+        for channel, hits in channels.items():
+            weight = getattr(self.config, f"rrf_{channel}_weight")
+            for rank, hit in enumerate(hits, 1):
+                raw = hit.get("chunk_id")
+                if raw is None or not str(raw).strip() or not (hit.get("content") or "").strip():
                     continue
-                score_map[chunk_id] = score_map.get(chunk_id, 0.0) + weight / (k + pos)
-                chunk_map.setdefault(chunk_id, item)
-
-        merged = sorted(
-            [(chunk_map[cid], score) for cid, score in score_map.items()],
-            key=lambda x: x[1],
-            reverse=True,
-        )
-
-        return merged[:max_results] if max_results else merged
-
-    # ================================================================== #
-    #                      工具方法                                        #
-    # ================================================================== #
+                source = "web" if channel == "web" else "local"
+                cid = str(raw).strip()
+                digits = cid.removeprefix("-")
+                if source == "local" and digits.isascii() and digits.isdecimal() and len(digits) <= 19:
+                    cid = str(int(cid))
+                key = (source, hit.get("snapshot", ""), cid)
+                doc = pool.setdefault(key, {
+                    **hit, "chunk_id": cid, "source": source,
+                    "rrf_score": 0.0, "contributions": {},
+                })
+                for field in ("title", "item_name"):
+                    if hit.get(field) and not doc.get(field):
+                        doc[field] = hit[field]
+                if channel in doc["contributions"]:
+                    continue
+                value = weight / (self.config.rrf_k + rank)
+                doc["rrf_score"] += value
+                doc["contributions"][channel] = {"rank": rank, "weight": weight, "score": value}
+        ranked = sorted(pool.values(), key=lambda d: -d["rrf_score"])
+        return {"rrf_chunks": ranked[:self.config.rrf_max_results]}
 
     @staticmethod
     def _extract_entities(state_list) -> List[Dict[str, Any]]:
@@ -116,21 +73,28 @@ class RrfNode(BaseNode):
         """
         out: List[Dict[str, Any]] = []
         for doc in (state_list or []):
-            if not doc or not hasattr(doc, "get"):
-                continue
-            out.append(doc.get("entity") or doc)
+            entry = (doc.get("entity") or doc) if hasattr(doc, "get") else None
+            # 保留原位置，坏记录不得提升后续命中的投票权。
+            out.append(entry if hasattr(entry, "get") else {})
         return out
 
     @staticmethod
     def _normalize_web_docs(docs) -> List[Dict[str, Any]]:
-        """给网页搜索结果生成 chunk_id（用 URL 哈希），使其参与 RRF 排名。"""
-        out: List[Dict[str, Any]] = []
-        for doc in (docs or []):
-            if not doc or not hasattr(doc, "get"):
+        """网页无地址时按标题和正文区分，不构造可点击来源。"""
+        out = []
+        for doc in docs or []:
+            if not isinstance(doc, dict):
+                out.append({})
                 continue
-            url = doc.get("url", "")
-            cid = hashlib.md5(url.encode()).hexdigest()[:12]
-            out.append({"chunk_id": cid, **doc})
+            body = (doc.get("snippet") or doc.get("content") or "").strip()
+            if not body:
+                out.append({})
+                continue
+            url = (doc.get("url") or "").strip()
+            title = (doc.get("title") or "").strip()
+            identity = "url:" + url if url else "text:" + title + "\n" + body
+            out.append({"chunk_id": "web:" + hashlib.sha256(identity.encode()).hexdigest(),
+                        "content": body, "url": url, "title": title})
         return out
 
 

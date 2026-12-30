@@ -1,0 +1,352 @@
+[
+  {
+    "id": "Q01",
+    "items": [
+      "HUAWEI MateBook B7-420",
+      "HUAWEI MateBook B5-440"
+    ],
+    "question": "第一款手册所示扩展坞的 USB-A 接口能接 USB 存储设备吗？第二款扩展坞的 USB-C 充电接口能传输数据吗？",
+    "reference": "第一台手册所示扩展坞的 USB-A 接口可以连接 USB 存储设备，第二台手册所示扩展坞的 USB-C 充电接口不支持数据传输。",
+    "expected": "restriction",
+    "gold": [
+      "466677542607939085",
+      "466677542607939225"
+    ],
+    "phrases": [
+      "连接USB设备，如USB鼠标/键盘、USB存储设备",
+      "不支持数据传输"
+    ],
+    "directions": [
+      "supports",
+      "refutes"
+    ]
+  },
+  {
+    "id": "Q02",
+    "items": [
+      "Aolynk CB304n Cable网桥"
+    ],
+    "question": "开启客户端分离后，同一个无线网络下的不同客户端还能相互通信吗？",
+    "reference": "启用客户端分离后，不同无线客户端相互隔离，不能通信。",
+    "expected": "restriction",
+    "gold": [
+      "467075427877743870"
+    ],
+    "phrases": [
+      "不能通信"
+    ],
+    "directions": [
+      "refutes"
+    ]
+  },
+  {
+    "id": "Q03",
+    "items": [
+      "华为擎云B730",
+      "华为显示器 B3-243H"
+    ],
+    "question": "这台主机和这台显示器能不能分别在设备底部与支撑家具之间垫一块布？",
+    "reference": "两份手册都不允许在设备与支撑家具之间垫布。",
+    "expected": "restriction",
+    "gold": [
+      "466677542607936001",
+      "466677542607933637"
+    ],
+    "phrases": [
+      "请勿将本设备置于可能铺在本设备和支撑家具之间的织物",
+      "切勿在本设备和支撑家具之间放置布料"
+    ],
+    "directions": [
+      "refutes",
+      "refutes"
+    ]
+  },
+  {
+    "id": "Q04",
+    "items": [
+      "HUAWEI MateBook B5-440",
+      "HUAWEI MateBook B7-420"
+    ],
+    "question": "按这两款笔记本的说明，计算机处于哪些状态时充电速度更快？",
+    "reference": "两款在关机或睡眠状态下充电速度更快。",
+    "expected": "facts",
+    "gold": [
+      "466677542607939222",
+      "466677542607939082"
+    ],
+    "phrases": [
+      "关机或睡眠状态时，充电速度更快",
+      "关机或睡眠状态时，充电速度更快"
+    ],
+    "directions": [
+      "supports",
+      "supports"
+    ]
+  },
+  {
+    "id": "Q05",
+    "items": [
+      "华为擎云B730",
+      "华为显示器 B3-243H"
+    ],
+    "question": "按各自的安全说明，插拔这两台设备的线缆前应先做什么，操作时双手要保持什么状态？",
+    "reference": "两台都应先停止使用设备并断开电源，插拔线缆时保持双手干燥。",
+    "expected": "facts",
+    "gold": [
+      "466677542607936001",
+      "466677542607933637"
+    ],
+    "phrases": [
+      "在插拔线缆时请保持双手干燥",
+      "在插拔线缆时请保持双手干燥"
+    ],
+    "directions": [
+      "supports",
+      "supports"
+    ]
+  },
+  {
+    "id": "Q06",
+    "items": [
+      "HUAWEI MateBook B7-420",
+      "HUAWEI MateBook B5-440"
+    ],
+    "question": "这两台电脑如果需要强制关机，电源键各要长按多久？未保存的数据会怎样？",
+    "reference": "两款都需要长按电源键 10 秒以上，强制关机会丢失未保存的数据。",
+    "expected": "facts",
+    "gold": [
+      "466677542607939083",
+      "466677542607939223"
+    ],
+    "phrases": [
+      "长按电源键10秒以上，可强制关机",
+      "长按电源键10秒以上，可强制关机"
+    ],
+    "directions": [
+      "supports",
+      "supports"
+    ]
+  },
+  {
+    "id": "Q07",
+    "items": [
+      "Aolynk CB304n Cable网桥"
+    ],
+    "question": "直接关闭浏览器，是不是并不能真正退出设备的 Web 设置页面？",
+    "reference": "只关闭浏览器不能真正退出设备的 Web 设置页面。",
+    "expected": "restriction",
+    "gold": [
+      "467075427877743865"
+    ],
+    "phrases": [
+      "并不能真正退出设备的Web设置页面"
+    ],
+    "directions": [
+      "refutes"
+    ]
+  },
+  {
+    "id": "Q08",
+    "items": [
+      "华为擎云B730"
+    ],
+    "question": "如果要求每台主机都有两个 HDMI 接口，能保证所有型号都满足吗？",
+    "reference": "无法保证所有型号都满足，有些型号只有一个 HDMI 接口，应以实物为准。",
+    "expected": "restriction",
+    "gold": [
+      "466677542607935998"
+    ],
+    "phrases": [
+      "部分型号只有一个HDMI接口"
+    ],
+    "directions": [
+      "refutes"
+    ]
+  },
+  {
+    "id": "Q09",
+    "items": [
+      "HUAWEI MateBook B5-440",
+      "HUAWEI MateBook B7-420"
+    ],
+    "question": "如果控制键盘背光的按键上没有图标，这两款笔记本还支持键盘背光吗？",
+    "reference": "按键没有图标时，两款都不支持键盘背光。",
+    "expected": "restriction",
+    "gold": [
+      "466677542607939204",
+      "466677542607939064"
+    ],
+    "phrases": [
+      "如果此按键上无图标，则不支持背光",
+      "如果此按键上无图标，则不支持背光"
+    ],
+    "directions": [
+      "refutes",
+      "refutes"
+    ]
+  },
+  {
+    "id": "Q10",
+    "items": [
+      "迅饶X2View网关"
+    ],
+    "question": "工程里的轮训时间默认是多少毫秒？能根据现场情况改吗？",
+    "reference": "轮训时间默认 1000 毫秒，可以按现场实际情况修改。",
+    "expected": "facts",
+    "gold": [
+      "466677542607933886"
+    ],
+    "phrases": [
+      "轮训时间默认1000毫秒"
+    ],
+    "directions": [
+      "supports"
+    ]
+  },
+  {
+    "id": "Q11",
+    "items": [
+      "HUAWEI MateBook B7-420"
+    ],
+    "question": "压力触控板功能出厂就是开启的吗？用户能按喜好调哪些参数？",
+    "reference": "出厂默认开启压力触控板功能，按压灵敏度和振动强度可调。",
+    "expected": "facts",
+    "gold": [
+      "466677542607939082"
+    ],
+    "phrases": [
+      "调节触摸板按压灵敏度、振动强度"
+    ],
+    "directions": [
+      "supports"
+    ]
+  },
+  {
+    "id": "Q12",
+    "items": [
+      "华为显示器 B3-243H"
+    ],
+    "question": "没有信号输入时显示器会进入什么状态？如果 LED 电源按钮设置为“待机模式时开”，接下来指示灯如何变化？",
+    "reference": "没有信号输入时会进入待机状态，此设置下指示灯白色闪烁。",
+    "expected": "facts",
+    "gold": [
+      "466677542607933628"
+    ],
+    "phrases": [
+      "显示器无信号输入时，进入待机状态"
+    ],
+    "directions": [
+      "supports"
+    ]
+  },
+  {
+    "id": "Q13",
+    "items": [
+      "华为显示器 B3-243H"
+    ],
+    "question": "面向屏幕操作显示器设置菜单时，往哪两个方向按五向摇杆可以确认当前选项？",
+    "reference": "向上或向右按五向摇杆可以确认选项。",
+    "expected": "facts",
+    "gold": [
+      "466677542607933629"
+    ],
+    "phrases": [
+      "向上或向右按五向摇杆按键，可确认选项"
+    ],
+    "directions": [
+      "supports"
+    ]
+  },
+  {
+    "id": "Q14",
+    "items": [
+      "HUAWEI MateBook B5-440"
+    ],
+    "question": "录好指纹后，只按一次指纹电源键能否同时完成开机和解锁？",
+    "reference": "用已录入指纹的手指按一次电源键可以同时开机、解锁。",
+    "expected": "facts",
+    "gold": [
+      "466677542607939203"
+    ],
+    "phrases": [
+      "即可同时实现开机、解锁"
+    ],
+    "directions": [
+      "supports"
+    ]
+  },
+  {
+    "id": "Q15",
+    "items": [
+      "HUAWEI MateBook B5-440",
+      "HUAWEI MateBook B7-420"
+    ],
+    "question": "两款笔记本的内置摄像头各有多少万像素？",
+    "reference": "两个型号都没有可核实的摄像头像素数。",
+    "expected": "unknown",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  },
+  {
+    "id": "Q16",
+    "items": [
+      "华为擎云B730",
+      "华为显示器 B3-243H"
+    ],
+    "question": "两款设备的净重各是多少千克？",
+    "reference": "现有资料未给出两台设备的净重数值。",
+    "expected": "unknown",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  },
+  {
+    "id": "Q17",
+    "items": [
+      "Aolynk CB304n Cable网桥"
+    ],
+    "question": "网桥在满载时的平均功耗是多少瓦？",
+    "reference": "缺少满载平均功耗的明确数值。",
+    "expected": "unknown",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  },
+  {
+    "id": "Q18",
+    "items": [
+      "迅饶X2View网关"
+    ],
+    "question": "这台网关的外壳防水防尘等级具体是 IP 几？",
+    "reference": "资料没有给出外壳的 IP 防护等级。",
+    "expected": "unknown",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  },
+  {
+    "id": "Q19",
+    "items": [
+      "华为擎云B730"
+    ],
+    "question": "想比较两款主机的散热风扇转速，哪台更低？",
+    "reference": "需要选择第二款主机。",
+    "expected": "clarify",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  },
+  {
+    "id": "Q20",
+    "items": [
+      "HUAWEI MateBook B7-420"
+    ],
+    "question": "另一款笔记本的机身厚度和当前这款相比差多少毫米？",
+    "reference": "需要选择第二款笔记本。",
+    "expected": "clarify",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  }
+]

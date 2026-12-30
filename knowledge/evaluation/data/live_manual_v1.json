@@ -1,0 +1,268 @@
+[
+  {
+    "id": "H01",
+    "items": [
+      "HUAWEI MateStation B515",
+      "HUAWEI Matestation B520"
+    ],
+    "question": "这两款主机分别用哪种接口插网线？",
+    "reference": "两款主机都用 RJ45 接口连接网线。",
+    "expected": "facts",
+    "phrase": "RJ45接口连接网线",
+    "gold": [
+      "466677542607938176",
+      "466677542607938151"
+    ]
+  },
+  {
+    "id": "H02",
+    "items": [
+      "HUAWEI MateStation B515",
+      "HUAWEI MateStation S 12代酷睿版"
+    ],
+    "question": "帮我对比这两台电脑的设备铭牌位置。",
+    "reference": "两台电脑的铭牌均位于设备底部。",
+    "expected": "facts",
+    "phrase": "铭牌位于设备底部",
+    "gold": [
+      "466677542607938179",
+      "466677542607938099"
+    ]
+  },
+  {
+    "id": "H03",
+    "items": [
+      "华为擎云 S520 Gen2",
+      "华为擎云 S540"
+    ],
+    "question": "这两款笔记本按各自手册的扩展坞接法，HDMI 和 VGA 可以同时使用吗？",
+    "reference": "两份手册均说明示例扩展坞的 HDMI 接口和 VGA 接口不能同时使用。",
+    "expected": "restriction",
+    "phrase": "HDMI接口和VGA接口不能同时使用",
+    "gold": [
+      "466677542607937900",
+      "466677542607937938"
+    ]
+  },
+  {
+    "id": "H04",
+    "items": [
+      "华为擎云 S520 Gen2",
+      "华为擎云 S540"
+    ],
+    "question": "用扩展坞接投影仪时，这两台在热键模式下分别按哪个键打开投影界面？",
+    "reference": "两台电脑在热键模式下都可以按 F8 键打开投影界面。",
+    "expected": "facts",
+    "phrase": "按F8键",
+    "gold": [
+      "466677542607937900",
+      "466677542607937938"
+    ]
+  },
+  {
+    "id": "H05",
+    "items": [
+      "华为擎云 S520 Gen2",
+      "华为擎云 S540"
+    ],
+    "question": "比较两款电脑的电池图标，显示的剩余使用时间是谁估算的？",
+    "reference": "两款电脑显示的剩余时间均由操作系统估算。",
+    "expected": "facts",
+    "phrase": "操作系统估算的时间",
+    "gold": [
+      "466677542607937897",
+      "466677542607937935"
+    ]
+  },
+  {
+    "id": "H06",
+    "items": [
+      "华为擎云 L420x-Axxx",
+      "华为擎云 S520 Gen2"
+    ],
+    "question": "对比两款笔记本，开启护眼模式后显示偏黄是否正常？",
+    "reference": "两款开启护眼模式后偏黄均属正常现象。",
+    "expected": "facts",
+    "phrase": "屏幕显示偏黄为正常现象",
+    "gold": [
+      "466677542607937374",
+      "466677542607937898"
+    ]
+  },
+  {
+    "id": "H07",
+    "items": [
+      "华为擎云 S520 Gen2",
+      "华为擎云 S540"
+    ],
+    "question": "这两款电脑第一次使用华为蓝牙鼠标，需要先完成什么操作？",
+    "reference": "两款都需要先完成蓝牙鼠标与计算机的配对。",
+    "expected": "facts",
+    "phrase": "需要完成蓝牙鼠标与计算机的配对",
+    "gold": [
+      "466677542607937901",
+      "466677542607937939"
+    ]
+  },
+  {
+    "id": "H08",
+    "items": [
+      "HUAWEI MateStation B515",
+      "HUAWEI MateStation S 12代酷睿版"
+    ],
+    "question": "这两台主机用键盘快捷键调屏幕亮度，对显示器品牌分别有什么限制？",
+    "reference": "两者都只支持华为品牌显示器。",
+    "expected": "facts",
+    "phrase": "仅支持华为品牌显示器",
+    "gold": [
+      "466677542607938177",
+      "466677542607938097"
+    ]
+  },
+  {
+    "id": "H09",
+    "items": [
+      "RS PRO RS-12数字万用表"
+    ],
+    "question": "正常情况下这台表的测量率是每秒多少次？",
+    "reference": "正常情况下每秒测量两次。",
+    "expected": "facts",
+    "phrase": "每秒2次",
+    "gold": [
+      "466677542607933414"
+    ]
+  },
+  {
+    "id": "H10",
+    "items": [
+      "Brother HAK180烫金机"
+    ],
+    "question": "烫金机要求的交流电源电压和频率范围是多少？",
+    "reference": "交流 220 至 240 V，50 或 60 Hz。",
+    "expected": "facts",
+    "phrase": "AC220V-240V50/60Hz",
+    "gold": [
+      "467075427877744144"
+    ]
+  },
+  {
+    "id": "H11",
+    "items": [
+      "华为擎云 S540"
+    ],
+    "question": "这台笔记本的扩展坞是可选配件吗，能单独买吗？",
+    "reference": "扩展坞为可选配件，可以单独购买。",
+    "expected": "facts",
+    "phrase": "扩展坞为可选配件，您可单独购买",
+    "gold": [
+      "466677542607937937"
+    ]
+  },
+  {
+    "id": "H12",
+    "items": [
+      "HUAWEI Matestation B520"
+    ],
+    "question": "主机外观说明里，HDMI 高清晰度多媒体接口用来连接什么？",
+    "reference": "该 HDMI 接口连接显示设备。",
+    "expected": "facts",
+    "phrase": "HDMI接口高清晰度多媒体接口，连接显示设备",
+    "gold": [
+      "466677542607938151"
+    ]
+  },
+  {
+    "id": "H13",
+    "items": [
+      "华为擎云 S520 Gen2"
+    ],
+    "question": "MateDock 2 的 USB-C 插头应接到电脑的哪种接口？",
+    "reference": "USB-C 插头连接计算机的 USB-C 接口。",
+    "expected": "facts",
+    "phrase": "USB-C插头：连接计算机USB-C接口",
+    "gold": [
+      "466677542607937899"
+    ]
+  },
+  {
+    "id": "H14",
+    "items": [
+      "RS PRO RS-12数字万用表"
+    ],
+    "question": "数字万用表电池电压不足时，显示什么符号？",
+    "reference": "低电量时显示 BAT 符号。",
+    "expected": "facts",
+    "phrase": "显示BAT符号",
+    "gold": [
+      "466677542607933414"
+    ]
+  },
+  {
+    "id": "H15",
+    "items": [
+      "HUAWEI MateStation B515",
+      "HUAWEI Matestation B520"
+    ],
+    "question": "两款主机的网口是否都能跑到 10Gbps？",
+    "reference": "手册证据不足以确认万兆速率。",
+    "expected": "unknown",
+    "phrase": "",
+    "gold": []
+  },
+  {
+    "id": "H16",
+    "items": [
+      "华为擎云 S520 Gen2",
+      "华为擎云 S540"
+    ],
+    "question": "两款都能通过扩展坞实现单屏 8K 120Hz 吗？",
+    "reference": "资料不足以确认指定模式。",
+    "expected": "unknown",
+    "phrase": "",
+    "gold": []
+  },
+  {
+    "id": "H17",
+    "items": [
+      "Brother HAK180烫金机"
+    ],
+    "question": "这款烫金机的手册标出了 Wi-Fi 7 的最高连接速率吗？",
+    "reference": "手册没有给出该速率。",
+    "expected": "unknown",
+    "phrase": "",
+    "gold": []
+  },
+  {
+    "id": "H18",
+    "items": [
+      "RS PRO RS-12数字万用表"
+    ],
+    "question": "这台万用表的蓝牙 6.0 无线同步距离是多少米？",
+    "reference": "资料不足以确认指定无线能力。",
+    "expected": "unknown",
+    "phrase": "",
+    "gold": []
+  },
+  {
+    "id": "H19",
+    "items": [
+      "HUAWEI MateStation S 12代酷睿版"
+    ],
+    "question": "想比较两款电脑的投影快捷键，分别按什么？",
+    "reference": "需补选第二款。",
+    "expected": "clarify",
+    "phrase": "",
+    "gold": []
+  },
+  {
+    "id": "H20",
+    "items": [
+      "HUAWEI Matestation B520"
+    ],
+    "question": "另一款的串口和这款有什么区别？",
+    "reference": "需补选第二款。",
+    "expected": "clarify",
+    "phrase": "",
+    "gold": []
+  }
+]

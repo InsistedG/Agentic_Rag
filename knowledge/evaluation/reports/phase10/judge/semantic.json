@@ -1,0 +1,60 @@
+{
+  "scores": {
+    "agent": {
+      "H01": {
+        "faithfulness": 0.5,
+        "context_precision": 0.99999999995,
+        "context_recall": 1.0
+      },
+      "H03": {
+        "faithfulness": 0.0,
+        "context_precision": 0.99999999995,
+        "context_recall": 1.0
+      },
+      "H09": {
+        "faithfulness": 0.0,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "H11": {
+        "faithfulness": 0.0,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      }
+    },
+    "compact": {
+      "H01": {
+        "faithfulness": 0.5,
+        "context_precision": 0.99999999995,
+        "context_recall": 1.0
+      },
+      "H03": {
+        "faithfulness": 0.0,
+        "context_precision": 0.99999999995,
+        "context_recall": 1.0
+      },
+      "H09": {
+        "faithfulness": 0.0,
+        "context_precision": 0.9999999999,
+        "context_recall": 1.0
+      },
+      "H11": {
+        "faithfulness": 0.0,
+        "context_precision": 0.99999999995,
+        "context_recall": 1.0
+      }
+    }
+  },
+  "issues": [],
+  "billing": {
+    "calls": 37,
+    "input": 30541,
+    "output": 2824,
+    "hit": 19963,
+    "usd": 0.003340989
+  },
+  "ragas": "0.4.3",
+  "start": "2026-12-28T12:51:35.314274+00:00",
+  "end": "2026-12-28T12:52:45.007785+00:00",
+  "model": "deepseek-flash"
+}

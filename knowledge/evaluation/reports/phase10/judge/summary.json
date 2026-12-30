@@ -1,0 +1,188 @@
+{
+  "methods": {
+    "manual": {
+      "n": 20,
+      "correct": 17,
+      "errors": 1,
+      "tool_errors": 0,
+      "first": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "terminal": {
+        "n": 20,
+        "p50": 2674.723,
+        "p95": 3521.382
+      },
+      "success": {
+        "n": 19,
+        "p50": 2674.723,
+        "p95": 3661.009
+      },
+      "failure": {
+        "n": 1,
+        "p50": 3247.187,
+        "p95": 3247.187
+      },
+      "references": 29,
+      "hits": 20,
+      "required": 22,
+      "groups": {
+        "dual": 7,
+        "single": 6,
+        "unknown": 4,
+        "clarify": 0
+      },
+      "calls": 40,
+      "input": 69000,
+      "output": 991,
+      "usd": 0.01056828
+    },
+    "agent": {
+      "n": 20,
+      "correct": 17,
+      "errors": 0,
+      "tool_errors": 0,
+      "first": {
+        "n": 20,
+        "p50": 0.051,
+        "p95": 0.071
+      },
+      "terminal": {
+        "n": 20,
+        "p50": 4467.011,
+        "p95": 8405.857
+      },
+      "success": {
+        "n": 20,
+        "p50": 4467.011,
+        "p95": 8405.857
+      },
+      "failure": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "references": 30,
+      "hits": 21,
+      "required": 22,
+      "groups": {
+        "dual": 6,
+        "single": 5,
+        "unknown": 4,
+        "clarify": 2
+      },
+      "calls": 75,
+      "input": 84848,
+      "output": 2863,
+      "usd": 0.012713928
+    },
+    "compact": {
+      "n": 20,
+      "correct": 18,
+      "errors": 0,
+      "tool_errors": 0,
+      "first": {
+        "n": 20,
+        "p50": 0.046,
+        "p95": 0.065
+      },
+      "terminal": {
+        "n": 20,
+        "p50": 4270.264,
+        "p95": 8732.375
+      },
+      "success": {
+        "n": 20,
+        "p50": 4270.264,
+        "p95": 8732.375
+      },
+      "failure": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "references": 31,
+      "hits": 21,
+      "required": 22,
+      "groups": {
+        "dual": 6,
+        "single": 6,
+        "unknown": 4,
+        "clarify": 2
+      },
+      "calls": 74,
+      "input": 76194,
+      "output": 2951,
+      "usd": 0.011562708
+    }
+  },
+  "paired": {
+    "manual_agent": {
+      "lost": [
+        "H05",
+        "H08",
+        "H11"
+      ],
+      "gained": [
+        "H07",
+        "H19",
+        "H20"
+      ]
+    },
+    "agent_compact": {
+      "lost": [
+        "H04"
+      ],
+      "gained": [
+        "H05",
+        "H11"
+      ]
+    }
+  },
+  "semantic": {
+    "faithfulness": {
+      "agent": {
+        "mean": 0.125,
+        "n": 4,
+        "expected": 4
+      },
+      "compact": {
+        "mean": 0.125,
+        "n": 4,
+        "expected": 4
+      }
+    },
+    "context_precision": {
+      "agent": {
+        "mean": 0.999999999925,
+        "n": 4,
+        "expected": 4
+      },
+      "compact": {
+        "mean": 0.9999999999375,
+        "n": 4,
+        "expected": 4
+      }
+    },
+    "context_recall": {
+      "agent": {
+        "mean": 1.0,
+        "n": 4,
+        "expected": 4
+      },
+      "compact": {
+        "mean": 1.0,
+        "n": 4,
+        "expected": 4
+      }
+    }
+  },
+  "blockers": [
+    "incomplete_or_error",
+    "regression"
+  ],
+  "recommend": false,
+  "release": false
+}

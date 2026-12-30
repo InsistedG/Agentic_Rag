@@ -20,12 +20,11 @@ class SearchEmbeddingHydeNode(BaseNode):
 
     name = "search_embedding_hyde"
 
-    SEARCH_TOP_K = 10
-    RERANK_TOP_K = 10
     RANKER_WEIGHTS = (0.5, 0.5)
-    OUTPUT_FIELDS = ["chunk_id", "content", "item_name"]
+    OUTPUT_FIELDS = ["chunk_id", "content", "item_name", "title"]
 
     def process(self, state: QueryGraphState) -> QueryGraphState:
+        self.config.search_limit("hyde")  # 调用模型前验证
         query = state.get("rewritten_query") or state.get("original_query", "")
         if not query:
             self.logger.error("未找到用户查询")
@@ -36,27 +35,17 @@ class SearchEmbeddingHydeNode(BaseNode):
             "CHUNKS_COLLECTION", "kb_chunks_v2"
         )
 
-        try:
-            self.log_step("step_1", "生成假设性文档")
-            hyde_doc = self._generate_hyde_doc(query)
-
-            self.log_step("step_2", "执行混合搜索")
-            chunks = self._search(query, hyde_doc, item_names, collection_name)
-
-            self.log_step("step_3", f"搜索完成，返回 {len(chunks)} 条结果")
-            return {"hyde_embedding_chunks": chunks, "hyde_doc": hyde_doc}
-
-        except Exception as e:
-            self.logger.error(f"HyDE 搜索失败: {e}")
-            return {}
+        hyde_doc = self._generate_hyde_doc(query)
+        chunks = self._search(query, hyde_doc, item_names, collection_name)
+        return {"hyde_embedding_chunks": chunks, "hyde_doc": hyde_doc}
 
     def _generate_hyde_doc(self, query: str) -> str:
         """使用 LLM 根据用户查询生成假设性文档。"""
-        from knowledge.tools.llm_utils import get_llm_client
 
-        llm = get_llm_client()
+        self.check_client()
+        llm = self.tool_llm()
         prompt = HYDE_PROMPT_TEMPLATE.format(query=query)
-        return llm.invoke(prompt).content
+        return self.invoke_tool_model(llm, prompt).content
 
     def _search(
             self, query: str, hyde_doc: str,
@@ -71,24 +60,31 @@ class SearchEmbeddingHydeNode(BaseNode):
             execute_hybrid_search,
         )
 
+        limit = self.config.search_limit("hyde")
         combined_text = f"{query} {hyde_doc}"
-        embeddings = generate_hybrid_embeddings([combined_text])
+        self.check_client()
+        embeddings = getattr(self, "encode", generate_hybrid_embeddings)([combined_text])
 
         reqs = build_hybrid_search_requests(
             dense_vector=embeddings["dense"][0],
             sparse_vector=embeddings["sparse"][0],
             filter_expr=self._build_filter_expr(item_names),
-            top_k=self.SEARCH_TOP_K,
+            top_k=limit,
         )
 
+        self.check_client()
+        client = get_milvus_client()
+        self.check_client()
         res = execute_hybrid_search(
-            client=get_milvus_client(),
+            client=client,
             collection_name=collection_name,
             search_requests=reqs,
             ranker_weights=self.RANKER_WEIGHTS,
             normalize_score=True,
-            top_k=self.RERANK_TOP_K,
+            top_k=limit,
             output_fields=self.OUTPUT_FIELDS,
+            manual_fields=getattr(self, "manual_fields", None),
+            before_request=self.check_client,
         )
 
         return res[0] if res else []

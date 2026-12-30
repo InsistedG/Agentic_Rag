@@ -1,0 +1,344 @@
+[
+  {
+    "id": "U01",
+    "items": [
+      "华为显示器 B3-242H"
+    ],
+    "question": "这台显示器的菜单显示时间可以设成两分钟吗？",
+    "reference": "范围是 10 到 100 秒，两分钟超出上限。",
+    "expected": "restriction",
+    "gold": [
+      "466677542607933949"
+    ],
+    "phrases": [
+      "可将菜单显示时间设置为10-100秒"
+    ],
+    "directions": [
+      "refutes"
+    ]
+  },
+  {
+    "id": "U02",
+    "items": [
+      "华为擎云 S520 Gen2"
+    ],
+    "question": "这款笔记本一碰连用的 NFC 天线有主动发射的工作场景吗？",
+    "reference": "手册说明采用负载调制，不具备主动发射场景。",
+    "expected": "restriction",
+    "gold": [
+      "466677542607937908"
+    ],
+    "phrases": [
+      "不具备主动发射场景"
+    ],
+    "directions": [
+      "refutes"
+    ]
+  },
+  {
+    "id": "U03",
+    "items": [
+      "Brother HAK180烫金机"
+    ],
+    "question": "设备摆在桌子边缘时，可以让出纸盒保持打开吗？",
+    "reference": "放在桌面边缘时，出纸盒不要打开。",
+    "expected": "restriction",
+    "gold": [
+      "467075427877744150"
+    ],
+    "phrases": [
+      "边缘时，请勿让出纸盒打开"
+    ],
+    "directions": [
+      "refutes"
+    ]
+  },
+  {
+    "id": "U04",
+    "items": [
+      "华为擎云 S520 Gen2",
+      "华为擎云 W585y"
+    ],
+    "question": "第一款的内置电池能自行更换吗？第二款需要换电池时，允许使用什么类型？",
+    "reference": "第一款不要自行更换，第二款规定只用同类型或等效类型。",
+    "expected": "restriction",
+    "gold": [
+      "466677542607937906",
+      "466677542607936226"
+    ],
+    "phrases": [
+      "切勿自行更换电池",
+      "更换电池时，只能使用同类型或等效类型的电池"
+    ],
+    "directions": [
+      "refutes",
+      "supports"
+    ]
+  },
+  {
+    "id": "U05",
+    "items": [
+      "HUAWEI MateStation B515"
+    ],
+    "question": "电源线已经损坏，这台主机还可以继续使用吗？",
+    "reference": "电源线受损时不要继续使用。",
+    "expected": "restriction",
+    "gold": [
+      "466677542607938180"
+    ],
+    "phrases": [
+      "若电源插头或电源线已损坏，请勿继续使用"
+    ],
+    "directions": [
+      "refutes"
+    ]
+  },
+  {
+    "id": "U06",
+    "items": [
+      "Aolynk CB304n Cable网桥"
+    ],
+    "question": "这款网桥的虚拟服务器设置里，通常能直接修改内部结束端口吗？",
+    "reference": "通常不能直接修改。",
+    "expected": "restriction",
+    "gold": [
+      "467075427877743893"
+    ],
+    "phrases": [
+      "通常内部结束端口不能直接修改"
+    ],
+    "directions": [
+      "refutes"
+    ]
+  },
+  {
+    "id": "U07",
+    "items": [
+      "华为显示器 B3-211H",
+      "华为显示器 B3-243H"
+    ],
+    "question": "这两款显示器的语言设置中，手册分别明确列出了哪些语言？",
+    "reference": "第一款列出简体中文和英语，第二款列出简体中文、美式英语、日语等。",
+    "expected": "facts",
+    "gold": [
+      "466677542607933808",
+      "466677542607933633"
+    ],
+    "phrases": [
+      "可设置为简体中文、英语",
+      "可设置为简体中文、美式英语、日语等其他语种"
+    ],
+    "directions": [
+      "supports",
+      "supports"
+    ]
+  },
+  {
+    "id": "U08",
+    "items": [
+      "HUAWEI MateBook B7-420",
+      "HUAWEI MateStation S 12代酷睿版"
+    ],
+    "question": "第一款可以用什么接口外接雷电存储设备传数据？第二款的 5 号音频输出接口能接什么设备？",
+    "reference": "第一款使用雷电 4 接口，第二款可接音箱等外部设备。",
+    "expected": "facts",
+    "gold": [
+      "466677542607939062",
+      "466677542607938096"
+    ],
+    "phrases": [
+      "ThunderboltTM4接口×2·外接雷电存储设备传输数据",
+      "5：音频输出接口连接音箱等外部设备"
+    ],
+    "directions": [
+      "supports",
+      "supports"
+    ]
+  },
+  {
+    "id": "U09",
+    "items": [
+      "华为显示器 B3-211H",
+      "华为擎云 M272Q 显示器"
+    ],
+    "question": "第一款的 VGA 设置能调哪些信号参数？第二款开机后用什么按键调整亮度和色温？",
+    "reference": "第一款调水平位置、垂直位置、时钟和相位，第二款用五向摇杆按键。",
+    "expected": "facts",
+    "gold": [
+      "466677542607933805",
+      "466677542607937692"
+    ],
+    "phrases": [
+      "可设置VGA信号的水平位置、垂直位置、时钟、相位",
+      "通过五向摇杆按键调整显示器的亮度、色温"
+    ],
+    "directions": [
+      "supports",
+      "supports"
+    ]
+  },
+  {
+    "id": "U10",
+    "items": [
+      "HUAWEI MateBook B5-440"
+    ],
+    "question": "这款笔记本的一碰连说明中，NFC 的工作电压是多少？",
+    "reference": "NFC 工作电压为 3.3 V。",
+    "expected": "facts",
+    "gold": [
+      "466677542607939235"
+    ],
+    "phrases": [
+      "本产品NFC工作电压为3.3V"
+    ],
+    "directions": [
+      "supports"
+    ]
+  },
+  {
+    "id": "U11",
+    "items": [
+      "RS PRO RS-12数字万用表"
+    ],
+    "question": "按规格表，直流电压 200mV 量程的分辨率是多少？",
+    "reference": "分辨率为 0.1 mV。",
+    "expected": "facts",
+    "gold": [
+      "466677542607933412"
+    ],
+    "phrases": [
+      "量程：200mV；分辨率：0.1mV"
+    ],
+    "directions": [
+      "supports"
+    ]
+  },
+  {
+    "id": "U12",
+    "items": [
+      "Aolynk CB304n Cable网桥"
+    ],
+    "question": "在网桥的状态信息中，系统运行时间从什么时候开始算？",
+    "reference": "从设备启动后开始算。",
+    "expected": "facts",
+    "gold": [
+      "467075427877743901"
+    ],
+    "phrases": [
+      "显示设备自启动后持续运行的时间"
+    ],
+    "directions": [
+      "supports"
+    ]
+  },
+  {
+    "id": "U13",
+    "items": [
+      "华为显示器 B3-211H"
+    ],
+    "question": "显示器的环保标识里，产品及附件在正常使用状态下的环保使用期限是几年？",
+    "reference": "该标识说明环保使用期限为 10 年。",
+    "expected": "facts",
+    "gold": [
+      "466677542607933819"
+    ],
+    "phrases": [
+      "环保使用期限为10年"
+    ],
+    "directions": [
+      "supports"
+    ]
+  },
+  {
+    "id": "U14",
+    "items": [
+      "华为擎云 L420x-Axxx"
+    ],
+    "question": "这款笔记本要在开机时进入 BIOS 设置界面，按哪个键，怎么按？",
+    "reference": "长按或者连续点按 F2。",
+    "expected": "facts",
+    "gold": [
+      "466677542607937377"
+    ],
+    "phrases": [
+      "在开机时长按或连续点按F2进入BIOS设置界面"
+    ],
+    "directions": [
+      "supports"
+    ]
+  },
+  {
+    "id": "U15",
+    "items": [
+      "华为擎云 S540"
+    ],
+    "question": "这款电脑内置的北斗定位模块，冷启动需要多少秒？",
+    "reference": "手册没有北斗模块冷启动耗时。",
+    "expected": "unknown",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  },
+  {
+    "id": "U16",
+    "items": [
+      "华为擎云 M272Q 显示器",
+      "华为显示器 B3-243H"
+    ],
+    "question": "两款显示器的触控笔各有多少级压感？",
+    "reference": "没有触控笔压感级别的依据。",
+    "expected": "unknown",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  },
+  {
+    "id": "U17",
+    "items": [
+      "RS PRO RS-12数字万用表"
+    ],
+    "question": "这台万用表内置数据记录器的采样文件默认保存到哪个目录？",
+    "reference": "缺少该采样文件保存目录。",
+    "expected": "unknown",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  },
+  {
+    "id": "U18",
+    "items": [
+      "华为擎云W515X",
+      "华为擎云W585X"
+    ],
+    "question": "这两台主机是否都能通过雷电 5 接口外接独立显卡坞？",
+    "reference": "缺少雷电 5 与外接显卡坞依据。",
+    "expected": "unknown",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  },
+  {
+    "id": "U19",
+    "items": [
+      "华为显示器 B3-241H"
+    ],
+    "question": "想把这两款显示器的输入源选项并排列出，分别有哪些？",
+    "reference": "尚缺另一款显示器。",
+    "expected": "clarify",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  },
+  {
+    "id": "U20",
+    "items": [
+      "HUAWEI MateBook B5-440"
+    ],
+    "question": "另一台电脑的触摸板和这一台相比，多出哪些手势？",
+    "reference": "尚缺另一台电脑。",
+    "expected": "clarify",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  }
+]

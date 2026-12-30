@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; style-src 'sha256-%%STYLE%%'; script-src 'sha256-%%TOKEN%%'">
+<title>手册问答实测 · 掌柜智库 17</title>
+<style>
+:root{font:15px/1.6 "Microsoft YaHei UI","PingFang SC",sans-serif;color:#192d34;background:#f4f6f6;--line:#d9e1e3;--muted:#53666d;--green:#00675e;--red:#a13f31;--amber:#89500a}
+*{box-sizing:border-box}body,h1,h2,h3,p,ul{margin:0}body{font-variant-numeric:tabular-nums}button,select{font:inherit;color:inherit;cursor:pointer}button,select,details{touch-action:manipulation}button,select{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px}button:hover,select:hover{border-color:#48988e}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #2b7cc4;outline-offset:2px}button[aria-pressed=true]{color:white;background:var(--green);border-color:var(--green)}
+header{background:#fff;border-bottom:1px solid var(--line)}main,.head{max-width:1240px;padding:0 30px;margin:auto}.head,.bar,.between{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.head{min-height:56px;font-size:13px;color:var(--muted)}.brand{display:flex;align-items:center;gap:10px;color:#173937;font-size:15px;letter-spacing:.03em}.mark{width:24px;height:24px;border-radius:7px;background:var(--green);display:grid;place-items:center}.mark:before{content:"";width:11px;height:9px;border:2px solid #fff;border-top-width:4px;border-radius:2px;transform:skewY(-10deg)}.eyebrow{font:600 12px/1.6 Consolas,monospace;letter-spacing:.1em;color:var(--green)}
+main{padding-bottom:64px}.bar{padding:25px 0 16px}h1{font-size:clamp(24px,3vw,32px);line-height:1.4;letter-spacing:-.03em}h2{font-size:18px}h3{font-size:15px}#switch{display:flex;background:#e6eeee;border-radius:11px;padding:4px;gap:3px}#switch button{font-weight:600;border:0;min-width:116px}#switch button[aria-pressed=false]{background:transparent;color:#384e56}#switch button:hover{box-shadow:inset 0 0 0 1px #70b2aa}
+.note{background:#fff5e1;color:#804911;border:1px solid #ecd8b1;padding:12px 16px;border-radius:10px;font-size:14px}.lead{color:var(--muted);margin:8px 0 0;font-size:14px}
+#scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}.card,.panel,main>details{border:1px solid var(--line);border-radius:14px;background:white;min-width:0}.card{padding:15px 18px}.card:last-child{border-color:#75acaa;background:#f7fffd}.number{font-size:26px;font-weight:650;line-height:1.3;color:#18383b}.tiny,.meta,small{color:var(--muted);font-size:13px}.tiny{font-size:12px}.meter{display:flex;gap:3px;margin:11px 0 8px}.meter i{height:7px;flex:1;background:#dce4e5;border-radius:2px}.meter .pass{background:#168275}.meter .miss{background:#c96656}.meter .fault{background:#de961b}
+.tools{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:5px 0 13px}.tools label{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--muted)}select{font-size:14px;font-weight:400;color:#1d393e;min-width:138px}#count{margin-left:auto;align-self:flex-end;padding-bottom:9px}.layout{display:grid;grid-template-columns:minmax(235px,30fr) minmax(0,70fr);gap:16px;align-items:start}.panel{padding:20px}aside.panel{padding:6px;position:sticky;top:12px}#list{max-height:min(680px,76vh);overflow:auto;padding:3px;overscroll-behavior:contain;scrollbar-width:thin}#list button{display:block;width:100%;border:1px solid transparent;border-bottom-color:#e9eeee;text-align:left;padding:10px 11px;border-radius:9px;font-size:14px;line-height:1.5;background:white}#list button:hover{background:#eff7f7}#list [aria-current=true]{background:#e1f3ef;border-color:#8ecac2}#list .between{margin-bottom:4px;font-size:12px}
+.id,code{font:600 13px/1.6 Consolas,monospace;color:#356063;overflow-wrap:anywhere}.pill{font-size:12px;font-weight:600;display:inline-block;color:#475b64;background:#edf1f3;padding:2px 8px;border-radius:6px}.pill.pass{color:var(--green);background:#dcf3eb}.pill.miss{color:var(--red);background:#fdebe7}.pill.fault{color:var(--amber);background:#fff1ce}
+#case h2{font-size:20px;line-height:1.55;margin:8px 0}#case,#proof{overflow-wrap:anywhere}.source{border-left:3px solid #309b8f;background:#edf7f6;border-radius:0 8px 8px 0;margin:12px 0;padding:11px 14px}.source p+p{margin-top:6px}.row{border-top:1px solid var(--line);padding:15px 0 0;margin-top:14px}.row p{margin-top:6px}.row h3{font-weight:650}.slot{padding:7px 9px;border-radius:7px;background:#f4f6f7;font-size:13px;margin-top:7px}.slot strong{color:#1f5855}.pair{font-size:13px;padding:5px 10px;color:var(--green)}.key{margin:8px 0;color:var(--muted);font-size:13px}
+details{margin-top:10px}summary{cursor:pointer;color:var(--green);font-weight:600}main>details{padding:16px 20px;margin:16px 0}main>details>summary{color:#20383b}.table{overflow:auto;margin:12px 0}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid #e3eaea;text-align:right;padding:8px;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:500}.rule{display:flex;gap:8px;align-items:center;margin:8px 0}.empty{padding:22px 14px;color:var(--muted)}.empty button{display:block;margin-top:8px}code{display:block;font-weight:400;margin-bottom:5px}
+[hidden]{display:none!important}@media(max-width:830px){.head,main{padding-left:16px;padding-right:16px}.card{padding:11px 13px}.card .number{font-size:21px}.layout{grid-template-columns:1fr}aside.panel{position:static}#list{max-height:225px}.panel{padding:16px}.head{font-size:12px}.tools{gap:9px}.tools label{flex:1}select{min-width:0;width:100%}.meter{gap:2px}#count{width:100%;padding:0}}
+@media(max-width:610px){#scores{grid-template-columns:1fr;gap:8px}.card{padding:10px 13px}.meter{margin:6px 0}.meter i{height:5px}#switch{width:100%}#switch button{flex:1;min-width:0}.tools label{flex:1 1 42%}#case h2{font-size:18px}.bar{padding:16px 0 12px}.head{gap:4px;min-height:48px}.head .brand{font-size:14px}main>details{padding:12px}#list{max-height:184px}.meta{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="head"><strong class="brand"><span class="mark" aria-hidden="true"></span>掌柜智库</strong><span>评测记录　/　Phase 17</span></div></header>
+<main>
+<div class="bar">
+<div><div class="eyebrow">DEEPSEEK FLASH　·　B1</div><h1>手册证据能支持结论吗？</h1></div>
+<nav id="switch" aria-label="两批独立评测"><button id="facts" aria-pressed="true">真实问答</button><button id="pairs" aria-pressed="false">合成原句</button></nav>
+</div>
+<div class="note" id="notice"></div>
+<p class="lead" id="scope"></p>
+<div id="scores"></div>
+<div class="tools">
+<label>筛选结果<select id="filter"></select></label>
+<label>问题类型<select id="group"></select></label>
+<label id="turn">问答轮次<select id="round"><option value="1">第一轮</option><option value="2">第二轮</option></select></label>
+<button id="reset">清除筛选</button>
+<span class="meta" id="count" aria-live="polite"></span>
+</div>
+<div class="layout">
+<aside class="panel" aria-label="问题列表"><div id="list"></div></aside>
+<section class="panel" id="case" aria-live="polite" aria-label="逐问对照"></section>
+</div>
+<details id="cost"><summary>调用、费用与故障</summary><div id="totals"></div></details>
+<details><summary>采用条件与未通过项</summary><div id="gates"></div></details>
+<details><summary>原片回查与文件摘要</summary><div id="proof"></div></details>
+<p class="meta">两批均为新编题。历史版本只作同批对照。没有独立语义裁判，保留默认问答，候选未启用。此页离线运行。</p>
+</main>
+<script id="data" type="application/json">%%DATA%%</script>
+<script>%%SCRIPT%%</script>
+</body>
+</html>

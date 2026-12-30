@@ -1,0 +1,29 @@
+{
+  "stage": "pairs",
+  "model": "deepseek-flash",
+  "start": "2026-12-29T16:21:50.534360+00:00",
+  "end": "2026-12-29T16:22:19.042944+00:00",
+  "identity": {
+    "protocol": "c66b5346839f8de8c451b616fa97c230dc7f9274b3098d0aa9131abe2a4db76a",
+    "previous": "3ca27c6a5c008370531e5da2331a17a4cb5f0f9c6265a293e772898e6ca4d8c8",
+    "cases": "606940029a1dbb27c5bb342859a82da14509c36f409ab31165ea4020894f0062",
+    "pairs": "d32047d8f4e5423cb162328fe1c58cd4c4ef77eb9e54ca44c69caec275e230e3",
+    "exposed": "00a770427bc4bd952d763948b37f068f386e19d1550561acb7e5ad411cfd3aa1",
+    "corpus": "171988d1d810791c1b32f295aa3637dbace793e23e7f8e3576d4bac0713081f6",
+    "owners": "85323e8b07b5fee5566be451dc628b0a36ee09214f988a063da81613ef644d65"
+  },
+  "positions": 64,
+  "expected": 64,
+  "stop": null,
+  "postcheck": "verified",
+  "complete": true,
+  "preflight": [
+    {
+      "name": "001.json",
+      "before": 0
+    }
+  ],
+  "limit": 64,
+  "sent": 64,
+  "sha256": "bed1d8f5efca06d3b4208fbbdf6c21f2cbae7d5feeb2b2dd4c935d418c9a0727"
+}

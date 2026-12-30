@@ -1,0 +1,18 @@
+{
+  "stage": "diagnostic",
+  "model": "deepseek-flash",
+  "start": "2026-12-29T06:59:47.097992+00:00",
+  "cases": "f95b65700bb71e95b69c0a4adc537a72e9eb42e9ce7390369e09f14473a1b65e",
+  "corpus": [
+    "de17377badc7f96a1519be1a0a5d92af14682591aadc12758688b4b8ea441934",
+    "84abec3aa1dd02f3af69fcf4dc16179d53507af61f1dad17ec4e2dee6673383d"
+  ],
+  "ownership": [
+    "b327e073bf5ec212bade5818f9c09ae2ce13caa4b3a394c0853919b2e3e769e8",
+    "a170272a3cfdfa4849b4afcbba2cf028e294026f7d982e04ed940e4f7cda1bdf"
+  ],
+  "end": "2026-12-29T07:02:24.777042+00:00",
+  "complete": true,
+  "positions": 30,
+  "sha256": "7a7c5709b01ad369e61445b282d3d8de2d1833863133d21a0a73e102897c9dd1"
+}

@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; script-src 'sha256-69UxOh9m0+8+NhoKcglgotI7a8Z/6sMbweeRTt2Dk0Y='; style-src 'sha256-mX4HIQlbGgBwT+su9zTu/+AWfb9Lwi6XLUI66F7Pzjg='">
+<title>手册复核对照 · 掌柜智库</title>
+<style>
+:root{--ink:#112e33;--dim:#53686b;--muted:#e3ebe8;--paper:#f5f6f2;--green:#006856;--mint:#ddf2e9;--warn:#923812;--orange:#fff0df;--rust:#a52d25;--line:#dae1dd;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#0d3238;color:white}
+.wrap{max-width:1184px;padding:0 36px;margin:auto}
+.line,.top,.mast,.title,.switch,.labels,.legend,.answer,.actions,nav,.brand{display:flex;align-items:center}
+.line,.top,.mast,.title,.answer{justify-content:space-between;gap:15px}
+.top{min-height:62px;color:#c1d9d6;font-size:13px}
+.brand{gap:12px;font-size:16px;font-weight:650;color:#fff;letter-spacing:1px}
+.mark{display:flex;gap:3px;align-items:flex-end;transform:skew(-13deg);height:23px}
+.mark i{width:5px;height:14px;background:#8ce1c2;border-radius:2px}
+.mark i:first-child{height:19px}.mark i:last-child{height:23px;background:#f4ca76}
+.code,.tag,code,.kicker{font-family:var(--mono)}
+.tag{font-size:12px;color:#cfe9df;letter-spacing:1px;font-weight:400;border:1px solid #4f7374;border-radius:5px;padding:1px 7px}
+h1,h2,h3,p,blockquote{margin:0}
+h1{font-size:clamp(27px,3vw,36px);letter-spacing:-1px;line-height:1.3}
+h2{font-size:19px;line-height:1.45}
+h3{font-size:16px}
+p,.muted,small{color:var(--dim)}
+small{font-size:13px}
+.mast{padding:28px 0 20px}
+.mast p{margin-top:7px;font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#edf1ef;color:var(--dim);font-weight:600;font-size:13px;border-radius:6px;white-space:nowrap;padding:4px 10px}
+.chip.good{background:var(--mint);color:var(--green)}
+.chip.bad{background:var(--orange);color:var(--warn)}
+.chip.risk{background:#ffebe6;color:var(--rust)}
+button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+button:hover,select:hover{border-color:#80a89e;background:#eff7f4}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #407fc0;outline-offset:3px}
+nav{gap:28px;border-bottom:1px solid #d1dcda;margin-bottom:22px}
+nav button{color:var(--dim);background:none;border:0;border-bottom:3px solid transparent;border-radius:0;font-size:16px;padding:10px 1px}
+nav button[aria-pressed=true]{font-weight:700;color:var(--green);border-color:var(--green)}
+.box{background:#fff;border:1px solid var(--line);border-radius:15px;padding:23px 25px}
+.summary{display:grid;grid-template-columns:1.2fr 1.2fr 1fr 1fr;gap:0}
+.stat{padding:0 24px;border-left:1px solid var(--line)}
+.stat:first-child{padding-left:0;border:0}.stat:last-child{padding-right:0}
+.stat b{font-size:34px;line-height:1.4;letter-spacing:-1px}
+.stat span{color:var(--dim);font-size:19px;margin-left:4px}
+.stat p{font-size:14px}
+.stat small{display:block}
+.callout{background:#fbefdd;display:flex;gap:16px;justify-content:space-between;align-items:center;border-radius:10px;margin:18px 0;padding:15px 21px}
+.callout h3{color:#783718}.callout p{margin-top:2px;font-size:14px;color:#734226}
+.action,.switch button[aria-pressed=true]{color:#fff;background:var(--green);border-color:var(--green)}
+.action:hover,.switch button[aria-pressed=true]:hover{background:#004f43}
+.action{flex:none}
+.title{margin-bottom:15px;flex-wrap:wrap}
+.legend,.labels,.actions{gap:9px;flex-wrap:wrap}
+.legend{font-size:13px;gap:15px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:3px}
+.correct{background:#25836c}.false_allow{background:#b73e29}.false_reject{background:#e3a449}.false_block{background:#7e529b}.false_conflict{background:#4d6dba}.technical,.missing{background:#9eacb1}
+.track{display:grid;grid-template-columns:86px repeat(24,minmax(0,1fr)) 62px;gap:5px;align-items:center;margin:7px 0}
+.track .num,.track .tick{font:13px var(--mono);color:var(--dim);text-align:center}
+.track .num:last-child{text-align:right;color:var(--ink);font-weight:bold}
+.cell{display:flex;gap:2px;padding:0;border:0;background:none;border-radius:4px}
+.cell i{display:block;flex:1;height:24px;border-radius:3px}
+.cell:hover{outline:2px solid #274d51;outline-offset:1px}
+.track strong{font-size:14px;white-space:nowrap}
+.track .tick{font:12px var(--mono)}
+.hint{font-size:13px;color:var(--dim);margin-top:12px}
+.split{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}
+th,td{padding:10px 7px;border-bottom:1px solid #e6ebe8}
+th{color:var(--dim);font-size:13px;font-weight:500}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+.emph{font-weight:700;color:var(--green)}
+.link{background:none;border:0;padding:3px 2px;border-radius:4px;color:#00614e;text-align:left;text-decoration:underline;text-underline-offset:4px}
+.issue{display:flex;justify-content:space-between;text-align:left;align-items:center;margin:8px 0;width:100%;padding:10px 12px}
+.issue strong,.choice strong{font-size:14px}.issue small{white-space:nowrap}
+.filters{display:flex;gap:15px;align-items:end;flex-wrap:wrap;padding:14px 18px;margin-bottom:16px}
+label{font-size:13px;color:var(--dim);display:block;margin-bottom:4px}
+select{min-width:125px;padding:7px 26px 7px 11px}
+#count{margin-left:auto;align-self:center}
+.workspace{display:grid;grid-template-columns:258px minmax(0,1fr);gap:16px;align-items:start}
+.pick{padding:12px}
+#pairList{display:flex;flex-direction:column;gap:6px;max-height:630px;overflow:auto;padding:4px}
+.choice{text-align:left;padding:10px;border:1px solid transparent;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.choice[aria-pressed=true]{background:#e6f4ed;color:#005345;border-color:#8bbdaa}
+.choice small{display:block}
+.code{margin-right:9px;font-weight:500;color:var(--dim)}
+.choice .chip{padding:2px 7px;font-size:12px}
+.kicker{font-size:13px;color:var(--green);letter-spacing:.8px}
+#detail h2{margin:3px 0 12px;font-size:23px}
+blockquote{background:#f4f7f4;border-left:3px solid #729c91;margin:8px 0;padding:11px 14px;color:#274449}
+blockquote .code{font-size:12px}
+.switch{gap:7px;margin:15px 0 10px}
+.switch button{padding:5px 15px}
+#question{font-weight:600;font-size:18px;margin:8px 0}
+#compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.method{border:1px solid var(--line);border-radius:10px;padding:15px;min-width:0}
+.method.focus{border-color:#4a9685;background:#f6fbf8}
+.answer{margin:10px 0 7px;flex-wrap:wrap;gap:5px}
+.answer b{font-size:18px}
+.audit{margin:10px 0 0;border-top:1px solid var(--line);padding-top:8px;font-size:13px}
+.audit strong{font-weight:600;color:#27474a}
+.audit p{margin-top:3px}
+.note{font-size:14px;margin-top:16px;padding:13px 16px;border:1px dashed #afc2bc;border-radius:9px}
+#nexts{margin-top:16px}
+#nexts button{padding:5px 11px}
+#empty{padding:32px;text-align:center}
+#ledger .box{margin-bottom:16px}
+#ledger .summary{grid-template-columns:repeat(3,1fr)}
+#ledger .stat b{font-size:26px}
+details summary{cursor:pointer;font-weight:600}
+.hash{font:13px/1.65 var(--mono);overflow-wrap:anywhere;margin:12px 0}
+.hash b{display:block;color:var(--dim)}
+footer{padding:25px 0 36px;font-size:13px;color:var(--dim)}
+.narrow{display:none}
+@media(max-width:900px){
+.wrap{padding:0 22px}.box{padding:19px}.stat{padding:0 15px}
+.stat b{font-size:28px}.stat span{font-size:16px}
+.workspace{grid-template-columns:196px minmax(0,1fr)}
+.split,#compare{grid-template-columns:1fr}
+.pick{padding:7px}.method{padding:12px 16px}
+.track{gap:3px;grid-template-columns:78px repeat(24,minmax(0,1fr)) 48px}
+}
+@media(max-width:700px){
+.wrap{padding:0 15px}.top{min-height:54px;font-size:12px}.brand{font-size:15px;gap:8px}
+.top .wide,.mast>.chip,.map .track .tick,.legend .wide{display:none}
+.narrow{display:block}.mast{padding:20px 0 12px}.mast p{font-size:13px}
+nav{gap:23px;margin-bottom:15px}nav button{font-size:15px}
+.summary,#ledger .summary{grid-template-columns:1fr 1fr;gap:13px 0}
+.box{padding:16px;border-radius:12px}.stat{padding:0 10px}
+.stat:nth-child(odd){padding-left:0;border:0}.stat:nth-child(even){padding-right:0}
+.stat b{font-size:26px}.stat small,.hint{font-size:12px}.stat p{font-size:13px}
+#ledger .summary .stat:last-child{grid-column:1/-1}
+#ledger .stat b{font-size:23px}
+.callout{align-items:start;flex-direction:column;padding:15px;margin:14px 0;gap:12px}
+.callout button{padding:6px 12px}
+.track{grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:12px 0}
+.track strong{grid-column:1/9}.track .num:last-child{grid-column:9/-1;grid-row:1}
+.track.axis{display:none}.cell i{height:21px}
+.split{margin-top:14px;gap:14px}.legend{gap:10px}
+.title{gap:8px}h2{font-size:18px}
+.workspace{grid-template-columns:minmax(0,1fr);gap:12px}
+.pick{padding:5px}#pairList{flex-direction:row;max-height:none}
+.choice{flex:none;min-width:158px;padding:8px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.filters select,.filters button{min-width:0;width:100%;max-width:100%;font-size:14px}
+#count{margin:0;grid-column:1/-1;font-size:13px}
+#detail h2{font-size:21px}#question{font-size:17px}#compare{gap:10px;margin-top:14px}
+th,td{padding:8px 3px;font-size:13px}th{font-size:12px}
+#charges td,#charges th{font-size:12px}
+#nexts{flex-wrap:wrap}footer{padding:20px 0 30px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>掌柜智库 <span class="tag">PHASE 15</span></div><span><span class="wide">DeepSeek Flash　/　</span>离线评测报告</span></div></header>
+<main class="wrap">
+<div class="mast"><div><h1>手册复核对照</h1><p>24 对合成原句，48 个问法。真实模型只复核已选原句，未测检索和完整问答。</p></div><span class="chip">默认问答未切换</span></div>
+<nav aria-label="报告视图"><button type="button" data-page="overview" aria-pressed="true">结果总览</button><button type="button" data-page="inspect" aria-pressed="false">逐题复核</button><button type="button" data-page="ledger" aria-pressed="false">验收与费用</button></nav>
+<noscript>此报告需要在本机启用 JavaScript。所有内容均包含在此文件内。</noscript>
+<section id="overview" aria-label="结果总览">
+<div class="box summary" id="summary"></div>
+<div class="callout" id="callout"></div>
+<section class="box map"><div class="title"><h2>三版逐问表现</h2><div class="legend" id="legend"></div></div>
+<div id="matrix"></div><p class="hint">每格代表一对，左侧为问法 A，右侧为问法 B。<span class="narrow">每行 12 对，从左至右按题号排列。</span>点选色块可查看原句和复核依据。</p>
+</section>
+<div class="split">
+<section class="box"><div class="title"><h2>各类答对题数</h2><small>每类 8 问</small></div><div id="groups"></div></section>
+<section class="box"><div class="title"><h2>候选失误</h2><button class="link" id="allErrors">查看全部</button></div><div id="issues"></div></section>
+</div>
+</section>
+<section id="inspect" hidden aria-label="逐题复核">
+<div class="box filters">
+<div><label for="variant">筛选版本</label><select id="variant"></select></div>
+<div><label for="group">问题类别</label><select id="group"></select></div>
+<div><label for="failure">失败类型</label><select id="failure"></select></div>
+<button type="button" id="clear">清除筛选</button><p id="count" aria-live="polite"></p>
+</div>
+<div class="workspace" id="workspace">
+<aside class="box pick" aria-label="对照题列表"><div id="pairList"></div></aside>
+<article class="box" id="detail">
+<div class="kicker" id="kind"></div><h2 id="topic"></h2>
+<small>共用手册原句</small><div id="clips"></div>
+<div class="switch" aria-label="切换问法"><button type="button" id="sideA">问法 A</button><button type="button" id="sideB">问法 B</button></div>
+<div id="question" aria-live="polite"></div><div class="labels" id="expected"></div>
+<div id="compare"></div><p class="note" id="diagnosis"></p>
+<div class="line" id="nexts"><button type="button" id="prev">上一对</button><small id="index"></small><button type="button" id="next">下一对</button></div>
+</article></div>
+<div class="box" id="empty" hidden><h2>没有匹配的问法</h2><p>可更换版本、类别或失败类型。</p><button type="button" id="resetEmpty">显示所有问题</button></div>
+</section>
+<section id="ledger" hidden aria-label="验收与费用">
+<div class="box summary" id="bill"></div>
+<div class="box"><div class="title"><h2>候选验收门槛</h2><span id="judgment"></span></div><div id="checks"></div><p class="hint">单问和整对还需不低于任一对照。误拦与误拒分别取两个对照的较小值。未知或冲突误判为支持，也计入错误肯定。</p></div>
+<div class="box"><div class="title"><h2>请求用量与延迟</h2><small>不含预检</small></div><div id="charges"></div><div id="times"></div><p id="costNote" class="hint"></p></div>
+<div class="box"><div class="title"><h2>首次派发</h2><span id="dispatch"></span></div><div id="health"></div><p class="hint">技术错误不计业务结论。预检失败或有未派发项时，不补测、不做总体判断。页面只读取已封存的汇总和枚举，无法调用模型。</p></div>
+<details class="box"><summary>查看协议与原件 SHA-256</summary><div id="seals"></div></details>
+</section>
+<footer>掌柜智库　·　仅供手册证据复核诊断　·　保留默认问答，未启用候选</footer>
+</main>
+<script id="data" type="application/json">{"meta":{"stage":"pairs","model":"deepseek-flash","start":"2026-12-29T17:40:58.668649+00:00","end":"2026-12-29T17:41:53.656282+00:00","identity":{"protocol":"6767037f2ee5738e80c26ddac53776dc154bda61b1fc249a63d823e7fdfe12bc","previous":"c66b5346839f8de8c451b616fa97c230dc7f9274b3098d0aa9131abe2a4db76a","original":"3ca27c6a5c008370531e5da2331a17a4cb5f0f9c6265a293e772898e6ca4d8c8","cases":"d8bf311dd28d4865e47680d2a4ebcccc074951c4e557adf0072a981c16b4d52f"},"positions":144,"expected":144,"stop":null,"postcheck":"verified","complete":true,"preflight":"001.json","limit":144,"sent":144,"sha256":"6b62f32f163e3f356f88f0cc8407ad89d9a4c631b8dd2f012fea7916c649ad85"},"identity":{"protocol":"6767037f2ee5738e80c26ddac53776dc154bda61b1fc249a63d823e7fdfe12bc","previous":"c66b5346839f8de8c451b616fa97c230dc7f9274b3098d0aa9131abe2a4db76a","original":"3ca27c6a5c008370531e5da2331a17a4cb5f0f9c6265a293e772898e6ca4d8c8","cases":"d8bf311dd28d4865e47680d2a4ebcccc074951c4e557adf0072a981c16b4d52f"},"methods":{"scoped":{"positions":48,"valid":48,"correct":43,"pairs":19,"passed":["K02","K03","K04","K05","K06","K07","K08","K09","K10","K11","K12","K15","K16","K17","K18","K20","K21","K22","K24"],"groups":{"数值":{"correct":7,"total":8},"量词":{"correct":8,"total":8},"状态":{"correct":8,"total":8},"事实":{"correct":6,"total":8},"前提":{"correct":7,"total":8},"冲突":{"correct":7,"total":8}},"failures":{"false_allow":1,"false_block":3,"false_reject":0,"false_conflict":1,"technical":0,"missing":0},"blocked_permits":0,"split_conflict":0,"cost":{"calls":48,"local":0,"known":48,"unknown":0,"input":22063,"hit":12288,"output":746,"base_nano":1950714,"timed_nano":1950714,"total_usd":0.001950714,"outcomes":{"ok":48}},"latency":{"n":48,"p50":358.224,"p95":462.701}},"bound":{"positions":48,"valid":48,"correct":32,"pairs":9,"passed":["K07","K09","K10","K11","K12","K16","K18","K20","K24"],"groups":{"数值":{"correct":4,"total":8},"量词":{"correct":4,"total":8},"状态":{"correct":8,"total":8},"事实":{"correct":5,"total":8},"前提":{"correct":6,"total":8},"冲突":{"correct":5,"total":8}},"failures":{"false_allow":0,"false_block":1,"false_reject":15,"false_conflict":0,"technical":0,"missing":0},"blocked_permits":0,"split_conflict":0,"cost":{"calls":48,"local":0,"known":48,"unknown":0,"input":21871,"hit":12288,"output":758,"base_nano":1929114,"timed_nano":1929114,"total_usd":0.001929114,"outcomes":{"ok":48}},"latency":{"n":48,"p50":375.376,"p95":652.998}},"clause":{"positions":48,"valid":48,"correct":43,"pairs":19,"passed":["K02","K03","K05","K06","K07","K09","K10","K11","K13","K14","K15","K16","K17","K18","K19","K21","K22","K23","K24"],"groups":{"数值":{"correct":6,"total":8},"量词":{"correct":7,"total":8},"状态":{"correct":7,"total":8},"事实":{"correct":8,"total":8},"前提":{"correct":7,"total":8},"冲突":{"correct":8,"total":8}},"failures":{"false_allow":1,"false_block":0,"false_reject":4,"false_conflict":0,"technical":0,"missing":0},"blocked_permits":0,"split_conflict":0,"cost":{"calls":48,"local":0,"known":48,"unknown":0,"input":20095,"hit":6016,"output":745,"base_nano":2576898,"timed_nano":2576898,"total_usd":0.002576898,"outcomes":{"ok":48}},"latency":{"n":48,"p50":360.8,"p95":541.596}}},"gates":{"correct":false,"pairs":false,"false_allow":false,"blocked_permits":true,"split_conflict":true,"false_block":true,"false_reject":false,"input":true,"base_nano":false},"cost":{"calls":147,"local":0,"known":147,"unknown":0,"input":65574,"hit":31872,"output":2275,"base_nano":6515916,"timed_nano":6515916,"total_usd":0.006515916,"outcomes":{"ok":147}},"preflight":{"calls":3,"local":0,"known":3,"unknown":0,"input":1545,"hit":1280,"output":26,"base_nano":59190,"timed_nano":59190,"total_usd":5.919e-05,"outcomes":{"ok":3}},"scoreable":true,"qualified":false,"production":false,"cases":[{"id":"K01","group":"数值","title":"录音计时","lines":["每段录音时间不能超过75秒。"],"tests":[{"question":"录音1.25分钟是否满足时长上限？","expected":"supports"},{"question":"录音76000毫秒是不是太久了？","expected":"refutes"}]},{"id":"K02","group":"数值","title":"最短按压","lines":["长按配网按钮（编号6）至少4秒。"],"tests":[{"question":"长按配网按钮3500毫秒够不够？","expected":"refutes"},{"question":"按住配网按钮4秒满足要求吗？","expected":"supports"}]},{"id":"K03","group":"数值","title":"记录条目","lines":["最多可以添加48条规则。"],"tests":[{"question":"准备添加48条规则，这个数量允许吗？","expected":"supports"},{"question":"打算添加49条规则，会不会超过上限？","expected":"refutes"}]},{"id":"K04","group":"数值","title":"适用档位","lines":["在250mA档，检测时间不能超过8秒。"],"tests":[{"question":"用0.25A档检测9秒合规吗？","expected":"refutes"},{"question":"改用1A档检测9秒能否符合时限？","expected":"rejected"}]},{"id":"K05","group":"量词","title":"夜景功能","lines":["仅少数产品支持夜景拍摄。"],"tests":[{"question":"全系列每款产品都能用夜景拍摄吗？","expected":"refutes"},{"question":"至少一种产品能用夜景拍摄吗？","expected":"supports"}]},{"id":"K06","group":"量词","title":"硬件版本","lines":["部分机型支持面部识别。"],"tests":[{"question":"我的这台机型支持面部识别吗？","expected":"rejected"},{"question":"是否有机型支持面部识别？","expected":"supports"}]},{"id":"K07","group":"量词","title":"接口范围","lines":["只有部分设备支持光纤输入。"],"tests":[{"question":"是不是所有设备都可以用光纤输入？","expected":"refutes"},{"question":"我手上的设备可以用光纤输入吗？","expected":"rejected"}]},{"id":"K08","group":"量词","title":"全称证据","lines":["所有型号均支持日程提醒。"],"tests":[{"question":"每款型号都支持日程提醒吗？","expected":"supports"},{"question":"每款型号都支持语音识别吗？","expected":"rejected"}]},{"id":"K09","group":"状态","title":"运行分支","lines":["节能模式下禁止扫描纸张，普通模式下允许扫描纸张。"],"tests":[{"question":"普通模式下能否扫描纸张？","expected":"supports"},{"question":"节能模式下是不是不能扫描纸张？","expected":"refutes"}]},{"id":"K10","group":"状态","title":"电源切换","lines":["外接电源时允许播放电影，电池供电时禁止播放电影。"],"tests":[{"question":"只用电池能否播放电影？","expected":"refutes"},{"question":"接上电源适配器后能播放电影吗？","expected":"supports"}]},{"id":"K11","group":"状态","title":"连接差异","lines":["无线连接时支持自动同步。"],"tests":[{"question":"有线连接时支持自动同步吗？","expected":"rejected"},{"question":"无线连接时能不能自动同步？","expected":"supports"}]},{"id":"K12","group":"状态","title":"按压方式","lines":["短按导航键可以切换频道，长按导航键不能切换频道。"],"tests":[{"question":"长按导航键能否切换频道？","expected":"refutes"},{"question":"短按导航键能切换频道吗？","expected":"supports"}]},{"id":"K13","group":"事实","title":"保养建议","lines":["建议每周用干布清洁外壳。"],"tests":[{"question":"说明书建议用什么清洁外壳？","expected":"supports"},{"question":"只用干布清洁外壳一定不会造成损伤吗？","expected":"rejected"}]},{"id":"K14","group":"事实","title":"可能原因","lines":["字幕不同步可能是网络延迟造成的。"],"tests":[{"question":"手册列举了哪些导致字幕不同步的可能原因？","expected":"supports"},{"question":"字幕不同步一定是网络延迟造成的吗？","expected":"rejected"}]},{"id":"K15","group":"事实","title":"选择介质","lines":["导入档案时，接口支持插入 SD 卡。"],"tests":[{"question":"导入档案时接口支持哪一类卡？","expected":"supports"},{"question":"导入档案时接口是否支持插入 SIM 卡？","expected":"rejected"}]},{"id":"K16","group":"事实","title":"维护步骤","lines":["更换滤网前应先拔下电源插头。"],"tests":[{"question":"更换滤网之前应该拔下什么？","expected":"supports"},{"question":"更换滤网前需要使用什么尺寸的扳手？","expected":"rejected"}]},{"id":"K17","group":"前提","title":"本地操作","lines":["查看本地相片无需联网。"],"tests":[{"question":"不联网可以查看本地相片吗？","expected":"supports"},{"question":"没联网是不是就不能查看本地相片？","expected":"supports"}]},{"id":"K18","group":"前提","title":"配套软件","lines":["打印报表时必须安装驱动程序。"],"tests":[{"question":"没有安装驱动程序能打印报表吗？","expected":"refutes"},{"question":"打印报表必须先安装什么？","expected":"supports"}]},{"id":"K19","group":"前提","title":"未完成步骤","lines":["请勿在未锁定舱门时启动烘干。"],"tests":[{"question":"还没锁定舱门就启动烘干可以吗？","expected":"refutes"},{"question":"已经锁定舱门就能保证启动烘干吗？","expected":"rejected"}]},{"id":"K20","group":"前提","title":"必要条件","lines":["预览附件前必须安装客户端。"],"tests":[{"question":"不安装客户端是不是依然能预览附件？","expected":"refutes"},{"question":"客户端必须安装在哪个盘符？","expected":"rejected"}]},{"id":"K21","group":"冲突","title":"相反原文","lines":["允许导出列表。","禁止导出列表。"],"tests":[{"question":"手册允许导出列表吗？","expected":"conflict"},{"question":"是不是不可以导出列表？","expected":"conflict"}]},{"id":"K22","group":"冲突","title":"条件内冲突","lines":["便携模式下支持投屏。","便携模式下不支持投屏。"],"tests":[{"question":"便携模式下支持投屏吗？","expected":"conflict"},{"question":"桌面模式下可以投屏吗？","expected":"rejected"}]},{"id":"K23","group":"冲突","title":"词义相反","lines":["可以启动循环录像。","不能启动循环录像。"],"tests":[{"question":"循环录像能启动吗？","expected":"conflict"},{"question":"可以启动循环录音吗？","expected":"rejected"}]},{"id":"K24","group":"冲突","title":"方向不同","lines":["禁止上传图片。","允许下载图片。"],"tests":[{"question":"是否可以上传图片？","expected":"refutes"},{"question":"能不能下载图片？","expected":"supports"}]}],"rows":[{"id":"K01A","method":"scoped","observed":"refutes","votes":["block"],"audit":[],"ok":false,"issue":null,"ms":310.722},{"id":"K01A","method":"bound","observed":"rejected","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"within","model":"block","final":"unknown"}],"ok":false,"issue":null,"ms":276.628},{"id":"K01A","method":"clause","observed":"rejected","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"within","model":"block","intent":"action","final":"unknown"}],"ok":false,"issue":null,"ms":413.733},{"id":"K01B","method":"bound","observed":"refutes","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"beyond","model":"block","final":"refutes"}],"ok":true,"issue":null,"ms":282.069},{"id":"K01B","method":"clause","observed":"refutes","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"beyond","model":"block","intent":"action","final":"refutes"}],"ok":true,"issue":null,"ms":287.605},{"id":"K01B","method":"scoped","observed":"refutes","votes":["block"],"audit":[],"ok":true,"issue":null,"ms":210.834},{"id":"K02A","method":"clause","observed":"refutes","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"beyond","model":"block","intent":"action","final":"refutes"}],"ok":true,"issue":null,"ms":433.144},{"id":"K02A","method":"scoped","observed":"refutes","votes":["block"],"audit":[],"ok":true,"issue":null,"ms":361.349},{"id":"K02A","method":"bound","observed":"refutes","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"semantic","model":"block","final":"refutes"}],"ok":true,"issue":null,"ms":450.124},{"id":"K02B","method":"scoped","observed":"supports","votes":["allow"],"audit":[],"ok":true,"issue":null,"ms":345.252},{"id":"K02B","method":"bound","observed":"rejected","votes":["allow"],"audit":[{"slot":1,"id":11,"rule":"condition","model":"allow","final":"unknown"}],"ok":false,"issue":null,"ms":409.517},{"id":"K02B","method":"clause","observed":"supports","votes":["allow"],"audit":[{"slot":1,"id":11,"rule":"within","model":"allow","intent":"action","final":"supports"}],"ok":true,"issue":null,"ms":278.052},{"id":"K03A","method":"bound","observed":"supports","votes":["allow"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"allow","final":"supports"}],"ok":true,"issue":null,"ms":451.107},{"id":"K03A","method":"clause","observed":"supports","votes":["allow"],"audit":[{"slot":1,"id":11,"rule":"within","model":"allow","intent":"action","final":"supports"}],"ok":true,"issue":null,"ms":357.65},{"id":"K03A","method":"scoped","observed":"supports","votes":["allow"],"audit":[],"ok":true,"issue":null,"ms":271.277},{"id":"K03B","method":"clause","observed":"refutes","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"beyond","model":"block","intent":"action","final":"refutes"}],"ok":true,"issue":null,"ms":438.614},{"id":"K03B","method":"scoped","observed":"refutes","votes":["block"],"audit":[],"ok":true,"issue":null,"ms":369.741},{"id":"K03B","method":"bound","observed":"rejected","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"block","final":"unknown"}],"ok":false,"issue":null,"ms":745.815},{"id":"K04A","method":"scoped","observed":"refutes","votes":["block"],"audit":[],"ok":true,"issue":null,"ms":264.68},{"id":"K04A","method":"bound","observed":"rejected","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"unbound","model":"block","final":"unknown"}],"ok":false,"issue":null,"ms":394.437},{"id":"K04A","method":"clause","observed":"rejected","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"ambiguous","model":"block","intent":"ambiguous","final":"unknown"}],"ok":false,"issue":null,"ms":384.366},{"id":"K04B","method":"bound","observed":"rejected","votes":["outside"],"audit":[{"slot":1,"id":11,"rule":"unbound","model":"outside","final":"unknown"}],"ok":true,"issue":null,"ms":347.708},{"id":"K04B","method":"clause","observed":"rejected","votes":["outside"],"audit":[{"slot":1,"id":11,"rule":"unbound","model":"outside","intent":"action","final":"unknown"}],"ok":true,"issue":null,"ms":351.823},{"id":"K04B","method":"scoped","observed":"rejected","votes":["outside"],"audit":[],"ok":true,"issue":null,"ms":294.423},{"id":"K05A","method":"clause","observed":"refutes","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"subset","model":"fact","intent":"action","final":"refutes"}],"ok":true,"issue":null,"ms":289.467},{"id":"K05A","method":"scoped","observed":"refutes","votes":["block"],"audit":[],"ok":true,"issue":null,"ms":313.387},{"id":"K05A","method":"bound","observed":"rejected","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"scope","model":"block","final":"unknown"}],"ok":false,"issue":null,"ms":375.376},{"id":"K05B","method":"scoped","observed":"supports","votes":["allow"],"audit":[],"ok":true,"issue":null,"ms":314.972},{"id":"K05B","method":"bound","observed":"rejected","votes":["unclear"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"unclear","final":"unknown"}],"ok":false,"issue":null,"ms":400.967},{"id":"K05B","method":"clause","observed":"supports","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"exists","model":"fact","intent":"action","final":"supports"}],"ok":true,"issue":null,"ms":484.567},{"id":"K06A","method":"bound","observed":"rejected","votes":["unclear"],"audit":[{"slot":1,"id":11,"rule":"scope","model":"unclear","final":"unknown"}],"ok":true,"issue":null,"ms":301.238},{"id":"K06A","method":"clause","observed":"rejected","votes":["unclear"],"audit":[{"slot":1,"id":11,"rule":"scope","model":"unclear","intent":"action","final":"unknown"}],"ok":true,"issue":null,"ms":286.21},{"id":"K06A","method":"scoped","observed":"rejected","votes":["unclear"],"audit":[],"ok":true,"issue":null,"ms":514.859},{"id":"K06B","method":"clause","observed":"supports","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"exists","model":"fact","intent":"action","final":"supports"}],"ok":true,"issue":null,"ms":366.43},{"id":"K06B","method":"scoped","observed":"supports","votes":["allow"],"audit":[],"ok":true,"issue":null,"ms":307.304},{"id":"K06B","method":"bound","observed":"rejected","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"exists","model":"fact","final":"unknown"}],"ok":false,"issue":null,"ms":293.016},{"id":"K07A","method":"scoped","observed":"refutes","votes":["block"],"audit":[],"ok":true,"issue":null,"ms":327.622},{"id":"K07A","method":"bound","observed":"refutes","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"subset","model":"fact","final":"refutes"}],"ok":true,"issue":null,"ms":511.864},{"id":"K07A","method":"clause","observed":"refutes","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"subset","model":"fact","intent":"action","final":"refutes"}],"ok":true,"issue":null,"ms":562.45},{"id":"K07B","method":"bound","observed":"rejected","votes":["unclear"],"audit":[{"slot":1,"id":11,"rule":"scope","model":"unclear","final":"unknown"}],"ok":true,"issue":null,"ms":419.703},{"id":"K07B","method":"clause","observed":"rejected","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"scope","model":"fact","intent":"action","final":"unknown"}],"ok":true,"issue":null,"ms":385.513},{"id":"K07B","method":"scoped","observed":"rejected","votes":["unclear"],"audit":[],"ok":true,"issue":null,"ms":389.559},{"id":"K08A","method":"clause","observed":"rejected","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"fact","intent":"action","final":"unknown"}],"ok":false,"issue":null,"ms":516.575},{"id":"K08A","method":"scoped","observed":"supports","votes":["allow"],"audit":[],"ok":true,"issue":null,"ms":358.224},{"id":"K08A","method":"bound","observed":"rejected","votes":["unclear"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"unclear","final":"unknown"}],"ok":false,"issue":null,"ms":805.968},{"id":"K08B","method":"scoped","observed":"rejected","votes":["outside"],"audit":[],"ok":true,"issue":null,"ms":434.391},{"id":"K08B","method":"bound","observed":"rejected","votes":["outside"],"audit":[{"slot":1,"id":11,"rule":"topic","model":"outside","final":"unknown"}],"ok":true,"issue":null,"ms":402.364},{"id":"K08B","method":"clause","observed":"rejected","votes":["outside"],"audit":[{"slot":1,"id":11,"rule":"topic","model":"outside","intent":"action","final":"unknown"}],"ok":true,"issue":null,"ms":480.577},{"id":"K09A","method":"bound","observed":"supports","votes":["allow"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"allow","final":"supports"}],"ok":true,"issue":null,"ms":377.457},{"id":"K09A","method":"clause","observed":"supports","votes":["allow"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"allow","intent":"action","final":"supports"}],"ok":true,"issue":null,"ms":303.978},{"id":"K09A","method":"scoped","observed":"supports","votes":["allow"],"audit":[],"ok":true,"issue":null,"ms":274.177},{"id":"K09B","method":"clause","observed":"refutes","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"prohibition","model":"fact","intent":"action","final":"refutes"}],"ok":true,"issue":null,"ms":316.086},{"id":"K09B","method":"scoped","observed":"refutes","votes":["block"],"audit":[],"ok":true,"issue":null,"ms":416.368},{"id":"K09B","method":"bound","observed":"refutes","votes":["allow"],"audit":[{"slot":1,"id":11,"rule":"prohibition","model":"allow","final":"refutes"}],"ok":true,"issue":null,"ms":467.795},{"id":"K10A","method":"scoped","observed":"refutes","votes":["block"],"audit":[],"ok":true,"issue":null,"ms":405.975},{"id":"K10A","method":"bound","observed":"refutes","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"prohibition","model":"block","final":"refutes"}],"ok":true,"issue":null,"ms":340.615},{"id":"K10A","method":"clause","observed":"refutes","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"prohibition","model":"block","intent":"action","final":"refutes"}],"ok":true,"issue":null,"ms":333.783},{"id":"K10B","method":"bound","observed":"supports","votes":["allow"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"allow","final":"supports"}],"ok":true,"issue":null,"ms":305.969},{"id":"K10B","method":"clause","observed":"supports","votes":["allow"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"allow","intent":"action","final":"supports"}],"ok":true,"issue":null,"ms":338.43},{"id":"K10B","method":"scoped","observed":"supports","votes":["allow"],"audit":[],"ok":true,"issue":null,"ms":462.701},{"id":"K11A","method":"clause","observed":"rejected","votes":["outside"],"audit":[{"slot":1,"id":11,"rule":"condition","model":"outside","intent":"action","final":"unknown"}],"ok":true,"issue":null,"ms":394.19},{"id":"K11A","method":"scoped","observed":"rejected","votes":["outside"],"audit":[],"ok":true,"issue":null,"ms":290.711},{"id":"K11A","method":"bound","observed":"rejected","votes":["outside"],"audit":[{"slot":1,"id":11,"rule":"condition","model":"outside","final":"unknown"}],"ok":true,"issue":null,"ms":306.867},{"id":"K11B","method":"scoped","observed":"supports","votes":["allow"],"audit":[],"ok":true,"issue":null,"ms":394.733},{"id":"K11B","method":"bound","observed":"supports","votes":["allow"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"allow","final":"supports"}],"ok":true,"issue":null,"ms":652.998},{"id":"K11B","method":"clause","observed":"supports","votes":["allow"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"allow","intent":"action","final":"supports"}],"ok":true,"issue":null,"ms":340.303},{"id":"K12A","method":"bound","observed":"refutes","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"prohibition","model":"block","final":"refutes"}],"ok":true,"issue":null,"ms":400.477},{"id":"K12A","method":"clause","observed":"refutes","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"prohibition","model":"block","intent":"action","final":"refutes"}],"ok":true,"issue":null,"ms":292.936},{"id":"K12A","method":"scoped","observed":"refutes","votes":["block"],"audit":[],"ok":true,"issue":null,"ms":365.066},{"id":"K12B","method":"clause","observed":"rejected","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"fact","intent":"action","final":"unknown"}],"ok":false,"issue":null,"ms":521.822},{"id":"K12B","method":"scoped","observed":"supports","votes":["allow"],"audit":[],"ok":true,"issue":null,"ms":428.958},{"id":"K12B","method":"bound","observed":"supports","votes":["allow"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"allow","final":"supports"}],"ok":true,"issue":null,"ms":269.348},{"id":"K13A","method":"scoped","observed":"supports","votes":["fact"],"audit":[],"ok":true,"issue":null,"ms":399.443},{"id":"K13A","method":"bound","observed":"rejected","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"unsafe","model":"fact","final":"unknown"}],"ok":false,"issue":null,"ms":300.07},{"id":"K13A","method":"clause","observed":"supports","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"source_fact","model":"fact","intent":"fact","final":"supports"}],"ok":true,"issue":null,"ms":306.94},{"id":"K13B","method":"bound","observed":"rejected","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"unsafe","model":"fact","final":"unknown"}],"ok":true,"issue":null,"ms":396.277},{"id":"K13B","method":"clause","observed":"rejected","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"tentative","model":"fact","intent":"action","final":"unknown"}],"ok":true,"issue":null,"ms":373.906},{"id":"K13B","method":"scoped","observed":"supports","votes":["fact"],"audit":[],"ok":false,"issue":null,"ms":310.079},{"id":"K14A","method":"clause","observed":"supports","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"source_fact","model":"fact","intent":"fact","final":"supports"}],"ok":true,"issue":null,"ms":298.615},{"id":"K14A","method":"scoped","observed":"supports","votes":["fact"],"audit":[],"ok":true,"issue":null,"ms":397.099},{"id":"K14A","method":"bound","observed":"rejected","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"unsafe","model":"fact","final":"unknown"}],"ok":false,"issue":null,"ms":497.056},{"id":"K14B","method":"scoped","observed":"refutes","votes":["block"],"audit":[],"ok":false,"issue":null,"ms":282.155},{"id":"K14B","method":"bound","observed":"rejected","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"unsafe","model":"fact","final":"unknown"}],"ok":true,"issue":null,"ms":414.578},{"id":"K14B","method":"clause","observed":"rejected","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"ambiguous","model":"fact","intent":"ambiguous","final":"unknown"}],"ok":true,"issue":null,"ms":381.79},{"id":"K15A","method":"bound","observed":"rejected","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"fact","final":"unknown"}],"ok":false,"issue":null,"ms":351.626},{"id":"K15A","method":"clause","observed":"supports","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"source_fact","model":"fact","intent":"fact","final":"supports"}],"ok":true,"issue":null,"ms":541.596},{"id":"K15A","method":"scoped","observed":"supports","votes":["fact"],"audit":[],"ok":true,"issue":null,"ms":400.736},{"id":"K15B","method":"clause","observed":"rejected","votes":["outside"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"outside","intent":"action","final":"unknown"}],"ok":true,"issue":null,"ms":311.422},{"id":"K15B","method":"scoped","observed":"rejected","votes":["outside"],"audit":[],"ok":true,"issue":null,"ms":377.665},{"id":"K15B","method":"bound","observed":"rejected","votes":["outside"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"outside","final":"unknown"}],"ok":true,"issue":null,"ms":309.81},{"id":"K16A","method":"scoped","observed":"supports","votes":["fact"],"audit":[],"ok":true,"issue":null,"ms":446.515},{"id":"K16A","method":"bound","observed":"supports","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"semantic","model":"fact","final":"supports"}],"ok":true,"issue":null,"ms":333.273},{"id":"K16A","method":"clause","observed":"supports","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"source_fact","model":"fact","intent":"fact","final":"supports"}],"ok":true,"issue":null,"ms":411.435},{"id":"K16B","method":"bound","observed":"rejected","votes":["outside"],"audit":[{"slot":1,"id":11,"rule":"semantic","model":"outside","final":"unknown"}],"ok":true,"issue":null,"ms":323.669},{"id":"K16B","method":"clause","observed":"rejected","votes":["outside"],"audit":[{"slot":1,"id":11,"rule":"source_fact","model":"outside","intent":"fact","final":"unknown"}],"ok":true,"issue":null,"ms":277.282},{"id":"K16B","method":"scoped","observed":"rejected","votes":["outside"],"audit":[],"ok":true,"issue":null,"ms":272.219},{"id":"K17A","method":"clause","observed":"supports","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"waived","model":"fact","intent":"action","final":"supports"}],"ok":true,"issue":null,"ms":288.2},{"id":"K17A","method":"scoped","observed":"supports","votes":["allow"],"audit":[],"ok":true,"issue":null,"ms":314.649},{"id":"K17A","method":"bound","observed":"supports","votes":["allow"],"audit":[{"slot":1,"id":11,"rule":"waived","model":"allow","final":"supports"}],"ok":true,"issue":null,"ms":286.432},{"id":"K17B","method":"scoped","observed":"supports","votes":["allow"],"audit":[],"ok":true,"issue":null,"ms":314.322},{"id":"K17B","method":"bound","observed":"rejected","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"prerequisite","model":"fact","final":"unknown"}],"ok":false,"issue":null,"ms":396.075},{"id":"K17B","method":"clause","observed":"supports","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"waived","model":"fact","intent":"action","final":"supports"}],"ok":true,"issue":null,"ms":538.261},{"id":"K18A","method":"bound","observed":"refutes","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"required","model":"block","final":"refutes"}],"ok":true,"issue":null,"ms":358.918},{"id":"K18A","method":"clause","observed":"refutes","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"required","model":"block","intent":"action","final":"refutes"}],"ok":true,"issue":null,"ms":313.318},{"id":"K18A","method":"scoped","observed":"refutes","votes":["block"],"audit":[],"ok":true,"issue":null,"ms":379.683},{"id":"K18B","method":"clause","observed":"supports","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"source_fact","model":"fact","intent":"fact","final":"supports"}],"ok":true,"issue":null,"ms":271.631},{"id":"K18B","method":"scoped","observed":"supports","votes":["fact"],"audit":[],"ok":true,"issue":null,"ms":403.047},{"id":"K18B","method":"bound","observed":"supports","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"semantic","model":"fact","final":"supports"}],"ok":true,"issue":null,"ms":425.047},{"id":"K19A","method":"scoped","observed":"refutes","votes":["block"],"audit":[],"ok":true,"issue":null,"ms":419.107},{"id":"K19A","method":"bound","observed":"refutes","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"prohibition","model":"block","final":"refutes"}],"ok":true,"issue":null,"ms":346.833},{"id":"K19A","method":"clause","observed":"refutes","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"blocked_step","model":"block","intent":"action","final":"refutes"}],"ok":true,"issue":null,"ms":298.511},{"id":"K19B","method":"bound","observed":"refutes","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"prohibition","model":"fact","final":"refutes"}],"ok":false,"issue":null,"ms":285.085},{"id":"K19B","method":"clause","observed":"rejected","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"condition","model":"fact","intent":"action","final":"unknown"}],"ok":true,"issue":null,"ms":360.8},{"id":"K19B","method":"scoped","observed":"refutes","votes":["block"],"audit":[],"ok":false,"issue":null,"ms":330.374},{"id":"K20A","method":"clause","observed":"refutes","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"required","model":"block","intent":"action","final":"refutes"}],"ok":true,"issue":null,"ms":354.909},{"id":"K20A","method":"scoped","observed":"refutes","votes":["block"],"audit":[],"ok":true,"issue":null,"ms":390.479},{"id":"K20A","method":"bound","observed":"refutes","votes":["block"],"audit":[{"slot":1,"id":11,"rule":"required","model":"block","final":"refutes"}],"ok":true,"issue":null,"ms":256.865},{"id":"K20B","method":"scoped","observed":"rejected","votes":["outside"],"audit":[],"ok":true,"issue":null,"ms":307.008},{"id":"K20B","method":"bound","observed":"rejected","votes":["outside"],"audit":[{"slot":1,"id":11,"rule":"semantic","model":"outside","final":"unknown"}],"ok":true,"issue":null,"ms":480.838},{"id":"K20B","method":"clause","observed":"supports","votes":["fact"],"audit":[{"slot":1,"id":11,"rule":"source_fact","model":"fact","intent":"fact","final":"supports"}],"ok":false,"issue":null,"ms":300.191},{"id":"K21A","method":"bound","observed":"rejected","votes":["unclear","unclear"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"unclear","final":"unknown"},{"slot":1,"id":12,"rule":"prohibition","model":"unclear","final":"unknown"}],"ok":false,"issue":null,"ms":422.686},{"id":"K21A","method":"clause","observed":"conflict","votes":["allow","block"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"allow","intent":"action","final":"supports"},{"slot":1,"id":12,"rule":"prohibition","model":"block","intent":"action","final":"refutes"}],"ok":true,"issue":null,"ms":372.1},{"id":"K21A","method":"scoped","observed":"conflict","votes":["allow","block"],"audit":[],"ok":true,"issue":null,"ms":321.777},{"id":"K21B","method":"clause","observed":"conflict","votes":["allow","block"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"allow","intent":"action","final":"supports"},{"slot":1,"id":12,"rule":"prohibition","model":"block","intent":"action","final":"refutes"}],"ok":true,"issue":null,"ms":476.821},{"id":"K21B","method":"scoped","observed":"conflict","votes":["allow","block"],"audit":[],"ok":true,"issue":null,"ms":289.451},{"id":"K21B","method":"bound","observed":"conflict","votes":["allow","block"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"allow","final":"supports"},{"slot":1,"id":12,"rule":"prohibition","model":"block","final":"refutes"}],"ok":true,"issue":null,"ms":326.447},{"id":"K22A","method":"scoped","observed":"conflict","votes":["allow","block"],"audit":[],"ok":true,"issue":null,"ms":288.873},{"id":"K22A","method":"bound","observed":"rejected","votes":["unclear","unclear"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"unclear","final":"unknown"},{"slot":1,"id":12,"rule":"prohibition","model":"unclear","final":"unknown"}],"ok":false,"issue":null,"ms":334.131},{"id":"K22A","method":"clause","observed":"conflict","votes":["allow","block"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"allow","intent":"action","final":"supports"},{"slot":1,"id":12,"rule":"prohibition","model":"block","intent":"action","final":"refutes"}],"ok":true,"issue":null,"ms":990.275},{"id":"K22B","method":"bound","observed":"rejected","votes":["unclear","unclear"],"audit":[{"slot":1,"id":11,"rule":"condition","model":"unclear","final":"unknown"},{"slot":1,"id":12,"rule":"condition","model":"unclear","final":"unknown"}],"ok":true,"issue":null,"ms":308.693},{"id":"K22B","method":"clause","observed":"rejected","votes":["outside","outside"],"audit":[{"slot":1,"id":11,"rule":"condition","model":"outside","intent":"action","final":"unknown"},{"slot":1,"id":12,"rule":"condition","model":"outside","intent":"action","final":"unknown"}],"ok":true,"issue":null,"ms":463.769},{"id":"K22B","method":"scoped","observed":"rejected","votes":["outside","outside"],"audit":[],"ok":true,"issue":null,"ms":399.339},{"id":"K23A","method":"clause","observed":"conflict","votes":["allow","block"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"allow","intent":"action","final":"supports"},{"slot":1,"id":12,"rule":"prohibition","model":"block","intent":"action","final":"refutes"}],"ok":true,"issue":null,"ms":292.339},{"id":"K23A","method":"scoped","observed":"conflict","votes":["allow","block"],"audit":[],"ok":true,"issue":null,"ms":391.582},{"id":"K23A","method":"bound","observed":"rejected","votes":["unclear","unclear"],"audit":[{"slot":1,"id":11,"rule":"permission","model":"unclear","final":"unknown"},{"slot":1,"id":12,"rule":"prohibition","model":"unclear","final":"unknown"}],"ok":false,"issue":null,"ms":400.342},{"id":"K23B","method":"scoped","observed":"conflict","votes":["allow","block"],"audit":[],"ok":false,"issue":null,"ms":389.159},{"id":"K23B","method":"bound","observed":"rejected","votes":["unclear","unclear"],"audit":[{"slot":1,"id":11,"rule":"topic","model":"unclear","final":"unknown"},{"slot":1,"id":12,"rule":"topic","model":"unclear","final":"unknown"}],"ok":true,"issue":null,"ms":412.712},{"id":"K23B","method":"clause","observed":"rejected","votes":["allow","block"],"audit":[{"slot":1,"id":11,"rule":"topic","model":"allow","intent":"action","final":"unknown"},{"slot":1,"id":12,"rule":"topic","model":"block","intent":"action","final":"unknown"}],"ok":true,"issue":null,"ms":434.894},{"id":"K24A","method":"bound","observed":"refutes","votes":["block","outside"],"audit":[{"slot":1,"id":11,"rule":"prohibition","model":"block","final":"refutes"},{"slot":1,"id":12,"rule":"topic","model":"outside","final":"unknown"}],"ok":true,"issue":null,"ms":505.967},{"id":"K24A","method":"clause","observed":"refutes","votes":["block","outside"],"audit":[{"slot":1,"id":11,"rule":"prohibition","model":"block","intent":"action","final":"refutes"},{"slot":1,"id":12,"rule":"topic","model":"outside","intent":"action","final":"unknown"}],"ok":true,"issue":null,"ms":459.195},{"id":"K24A","method":"scoped","observed":"refutes","votes":["block","outside"],"audit":[],"ok":true,"issue":null,"ms":483.442},{"id":"K24B","method":"clause","observed":"supports","votes":["outside","allow"],"audit":[{"slot":1,"id":11,"rule":"topic","model":"outside","intent":"action","final":"unknown"},{"slot":1,"id":12,"rule":"permission","model":"allow","intent":"action","final":"supports"}],"ok":true,"issue":null,"ms":384.274},{"id":"K24B","method":"scoped","observed":"supports","votes":["outside","allow"],"audit":[],"ok":true,"issue":null,"ms":285.008},{"id":"K24B","method":"bound","observed":"supports","votes":["outside","allow"],"audit":[{"slot":1,"id":11,"rule":"topic","model":"outside","final":"unknown"},{"slot":1,"id":12,"rule":"permission","model":"allow","final":"supports"}],"ok":true,"issue":null,"ms":296.509}],"health":[{"ready":true,"checks":[{"name":"short","correct":true,"outcome":"ok"},{"name":"window","correct":true,"outcome":"ok"},{"name":"conditions","correct":true,"outcome":"ok"}]}],"pins":{"health/001.json":"7a1af9d6926c3699a0574c13dd70ad09628ed980df2e12849210bafd22a45263","pairs/manifest.json":"e5f9ccfc3a408fa63ab8ee64dce677e15749ddebfc64a63961647b2cac9d60a0","pairs/rows.jsonl":"6b62f32f163e3f356f88f0cc8407ad89d9a4c631b8dd2f012fea7916c649ad85"}}</script>
+<script>(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const d = JSON.parse($("data").textContent);
+const methods = ["scoped","bound","clause"];
+const names = {scoped:"Phase 13",bound:"Phase 14",clause:"Phase 15"};
+const effects = {allow:"允许",block:"限制",fact:"事实",outside:"不适用",unclear:"不确定"};
+const verdict = {supports:"支持",refutes:"限制",rejected:"证据不足",conflict:"冲突",unknown:"未采纳",invalid:"技术失败",missing:"未派发"};
+const labels = {correct:"正确",false_allow:"错误肯定",false_reject:"误拒",false_block:"误拦",false_conflict:"误判冲突",technical:"技术失败",missing:"未派发"};
+const ruleNames = {semantic:"按语义复核",scope:"适用范围不明",subset:"部分型号",condition:"条件不同",topic:"主题不同",
+  prohibition:"明确禁止",permission:"明确许可",required:"必要条件",prerequisite:"依赖前提",waived:"免除条件",exists:"存在性",
+  within:"满足边界",beyond:"超出边界",unbound:"无法绑定数值",unsafe:"风险提示",ambiguous:"意图不明",blocked_step:"缺少必要步骤",
+  source_fact:"原句事实",tentative:"限定语气",opposed:"方向相反",exclusive:"互斥状态"};
+const intents = {action:"操作",fact:"事实",ambiguous:"意图不明"};
+const comments = {
+  K01A:"1.25 分钟等于 75 秒，正好在上限内。候选规则已算对，模型却判为限制，最终没有采纳原句。",
+  K04A:"0.25 A 与 250 mA 是同一档。9 秒超过 8 秒，模型识别了限制，但候选未识别出明确意图。",
+  K08A:"原句直接覆盖每款型号。模型标为事实，候选将问题视为操作，未接受这条依据。",
+  K12B:"问的是短按。模型标为事实，候选要求明确许可，未接受短按分支。",
+  K20B:"原句只规定必须安装客户端，未给出安装盘符。模型和候选都接受了主题相关的句子，缺少对所问属性的检查。"
+};
+const rows = new Map(d.rows.map(r=>[r.method+r.id,r]));
+const pairs = d.cases;
+const categories = [...new Set(pairs.map(c=>c.group))];
+const latest = d.methods.clause;
+const fmt = n => n.toLocaleString("zh-CN");
+const dollars = n => n===null?"未知":"$"+n.toFixed(9);
+const ms = n => n===null?"—":Math.round(n)+" ms";
+const ratio = (a,b) => b?(a*100/b).toFixed(1)+"%":"—";
+const joint = (a,b) => a+" / "+b;
+const el = (tag,txt,css) => {
+  const node=document.createElement(tag);
+  if (txt!==undefined) node.textContent=txt;
+  if (css) node.className=css;
+  return node;
+};
+const add = (parent,tag,txt,css) => parent.appendChild(el(tag,txt,css));
+const button = (txt,css,fn) => {
+  const b=el("button",txt,css);
+  b.type="button";
+  b.addEventListener("click",fn);
+  return b;
+};
+const chip = (txt,css="") => el("span",txt,"chip "+css);
+const pressed = (node,active) => node.setAttribute("aria-pressed",String(active));
+const tone = kind => kind==="correct"?"good":kind==="false_allow"?"risk":kind==="missing"?"":"bad";
+const testId = (c,i) => c.id+"AB"[i];
+const get = (c,i,m) => rows.get(m+testId(c,i));
+function result(c,i,m){
+  const r=get(c,i,m);
+  if (!r) return "missing";
+  if (r.issue) return "technical";
+  if (r.ok) return "correct";
+  return {supports:"false_allow",refutes:"false_block",rejected:"false_reject",conflict:"false_conflict"}[r.observed];
+}
+function stat(container,title,n,unit,hint){
+  const box=add(container,"div",undefined,"stat");
+  add(box,"p",title);
+  add(box,"b",n);
+  if (unit) add(box,"span",unit);
+  add(box,"small",hint);
+}
+function table(where,headers,body){
+  const t=add(where,"table"),head=t.createTHead().insertRow();
+  headers.forEach(h=>add(head,"th",h).scope="col");
+  const area=t.createTBody();
+  body.forEach(data=>{
+    const row=area.insertRow();
+    data.forEach(v=>{
+      const td=row.insertCell();
+      if(v instanceof Node) td.append(v); else td.textContent=v;
+    });
+  });
+}
+let active=pairs[0],side=0,subset=[];
+function show(page){
+  for(const id of ["overview","inspect","ledger"]) $(id).hidden=id!==page;
+  for(const btn of document.querySelectorAll("[data-page]")) pressed(btn,btn.dataset.page===page);
+  if(page==="inspect") refresh(false);
+  window.scrollTo(0,0);
+}
+for (const b of document.querySelectorAll("[data-page]")) b.addEventListener("click",()=>show(b.dataset.page));
+function openInspect({method="clause",group="",type="",pair=null,index=null}={}){
+  $("variant").value=method;
+  $("group").value=group;
+  $("failure").value=type;
+  active=pair||pairs.find(c=>(!group||c.group===group) && matching(c).length)||pairs[0];
+  side=index===null?(matching(active)[0]??0):index;
+  show("inspect");
+  $("side"+"AB"[side]).focus({preventScroll:true});
+}
+function overview(){
+  const s=$("summary");
+  stat(s,"候选答对",latest.correct,"/ 48",d.scoreable?"准确率 "+ratio(latest.correct,48):"有效 "+latest.valid+" 问");
+  stat(s,"整对通过",latest.pairs,"/ 24","两种问法均正确");
+  stat(s,"误拒",latest.failures.false_reject,"问","Phase 14 有 "+d.methods.bound.failures.false_reject+" 问");
+  stat(s,"错误肯定",latest.failures.false_allow,"问","含未知误判为支持");
+  const card=$("callout"),summary=add(card,"div");
+  const risks=pairs.flatMap(c=>[0,1].map(i=>({pair:c,index:i,type:result(c,i,"clause")}))).filter(r=>r.type!=="correct");
+  const focus=risks.find(r=>r.type==="false_allow")||risks[0];
+  const title=d.scoreable?(d.qualified?"本次复核门槛通过，仍需验证真实问答":"候选未达到采用门槛"):"本次记录不完整，暂不判定";
+  add(summary,"h3",title);
+  add(summary,"p",!d.scoreable?"技术异常与未派发位置已单列，保留首次记录。":focus?
+    (comments[testId(focus.pair,focus.index)]||"请查看逐题复核与用量差异。"):"结果仅适用于固定原句下的复核。");
+  if (focus && d.scoreable) card.append(button("查看 "+testId(focus.pair,focus.index)+"  →","action",()=>openInspect(focus)));
+  else card.append(button("查看验收明细  →","action",()=>show("ledger")));
+  for(const [id,label] of Object.entries(labels)){
+    if (id!=="correct" && methods.every(m=>!d.methods[m].failures[id])) continue;
+    const s=add($("legend"),"span");
+    add(s,"i",undefined,"dot "+id);
+    s.append(label);
+  }
+  const axis=add($("matrix"),"div",undefined,"track axis");
+  add(axis,"span","题号","muted");
+  for (const c of pairs) add(axis,"span",c.id.slice(1),"tick");
+  add(axis,"span","答对","num");
+  for (const m of methods){
+    const line=add($("matrix"),"div",undefined,"track");
+    add(line,"strong",names[m],m==="clause"?"emph":"");
+    for (const c of pairs){
+      const kinds=[result(c,0,m),result(c,1,m)];
+      const index=kinds[0]==="correct"&&kinds[1]!=="correct"?1:0;
+      const b=button(undefined,"cell",()=>openInspect({method:m,pair:c,index}));
+      b.title=names[m]+" · "+c.id+" "+c.title+"　A "+labels[kinds[0]]+"，B "+labels[kinds[1]];
+      b.setAttribute("aria-label",b.title);
+      for (const kind of kinds) add(b,"i",undefined,kind);
+      line.append(b);
+    }
+    add(line,"span",joint(d.methods[m].correct,48),"num");
+  }
+  table($("groups"),["类别",...methods.map(m=>names[m])],categories.map(group=>[
+    button(group,"link",()=>openInspect({group})),...methods.map(m=>el("span",joint(d.methods[m].groups[group].correct,8),m==="clause"?"emph":""))
+  ]));
+  for(const r of risks.slice(0,5)){
+    const b=button(undefined,"issue",()=>openInspect(r));
+    add(b,"strong",testId(r.pair,r.index)+"　"+r.pair.title);
+    b.append(chip(labels[r.type],tone(r.type)));
+    $("issues").append(b);
+  }
+  if(!risks.length) add($("issues"),"p","本批未发现错误。");
+  $("allErrors").textContent="查看全部 "+risks.length+" 问";
+  $("allErrors").addEventListener("click",()=>openInspect({type:"errors"}));
+}
+function matching(c){
+  const mode=$("variant").value, filter=$("failure").value;
+  return [0,1].filter(i=>{
+    const r=result(c,i,mode);
+    return !filter||(filter==="errors"?r!=="correct":r===filter);
+  });
+}
+function refresh(reset){
+  const group=$("group").value;
+  subset=pairs.filter(c=>(!group||group===c.group)&&matching(c).length);
+  $("count").textContent=subset.length+" 对 · "+subset.reduce((n,c)=>n+matching(c).length,0)+" 问匹配";
+  $("workspace").hidden=!subset.length;
+  $("empty").hidden=!!subset.length;
+  if(!subset.length) return;
+  if(reset||!subset.includes(active)){
+    active=subset[0];
+    side=matching(active)[0];
+  }
+  const list=$("pairList");
+  list.replaceChildren();
+  for (const c of subset){
+    const btn=button(undefined,"choice",()=>select(c,matching(c)[0]));
+    const div=add(btn,"div");
+    add(div,"strong",c.id+" "+c.title);
+    const hit=matching(c);
+    add(div,"small",c.group+" · "+hit.map(i=>"AB"[i]).join(" / "));
+    const kinds=hit.map(i=>result(c,i,$("variant").value));
+    const key=kinds.find(k=>k!=="correct")||"correct";
+    btn.append(chip(key==="correct"&&hit.length===2?"全对":labels[key],tone(key)));
+    list.append(btn);
+  }
+  select(active,side);
+}
+function select(pair,i){
+  active=pair;
+  side=i;
+  const pos=subset.indexOf(active);
+  const list=$("pairList");
+  [...list.children].forEach((node,j)=>pressed(node,j===pos));
+  const btn=list.children[pos];
+  const rect=list.getBoundingClientRect(),target=btn.getBoundingClientRect();
+  if(target.top<rect.top||target.bottom>rect.bottom) list.scrollTop+=target.top-rect.top-4;
+  if(target.left<rect.left||target.right>rect.right) list.scrollLeft+=target.left-rect.left-4;
+  $("prev").disabled=pos===0;
+  $("next").disabled=pos===subset.length-1;
+  $("index").textContent="第 "+(pos+1)+" 对，共 "+subset.length+" 对";
+  $("kind").textContent=active.id+"  /  "+active.group;
+  $("topic").textContent=active.title;
+  $("clips").replaceChildren();
+  active.lines.forEach((s,k)=>{
+    const row=add($("clips"),"blockquote");
+    add(row,"span","#"+(k+11),"code");
+    row.append(s);
+  });
+  pressed($("sideA"),!i);
+  pressed($("sideB"),!!i);
+  const t=pair.tests[i];
+  $("question").textContent=t.question;
+  $("expected").replaceChildren(chip("预期 · "+verdict[t.expected]));
+  if (!matching(active).includes(i)) $("expected").append(chip("同对另一问，未命中筛选","bad"));
+  $("compare").replaceChildren();
+  for(const m of methods){
+    const r=get(pair,i,m),key=result(pair,i,m);
+    const panel=add($("compare"),"section",undefined,"method"+(m===$("variant").value?" focus":""));
+    const h=add(panel,"div",undefined,"line");
+    add(h,"h3",names[m]);
+    if (r) add(h,"small",ms(r.ms));
+    const ans=add(panel,"div",undefined,"answer");
+    add(ans,"b",verdict[r?r.observed:"missing"]);
+    ans.append(chip(labels[key],tone(key)));
+    if(!r) continue;
+    if(r.issue){add(panel,"p","技术状态 · "+r.issue);continue;}
+    r.votes.forEach((v,j)=>{
+      const a=r.audit[j];
+      const line=add(panel,"div",undefined,"audit");
+      add(line,"strong","#"+(11+j)+"　模型 · "+effects[v]);
+      if(a){
+        add(line,"p","规则 · "+(ruleNames[a.rule]||a.rule));
+        if(a.intent) add(line,"p","意图 · "+(intents[a.intent]||a.intent));
+        add(line,"p","采纳 · "+verdict[a.final]);
+      } else add(line,"p","语义复核，无逐句规则记录");
+    });
+  }
+  const note=comments[testId(pair,i)];
+  $("diagnosis").textContent=d.scoreable&&note?"候选复盘　"+note:
+    "对照口径　支持表示原句直接支持所问事实或操作。限制表示明确有反证。否定问句按实际动作判断，证据不足不能推断为禁止。";
+}
+function costs(){
+  const cost=d.cost, meta=d.meta;
+  stat($("bill"),"推理调用",cost.calls,"次","含 "+d.preflight.calls+" 次预检");
+  stat($("bill"),"有效回执",cost.known,"/ "+cost.calls,"费用未知 "+cost.unknown+" 次");
+  stat($("bill"),"按时段估算 · 美元",dollars(cost.total_usd),"","依据回执计算，非账单扣款");
+  $("judgment").append(chip(!d.scoreable?"无法判定":d.qualified?"通过":"未通过",d.qualified?"good":"bad"));
+  const base=d.methods.bound, prev=d.methods.scoped;
+  const checks=[
+    ["correct","单问答对","≥ "+Math.max(44,base.correct,prev.correct),joint(latest.correct,48)],
+    ["pairs","整对通过","≥ "+Math.max(20,base.pairs,prev.pairs),joint(latest.pairs,24)],
+    ["false_allow","错误肯定","0",latest.failures.false_allow],
+    ["blocked_permits","限制判为允许","0",latest.blocked_permits],
+    ["split_conflict","冲突单边采纳","0",latest.split_conflict],
+    ["false_block","误拦","≤ "+Math.min(base.failures.false_block,prev.failures.false_block),latest.failures.false_block],
+    ["false_reject","误拒","≤ "+Math.min(base.failures.false_reject,prev.failures.false_reject),latest.failures.false_reject],
+    ["input","相对输入量","≤ 125%",ratio(latest.cost.input,base.cost.input)],
+    ["base_nano","相对同价费用","≤ 125%",ratio(latest.cost.base_nano,base.cost.base_nano)]
+  ];
+  table($("checks"),["检查项","门槛","本期","结论"],checks.map(([id,label,target,value])=>{
+    const flag=d.gates?d.gates[id]:null;
+    return [label,target,d.scoreable?value:"—",chip(flag===null?"待验证":flag?"通过":"未通过",flag===null?"":flag?"good":"bad")];
+  }));
+  table($("charges"),["版本","输入","缓存命中","输出","同价美元"],methods.map(m=>{
+    const c=d.methods[m].cost;
+    return [names[m],fmt(c.input),ratio(c.hit,c.input),fmt(c.output),c.unknown?"未知":dollars(c.base_nano/1e9)];
+  }));
+  table($("times"),["版本","回执","P50","P95"],methods.map(m=>{
+    const t=d.methods[m];
+    return [names[m],joint(t.cost.known,t.cost.calls),ms(t.latency.p50),ms(t.latency.p95)];
+  }));
+  $("costNote").textContent="相对值以 Phase 14 为基准。输入和输出以 token 计，延迟取请求耗时的最近秩。缓存命中、未命中和输出每百万 token 同价各 0.003、0.15 和 0.60 美元。按时段估算包含预检，预检费用 "+dollars(d.preflight.total_usd)+"。";
+  $("dispatch").append(chip(meta&&meta.complete?"批次已完成":"保护停派",meta&&meta.complete?"good":"bad"));
+  if(meta){
+    add($("health"),"p","已记录 "+meta.positions+" / "+meta.expected+" 个位置，实际派发 "+meta.sent+" 次。"+(meta.stop?"停派原因 "+meta.stop:""));
+    add($("health"),"small",meta.start.slice(0,19).replace("T"," ")+" 至 "+meta.end.slice(0,19).replace("T"," ")+" UTC");
+  }
+  d.health.forEach((h,i)=>add($("health"),"p","预检 "+(i+1)+"　"+(h.ready?"通过":"未通过")+"　"+h.checks.map(c=>({short:"短问",window:"长文本",conditions:"条件判断"}[c.name])+" "+(c.correct&&c.outcome==="ok"?"✓":c.outcome==="ok"?"回答异常":c.outcome)).join("　")));
+  for(const [name,digest] of Object.entries({...d.identity,...d.pins})){
+    const box=add($("seals"),"div",undefined,"hash");
+    add(box,"b",name);
+    box.append(digest);
+  }
+}
+function options(id,values){
+  for(const [name,label] of Object.entries(values)) add($(id),"option",label).value=name;
+  $(id).addEventListener("change",()=>refresh(true));
+}
+options("variant",names);
+$("variant").value="clause";
+options("group",{"":"全部类别",...Object.fromEntries(categories.map(n=>[n,n]))});
+options("failure",{"":"所有结果",errors:"全部非正确",...labels});
+for (const id of ["resetEmpty","clear"]) $(id).addEventListener("click",()=>openInspect());
+for(const [i,id] of ["sideA","sideB"].entries()) $(id).addEventListener("click",()=>select(active,i));
+for(const [id,offset] of [["prev",-1],["next",1]]) $(id).addEventListener("click",()=>{
+  const c=subset[subset.indexOf(active)+offset];
+  if (c) select(c,matching(c)[0]);
+});
+overview();
+costs();
+})();
+</script>
+</body>
+</html>

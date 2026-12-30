@@ -1,0 +1,40 @@
+# coding: utf-8
+# Python 3.12.8 下验证的离线查询、预览与评测直接依赖。传递依赖由安装器解析。
+# 仅用于本地合成验证。恢复页另需 ../recovery/requirements.txt，观测插件另见 ../observability/。
+
+# 测试、ASGI 服务、回环预览与进程校验
+pytest==9.0.3
+psutil==7.2.2
+fastapi==0.136.1
+starlette==0.52.1
+httpx==0.28.1
+uvicorn==0.46.0
+python-dotenv==1.2.2
+
+# 主应用挂载上传路由、模板与导入图
+jinja2==3.1.6
+python-multipart==0.0.27
+beautifulsoup4==4.14.3
+langchain-text-splitters==1.1.2
+cos-python-sdk-v5==1.9.44
+
+# 图、序列化、检索与客户端接口。向量编码和重排使用合成替身。
+pydantic==2.13.3
+langchain-core==1.4.0
+langchain-openai==1.2.1
+langgraph==1.2.2
+langgraph-checkpoint==4.1.1
+langsmith==0.8.7
+openai==2.38.0
+numpy==1.26.4
+neo4j==6.1.0
+pymilvus==2.6.12
+pymongo==4.17.0
+
+# 评分子进程以 -I 启动，须安装到所选解释器。appdirs 用于隔离本地标识。
+ragas==0.4.3
+appdirs==1.4.4
+langchain-community==0.4.2
+pandas==2.3.3
+# RAGAS 经 datasets 导入 PyArrow，27.0.0 的 Windows wheel 不支持上面的 NumPy 1.26。
+pyarrow==23.0.1

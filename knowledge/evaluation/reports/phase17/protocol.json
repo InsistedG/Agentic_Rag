@@ -1,0 +1,13 @@
+{
+  "evaluation/data/live_manual_v6.json": "97f7f3010668a8ee25650aeddf2b9219ced5b94d985d0889c917c5ad1ad4a6d2",
+  "evaluation/data/trial_pairs_v1.json": "06d6fe2092061872c83f0ee13f2aeb9d4188b17b37c8bf9c19955eab42789795",
+  "evaluation/field_pins.py": "9dd8cb5ec54ea2a9d60ac3382d266bfda30c252a006ebe1fa76faa792d4eb40c",
+  "evaluation/field_replay.py": "7621e1a184c736089e547ce3fb8b148d1eb37f81a6fc5329e4180e6c76961dd2",
+  "evaluation/trial_cases.py": "e9b864232fa671ae5d68413599475fe76e9e1c029be2946b68d722e7d770c2b1",
+  "evaluation/trial_metrics.py": "b34f81c9b70cc0ddf0e62842864e074bf1e15cde6c02594fe6e6fdd413414607",
+  "evaluation/trial_review.py": "d404222f239bde26e167bf9a5597deee97116d8c347a14b6c60362c61ac5eeae",
+  "services/field_action.py": "c935fc1344c73dee10f1a3fb68f4f61e8f8a4bcc1e29197fdb48b0e079e80f17",
+  "services/field_facts.py": "7c7e0167607cecf6ba77d88f8731becf7945fcf79eca6555915c25ea428a429d",
+  "services/field_review.py": "d5b4c234df0cfdb4706f3e009cb7873a511f10b2c94dceddd808e810da090ded",
+  "test/live_phase17_probe.py": "4a953ca0244878f961f35281643adb8b259933d9fe2f207fc4d24d97d81414a2"
+}

@@ -24,6 +24,8 @@
         .container {
             width: 100%;
             max-width: 800px;
+            min-width: 0;
+            box-sizing: border-box;
             background: rgba(30, 41, 59, 0.7);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
@@ -105,17 +107,21 @@
             display: flex;
             flex-direction: column;
             flex: 1;
+            min-width: 0;
             margin-right: 20px;
         }
 
         .file-header {
             display: flex;
+            flex-wrap: wrap;
+            gap: 4px 12px;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 12px;
         }
 
         .file-name {
+            overflow-wrap: anywhere;
             font-weight: 600;
             color: #f1f5f9;
             font-size: 16px;
@@ -123,7 +129,7 @@
 
         .file-size {
             font-size: 13px;
-            color: #64748b;
+            color: #94a3b8;
         }
 
         .status-badge {
@@ -152,6 +158,16 @@
 
         .status-error {
             background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+
+        .status-unknown { background: #92400e; }
+        .log-error { color: #fecaca; }
+        .log-unknown { color: #fde68a; }
+        @media (max-width: 580px) {
+            body { padding: 10px; }
+            .container, .file-item, .upload-area { padding: 16px; }
+            .file-item { flex-direction: column-reverse; gap: 10px; }
+            .file-info { width: 100%; margin-right: 0; }
         }
 
         .progress-wrapper {
@@ -331,6 +347,25 @@
 
     <div id="fileList" class="file-list">
     </div>
+    <template id="fileTemplate">
+        <div class="file-item">
+            <div class="file-info">
+                <div class="file-header">
+                    <bdi class="file-name"></bdi>
+                    <span class="file-size"></span>
+                </div>
+                <div class="progress-wrapper">
+                    <div class="progress-bar-container"><div class="progress-bar"></div></div>
+                    <div class="progress-text">0%</div>
+                </div>
+                <details class="log-details" open>
+                    <summary>准备上传…</summary>
+                    <ul class="log-list"></ul>
+                </details>
+            </div>
+            <div class="status-badge status-uploading" role="status">上传中…</div>
+        </div>
+    </template>
 </div>
 
 <script>
@@ -386,188 +421,122 @@
         }
     }
 
+    // 上传仅发一次。读取响应正文也占用同一个时限。
+    async function readJSON(url, options, timeout) {
+        const controller = new AbortController();
+        let timer;
+        const deadline = new Promise((_, reject) => {
+            timer = setTimeout(() => {
+                controller.abort();
+                reject(new Error());
+            }, timeout);
+        });
+        try {
+            const request = fetch(url, {
+                ...options, signal: controller.signal, cache: 'no-store', redirect: 'error'
+            }).then(response => {
+                if (!response.ok) throw new Error();
+                return response.json();
+            });
+            return await Promise.race([request, deadline]);
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    const importId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+    const failure = '导入失败，请先核对入库情况，避免重复导入';
+    const unknown = '暂时无法确认导入结果。请先核对入库情况，避免重复导入。';
+
     async function uploadFile(file) {
-        // === 核心逻辑优化：动态判断总节点数 ===
-        const isPDF = file.name.toLowerCase().endsWith('.pdf');
-        // PDF 需要 9 步（含上传），MD 跳过 pdf_to_md 需要 8 步
-        const totalNodes = isPDF ? 8 : 7;
+        const item = document.getElementById('fileTemplate').content.firstElementChild.cloneNode(true);
+        item.querySelector('.file-name').textContent = file.name;
+        item.querySelector('.file-size').textContent = (file.size / 1024).toFixed(2) + ' KB';
+        fileList.prepend(item);
+        const badge = item.querySelector('.status-badge');
+        const progress = item.querySelector('.progress-wrapper');
+        const summary = item.querySelector('.log-details summary');
+        const logs = item.querySelector('.log-list');
+        progress.style.display = 'block';
 
-        const id = 'file-' + Math.random().toString(36).substr(2, 8);
-        const html = `
-            <div class="file-item" id="${id}">
-                <div class="file-info">
-                    <div class="file-header">
-                        <span class="file-name">${file.name}</span>
-                        <span class="file-size">${(file.size / 1024).toFixed(2)} KB</span>
-                    </div>
-                    <div class="progress-wrapper">
-                        <div class="progress-bar-container">
-                            <div class="progress-bar"></div>
-                        </div>
-                        <div class="progress-text">0%</div>
-                    </div>
-                    <details class="log-details" open>
-                        <summary>准备上传...</summary>
-                        <ul class="log-list"></ul>
-                    </details>
-                </div>
-                <div class="status-badge status-uploading">上传中...</div>
-            </div>
-        `;
-        fileList.insertAdjacentHTML('afterbegin', html);
+        // 对齐实际导入图。上传本身不计入图节点，ZIP 走 Markdown 路径。
+        const steps = ['entry_node', 'Markdown图片处理', '文档切分', '主体名称识别',
+                       '向量生成', '导入向量数据库', '导入知识图谱'];
+        if (file.name.toLowerCase().endsWith('.pdf')) steps.splice(1, 0, 'PDF转Markdown');
+        const label = step => step === 'entry_node' ? '检查文件' : step;
+        let done = 0;
+        let failures = 0;
+        let taskId;
 
-        const itemEl = document.getElementById(id);
-        const statusBadge = itemEl.querySelector('.status-badge');
-        const progressWrapper = itemEl.querySelector('.progress-wrapper');
-        const logListEl = itemEl.querySelector('.log-list');
+        function log(text, type) {
+            const line = document.createElement('li');
+            line.textContent = text;
+            line.className = 'log-' + type;
+            logs.appendChild(line);
+        }
 
-        const formData = new FormData();
-        formData.append('file', file);
+        function render(title, type, message = '') {
+            badge.textContent = title;
+            badge.className = 'status-badge status-' + type;
+            const percent = type === 'completed' ? 100 : Math.min(99, 100 * done / steps.length);
+            updateProgressUI(progress, percent);
+            summary.textContent = '处理步骤 · ' + done + ' / ' + steps.length;
+            logs.replaceChildren();
+            for (const step of steps.slice(0, done)) log(label(step), 'done');
+            if (message) log(message, type === 'processing' ? 'running' : type);
+            const details = item.querySelector('.log-details');
+            if (type !== 'processing') details.open = type !== 'completed';
+            logs.scrollTop = logs.scrollHeight;
+        }
 
         try {
-            progressWrapper.style.display = 'block';
-
-            // 使用动态的 totalNodes 计算基础上传进度
-            const uploadPercentage = (1 / totalNodes) * 100;
-            updateProgressUI(progressWrapper, Math.min(uploadPercentage, 10));
-
-            const initialLog = document.createElement('li');
-            initialLog.textContent = "开始上传文件...";
-            initialLog.className = "log-running";
-            logListEl.appendChild(initialLog);
-
-            const response = await fetch(`${API_BASE}/upload`, {
-                method: 'POST',
-                body: formData
-            });
-
-            if (!response.ok) throw new Error('Upload failed');
-
-            const result = await response.json();
-            const taskId = result.task_id;
-
-            updateProgressUI(progressWrapper, uploadPercentage);
-            statusBadge.textContent = '处理中';
-            statusBadge.className = 'status-badge status-processing';
-
-            // 把专属的 totalNodes 传给轮询函数
-            pollStatus(taskId, itemEl, totalNodes);
-
-        } catch (error) {
-            console.error(error);
-            statusBadge.textContent = '上传失败';
-            statusBadge.className = 'status-badge status-error';
-            updateProgressUI(progressWrapper, 0);
-
-            const errLog = document.createElement('li');
-            errLog.textContent = "❌ 网络请求失败或服务器异常";
-            errLog.style.color = "#ef4444";
-            logListEl.appendChild(errLog);
-        }
-    }
-
-    function normalizeLogText(text) {
-        if (typeof text !== 'string') return String(text);
-        return text;
-    }
-
-    // 接收 totalNodes 参数计算最终百分比和渲染文案
-    function renderLogsAndCalculateProgress(itemEl, doneList, runningList, totalNodes) {
-        const logSummary = itemEl.querySelector('.log-details summary');
-        const logListEl = itemEl.querySelector('.log-list');
-
-        const done = Array.isArray(doneList) ? doneList : [];
-        const running = Array.isArray(runningList) ? runningList : [];
-
-        // === 🚨 修复核心：调整进度计算逻辑 ===
-        // 1. 直接使用 done.length，去掉多余的 +1
-        let currentPercentage = (done.length / totalNodes) * 100;
-
-        // 2. 平滑处理：如果有节点在运行，加半步的进度
-        if (running.length > 0) {
-            currentPercentage += (0.5 / totalNodes) * 100;
+            const form = new FormData();
+            form.append('file', file);
+            const result = await readJSON(API_BASE + '/upload', {method: 'POST', body: form}, 120000);
+            taskId = result.task_id;
+            if (typeof taskId !== 'string' || !importId.test(taskId)) throw new Error();
+        } catch {
+            render('未确认', 'unknown', unknown);
+            return;
         }
 
-        // 3. 进度条“锁死”机制：只要还没最终完成，最高只能显示 99%
-        if (currentPercentage >= 100) {
-            currentPercentage = 95;
-        }
-        // =====================================
-
-        // 更新日志文案
-        logSummary.textContent = `📋 运行日志 (已完成: ${done.length}, 进行中: ${running.length}, 共 ${totalNodes} 步)`;
-
-        logListEl.innerHTML = '';
-
-        const uploadLog = document.createElement('li');
-        // uploadLog.textContent = "文件上传已完成";
-        uploadLog.className = "log-done";
-        logListEl.appendChild(uploadLog);
-
-        for (const item of done) {
-            // 过滤掉后端可能返回的 upload_file，防止和上面写死的那行日志重复
-            if (item === 'upload_file') continue;
-
-            const li = document.createElement('li');
-            li.textContent = `${normalizeLogText(item)} 节点执行完成`;
-            li.className = 'log-done';
-            logListEl.appendChild(li);
-        }
-
-        for (const item of running) {
-            const li = document.createElement('li');
-            li.textContent = `正在处理 ${normalizeLogText(item)} 节点...`;
-            li.className = 'log-running';
-            logListEl.appendChild(li);
-        }
-
-        logListEl.scrollTop = logListEl.scrollHeight;
-
-        return currentPercentage;
-    }
-
-    function pollStatus(taskId, itemEl, totalNodes) {
-        const statusBadge = itemEl.querySelector('.status-badge');
-        const progressWrapper = itemEl.querySelector('.progress-wrapper');
-        const logDetails = itemEl.querySelector('.log-details');
-
-        const interval = setInterval(async () => {
+        // 每张卡片只有一个在途状态请求。终态直接退出，不再安排下一次查询。
+        async function poll() {
             try {
-                const res = await fetch(`${API_BASE}/status/${taskId}`);
-                if (!res.ok) throw new Error('Status request failed');
-
-                const data = await res.json();
-
-                // 传入 totalNodes 继续计算
-                const calculatedPercentage = renderLogsAndCalculateProgress(itemEl, data.done_list, data.running_list, totalNodes);
-
-                if (data.status === 'completed') {
-                    statusBadge.textContent = '已完成';
-                    statusBadge.className = 'status-badge status-completed';
-                    updateProgressUI(progressWrapper, 100);
-
-                    setTimeout(() => {
-                        logDetails.open = false;
-                    }, 1000);
-                    clearInterval(interval);
-                } else if (data.status === 'processing') {
-                    updateProgressUI(progressWrapper, calculatedPercentage);
-                } else if (data.status === 'failed') {
-                    statusBadge.textContent = '失败';
-                    statusBadge.className = 'status-badge status-error';
-
-                    const logListEl = itemEl.querySelector('.log-list');
-                    const errLog = document.createElement('li');
-                    errLog.textContent = "❌ 工作流执行失败中止";
-                    errLog.style.color = "#ef4444";
-                    logListEl.appendChild(errLog);
-
-                    clearInterval(interval);
+                const data = await readJSON(API_BASE + '/status/' + taskId, {}, 15000);
+                const {status, done_list: finished, running_list: active} = data;
+                const valid = Array.isArray(finished) && finished.length <= steps.length &&
+                    finished.every((step, i) => step === steps[i]);
+                if (status === 'failed') {
+                    if (valid) done = Math.max(done, finished.length);
+                    render('失败', 'error', failure);
+                    return;
                 }
-            } catch (e) {
-                console.error('Polling error', e);
+                if (!valid || finished.length < done || data.error !== '' || data.answer !== '' ||
+                    !Array.isArray(active) || active.length > 1 ||
+                    (active.length && active[0] !== steps[finished.length])) throw new Error();
+
+                if (status === 'completed' && finished.length === steps.length && !active.length) {
+                    done = finished.length;
+                    render('已完成', 'completed');
+                    return;
+                }
+                if (status !== 'processing') throw new Error();
+                failures = 0;
+                done = finished.length;
+                render('处理中', 'processing', active.length ? '正在处理 ' + label(active[0]) : '等待下一步…');
+            } catch {
+                if (++failures >= 3) {
+                    render('未确认', 'unknown', unknown);
+                    return;
+                }
+                render('核对中', 'processing', '暂未获取到有效进度，正在重新查询…');
             }
-        }, 1500);
+            setTimeout(poll, 1500);
+        }
+
+        render('处理中', 'processing', '已收到文件，等待处理…');
+        setTimeout(poll, 1500);
     }
 </script>
 

@@ -1,0 +1,69 @@
+{
+  "model": "deepseek-flash",
+  "ready": true,
+  "checks": [
+    {
+      "name": "short",
+      "correct": true,
+      "events": [
+        {
+          "start": "2026-12-29T19:11:07.245115+00:00",
+          "sent": true,
+          "status": 200,
+          "head_ms": 183.659,
+          "usage": {
+            "prompt_tokens": 38,
+            "completion_tokens": 5,
+            "total_tokens": 43,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 38
+          },
+          "outcome": "ok",
+          "ms": 351.588
+        }
+      ]
+    },
+    {
+      "name": "window",
+      "correct": true,
+      "events": [
+        {
+          "start": "2026-12-29T19:11:07.618073+00:00",
+          "sent": true,
+          "status": 200,
+          "head_ms": 159.26,
+          "usage": {
+            "prompt_tokens": 1422,
+            "completion_tokens": 10,
+            "total_tokens": 1432,
+            "prompt_cache_hit_tokens": 1280,
+            "prompt_cache_miss_tokens": 142
+          },
+          "outcome": "ok",
+          "ms": 282.986
+        }
+      ]
+    },
+    {
+      "name": "conditions",
+      "correct": true,
+      "events": [
+        {
+          "start": "2026-12-29T19:11:07.903563+00:00",
+          "sent": true,
+          "status": 200,
+          "head_ms": 147.333,
+          "usage": {
+            "prompt_tokens": 85,
+            "completion_tokens": 11,
+            "total_tokens": 96,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 85
+          },
+          "outcome": "ok",
+          "ms": 299.954
+        }
+      ]
+    }
+  ]
+}

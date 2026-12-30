@@ -1,0 +1,12 @@
+{
+  "stage": "retrieval",
+  "model": null,
+  "start": "2026-12-29T09:39:29.612289+00:00",
+  "end": "2026-12-29T09:39:45.895030+00:00",
+  "calls": 0,
+  "cases": "37207b6afc5c8f25ce0c1a1ade5fe1ca54e899a4b4dbb3213d4fd7e0f154d339",
+  "corpus": "171988d1d810791c1b32f295aa3637dbace793e23e7f8e3576d4bac0713081f6",
+  "ownership": "85323e8b07b5fee5566be451dc628b0a36ee09214f988a063da81613ef644d65",
+  "positions": 20,
+  "sha256": "3c6f81a1beb6cdce901f4fed7c57a891da309cad59bb42f6ede8626df6dcc64b"
+}

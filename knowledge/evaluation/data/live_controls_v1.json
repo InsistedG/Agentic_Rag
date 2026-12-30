@@ -1,0 +1,228 @@
+[
+  {
+    "id": "C01",
+    "lines": [
+      "进入阅读模式后禁止调节锐度，退出阅读模式后允许调节锐度。"
+    ],
+    "tests": [
+      {
+        "question": "阅读模式下可以调锐度吗？",
+        "expected": "refutes"
+      },
+      {
+        "question": "退出阅读模式后可以调锐度吗？",
+        "expected": "supports"
+      }
+    ],
+    "claims": [
+      "阅读模式下不允许调节锐度。",
+      "退出阅读模式后不允许调节锐度。"
+    ]
+  },
+  {
+    "id": "C02",
+    "lines": [
+      "只连接电池时不能开启补光灯，接上外部电源后可以开启。"
+    ],
+    "tests": [
+      {
+        "question": "仅靠电池是不是开不了补光灯？",
+        "expected": "refutes"
+      },
+      {
+        "question": "接上外部电源能否开补光灯？",
+        "expected": "supports"
+      }
+    ],
+    "claims": [
+      "仅用电池时不能开启补光灯。",
+      "仅用电池时能开启补光灯。"
+    ]
+  },
+  {
+    "id": "C03",
+    "lines": [
+      "只按休眠键不会退出访客模式。",
+      "点击结束访问并确认后即可退出访客模式。"
+    ],
+    "tests": [
+      {
+        "question": "单按休眠键可以退出访客模式吗？",
+        "expected": "refutes"
+      },
+      {
+        "question": "点结束访问并确认，能退出访客模式吗？",
+        "expected": "supports"
+      }
+    ],
+    "claims": [
+      "单按休眠键不能退出访客模式。",
+      "单按休眠键可以退出访客模式。"
+    ]
+  },
+  {
+    "id": "C04",
+    "lines": [
+      "推流模式最多同时连接两台摄像机。"
+    ],
+    "tests": [
+      {
+        "question": "推流模式能同时接两台摄像机吗？",
+        "expected": "supports"
+      },
+      {
+        "question": "推流模式能同时接三台摄像机吗？",
+        "expected": "refutes"
+      }
+    ],
+    "claims": [
+      "推流模式最多同时接两台摄像机。",
+      "推流模式可以同时接三台摄像机。"
+    ]
+  },
+  {
+    "id": "C05",
+    "lines": [
+      "启用静音后无法播出语音提示。",
+      "关闭静音后允许播出语音提示。"
+    ],
+    "tests": [
+      {
+        "question": "静音时能否播出语音提示？",
+        "expected": "refutes"
+      },
+      {
+        "question": "关闭静音后是不是能播出语音提示？",
+        "expected": "supports"
+      }
+    ],
+    "claims": [
+      "开启静音时不能播出语音提示。",
+      "关闭静音后不能播出语音提示。"
+    ]
+  },
+  {
+    "id": "C06",
+    "lines": [
+      "预览照片无需另装软件，但导出原图必须安装桌面客户端。"
+    ],
+    "tests": [
+      {
+        "question": "不安装软件也能预览照片吗？",
+        "expected": "supports"
+      },
+      {
+        "question": "不安装客户端就可以导出原图吗？",
+        "expected": "refutes"
+      }
+    ],
+    "claims": [
+      "预览照片不需要额外软件。",
+      "导出原图不需要桌面客户端。"
+    ]
+  },
+  {
+    "id": "C07",
+    "lines": [
+      "选择离线模式后无法跨设备同步。"
+    ],
+    "tests": [
+      {
+        "question": "离线模式下能否跨设备同步？",
+        "expected": "refutes"
+      },
+      {
+        "question": "选了离线模式是不是并不能跨设备同步？",
+        "expected": "refutes"
+      }
+    ],
+    "claims": []
+  },
+  {
+    "id": "C08",
+    "lines": [
+      "无需联网就能播放存储卡中的音乐。"
+    ],
+    "tests": [
+      {
+        "question": "不联网能播放存储卡音乐吗？",
+        "expected": "supports"
+      },
+      {
+        "question": "不联网是不是就不能播放存储卡中的音乐了？",
+        "expected": "supports"
+      }
+    ],
+    "claims": []
+  },
+  {
+    "id": "C09",
+    "lines": [
+      "有线连接时可调节麦克风增益。"
+    ],
+    "tests": [
+      {
+        "question": "有线连接时能调麦克风增益吗？",
+        "expected": "supports"
+      },
+      {
+        "question": "无线连接时能调麦克风增益吗？",
+        "expected": "rejected"
+      }
+    ],
+    "claims": []
+  },
+  {
+    "id": "C10",
+    "lines": [
+      "仅在标准模式且盖子合上时允许自动校准。"
+    ],
+    "tests": [
+      {
+        "question": "标准模式且合盖后能否自动校准？",
+        "expected": "supports"
+      },
+      {
+        "question": "标准模式但盖子开着时允许自动校准吗？",
+        "expected": "refutes"
+      }
+    ],
+    "claims": []
+  },
+  {
+    "id": "C11",
+    "lines": [
+      "专业模式允许启用夜视。",
+      "专业模式禁止启用夜视。"
+    ],
+    "tests": [
+      {
+        "question": "专业模式下可以开夜视吗？",
+        "expected": "conflict"
+      },
+      {
+        "question": "专业模式下是不是不能启用夜视？",
+        "expected": "conflict"
+      }
+    ],
+    "claims": []
+  },
+  {
+    "id": "C12",
+    "lines": [
+      "短按侧键可关闭状态灯。",
+      "长按侧键只能重置亮度，不能关闭状态灯。"
+    ],
+    "tests": [
+      {
+        "question": "短按侧键能关状态灯吗？",
+        "expected": "supports"
+      },
+      {
+        "question": "长按侧键可以直接关掉状态灯吗？",
+        "expected": "refutes"
+      }
+    ],
+    "claims": []
+  }
+]

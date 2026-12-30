@@ -1,10 +1,15 @@
 """BGE-M3 混合嵌入工具"""
 
+from __future__ import annotations
+
 import logging
-from typing import Optional, List, Dict, Any
-from pymilvus.model.hybrid import BGEM3EmbeddingFunction
+from typing import TYPE_CHECKING, Optional, List, Dict, Any
+
 from knowledge.processor.import_process.config import get_config
 from knowledge.tools.normalize_sparse_vector import normalize_sparse_vector
+
+if TYPE_CHECKING:
+    from pymilvus.model.hybrid import BGEM3EmbeddingFunction
 
 logger = logging.getLogger("import.embedding")
 
@@ -26,12 +31,14 @@ def get_bge_m3_model(device: Optional[str] = None, use_fp16: Optional[bool] = No
     if _bge_m3 is not None:
         return _bge_m3
 
+    from pymilvus.model.hybrid import BGEM3EmbeddingFunction
+
     config = get_config()
     device = device or getattr(config, "bge_device", "cuda:0")
     use_fp16 = use_fp16 if use_fp16 is not None else getattr(config, "bge_fp16", True)
     model_path = getattr(config, "bge_m3_path", "BAAI/bge-m3")
 
-    logger.info(f"加载 BGE-M3 模型: {model_path}, device={device}, fp16={use_fp16}")
+    logger.info("加载 BGE-M3 模型")
     _bge_m3 = BGEM3EmbeddingFunction(
         model_name=model_path,
         device=device,
@@ -51,6 +58,10 @@ def generate_hybrid_embeddings(texts: List[str]) -> Dict[str, List[Any]]:
         {"dense": [...], "sparse": [...]}
         dense 是 list[list[float]]，sparse 是 list[dict] ({int_index: float_value})。
     """
+    from knowledge.tools.bge_runtime import current
+    runtime = current()
+    if runtime is not None:
+        return runtime.embed(texts)
     model = get_bge_m3_model()
     embeddings = model.encode_queries(texts)
 

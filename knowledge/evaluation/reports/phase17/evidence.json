@@ -1,0 +1,35 @@
+{
+  "protocol": "f0a413ae78061581964a20f536a38733c9819a58115657da7693048aa4a9d3cc",
+  "corpus": "171988d1d810791c1b32f295aa3637dbace793e23e7f8e3576d4bac0713081f6",
+  "owners": "85323e8b07b5fee5566be451dc628b0a36ee09214f988a063da81613ef644d65",
+  "source": "c1624111dbc90b7665e9c7c811c950ebe5ce762cef20322ab23730c22220a8c1",
+  "counts": {
+    "positions": 112,
+    "complete": false,
+    "technical": 6,
+    "per_arm": {
+      "agent": {
+        "linked": 44,
+        "published": 41,
+        "anchors": 32,
+        "correct_direction": 27
+      },
+      "scoped": {
+        "linked": 45,
+        "published": 39,
+        "anchors": 32,
+        "correct_direction": 32
+      },
+      "field": {
+        "linked": 45,
+        "published": 11,
+        "anchors": 8,
+        "correct_direction": 8
+      }
+    },
+    "linked": 134,
+    "published": 91,
+    "anchors": 72,
+    "correct_direction": 67
+  }
+}

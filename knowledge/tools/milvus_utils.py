@@ -1,6 +1,8 @@
 """Milvus 客户端工具"""
 
 import logging
+import time
+from contextvars import ContextVar
 from typing import Optional, List, Any, Dict
 from pymilvus import MilvusClient, AnnSearchRequest, WeightedRanker
 from knowledge.processor.import_process.config import get_config
@@ -8,6 +10,20 @@ from knowledge.processor.import_process.config import get_config
 logger = logging.getLogger("import.milvus")
 
 _client: Optional[MilvusClient] = None
+
+
+query_clock = ContextVar("query_clock", default=time.monotonic)
+query_deadline = ContextVar("query_deadline", default=None)
+
+
+def _timeout():
+    deadline = query_deadline.get()
+    if deadline is None:
+        return {}
+    remaining = deadline - query_clock.get()()
+    if remaining <= 0:
+        raise TimeoutError
+    return {"timeout": remaining}
 
 
 def get_milvus_client(url: Optional[str] = None) -> Optional[MilvusClient]:
@@ -28,11 +44,11 @@ def get_milvus_client(url: Optional[str] = None) -> Optional[MilvusClient]:
     url = url or config.milvus_url
 
     try:
-        logger.info(f"连接 Milvus: {url}")
-        _client = MilvusClient(uri=url)
+        logger.info("连接 Milvus")
+        _client = MilvusClient(uri=url, **_timeout())
         return _client
-    except Exception as e:
-        logger.error(f"连接 Milvus 失败: {e}")
+    except Exception:
+        logger.error("连接 Milvus 失败")
         return None
 
 
@@ -80,6 +96,32 @@ def build_hybrid_search_requests(
     return [dense_req, sparse_req]
 
 
+def _available_fields(client, collection_name, requested, manual_fields=None):
+    """沿用一次字段探测。只给 Agent 取回已声明的手册范围，供本次适配器逐行核对。"""
+    if "title" not in requested or not hasattr(client, "describe_collection"):
+        return requested
+    schema = client.describe_collection(collection_name=collection_name, **_timeout())
+    columns = schema.get("fields", [])
+    if manual_fields is not None:
+        # 描述失败时无法证明集合没有版本列，禁止退回旧投影。
+        if "fields" not in schema or not isinstance(columns, (list, tuple)):
+            raise ValueError("invalid_manual_schema")
+        if any(not isinstance(col, dict) or type(col.get("name")) is not str
+               or not col["name"] or col["name"].strip() != col["name"] for col in columns):
+            raise ValueError("invalid_manual_schema")
+    names = {field["name"] for field in columns}
+    if manual_fields is not None and len(names) != len(columns):
+        raise ValueError("invalid_manual_schema")
+    fields = [x for x in requested if x != "title" or x in names]
+    if manual_fields is not None:
+        for name in ("snapshot", "version"):
+            if name in names:
+                manual_fields.add(name)
+                if name not in fields:
+                    fields.append(name)
+    return fields
+
+
 def execute_hybrid_search(
     client: MilvusClient,
     collection_name: str,
@@ -88,6 +130,7 @@ def execute_hybrid_search(
     top_k: int = 5,
     normalize_score: bool = True,
     output_fields: List[str] = None,
+    *, before_request=None, manual_fields: set[str] | None = None,
 ) -> List[Any]:
     """执行混合检索。
 
@@ -104,13 +147,24 @@ def execute_hybrid_search(
         搜索结果列表，每个元素是一组 hits。
     """
     ranker = WeightedRanker(*ranker_weights)
+    # 可选字段探测也是一次远端请求。探测后重新取剩余时限，再派发正式查询。
+    fields = _available_fields(client, collection_name, output_fields or [], manual_fields)
+    if before_request is not None:
+        before_request()
     results = client.hybrid_search(
         collection_name=collection_name,
         reqs=search_requests,
         ranker=ranker,
         limit=top_k,
-        output_fields=output_fields or [],
+        **_timeout(),
+        output_fields=fields,
     )
+    # 受控向量和 HyDE 每次只发一个查询。先检查整批，避免首组或行级过滤掩盖越界。
+    if manual_fields is not None:
+        if not isinstance(results, list) or len(results) > 1:
+            raise ValueError("invalid_response")
+        if results and (not isinstance(results[0], list) or len(results[0]) > top_k):
+            raise ValueError("invalid_response")
     return results
 
 
@@ -119,6 +173,7 @@ def fetch_chunks_by_ids(
     collection_name: str,
     chunk_ids: List[int],
     output_fields: List[str] = None,
+    *, before_request=None, row_limit=None, manual_fields: set[str] | None = None,
 ) -> List[Dict]:
     """根据切片 ID 批量查询切片内容。
 
@@ -126,6 +181,7 @@ def fetch_chunks_by_ids(
         client: Milvus 客户端。
         collection_name: 集合名称。
         chunk_ids: 切片 ID 整数列表。
+        row_limit: 候选取片窗口，含一行溢出探测。旧调用按 ID 数量回填。
         output_fields: 要返回的字段列表。
 
     Returns:
@@ -137,11 +193,17 @@ def fetch_chunks_by_ids(
         output_fields = ["chunk_id", "content", "item_name"]
 
     filter_expr = f"chunk_id in {chunk_ids}"
+    fields = _available_fields(client, collection_name, output_fields, manual_fields)
+    if before_request is not None:
+        before_request()
     results = client.query(
         collection_name=collection_name,
         filter=filter_expr,
-        output_fields=output_fields,
-        limit=len(chunk_ids),
+        output_fields=fields,
+        limit=len(chunk_ids) if row_limit is None else row_limit,
+        **_timeout(),
     )
-    logger.info(f"按ID查询完成: collection={collection_name}, 命中={len(results)}")
+    if row_limit is not None and not isinstance(results, list):
+        raise ValueError("invalid_response")
+    logger.info("按 ID 查询命中=%d", len(results))
     return results

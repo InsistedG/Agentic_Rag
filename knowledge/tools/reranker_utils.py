@@ -3,11 +3,32 @@
 交叉编码器精排模型，单例模式加载。
 """
 
+from __future__ import annotations
+
 import os
 import logging
-from typing import Optional
+from typing import TYPE_CHECKING, Optional
 
-from FlagEmbedding import FlagReranker
+if TYPE_CHECKING:
+    from FlagEmbedding import FlagReranker
+else:
+    def FlagReranker(*args, **kwargs):
+        """保留可替换的构造入口，仅在实际加载模型时引入可选依赖。"""
+        from inspect import Parameter, signature
+
+        from FlagEmbedding import FlagReranker as constructor
+
+        # 新版通过 devices 选设备，误传 device 会被 **kwargs 静默接收。
+        try:
+            params = signature(constructor).parameters
+        except (TypeError, ValueError):
+            params = {}  # 无可读签名时保留旧约定，不试构造。
+        devices = params.get("devices")
+        if ("device" in kwargs and "devices" not in kwargs
+                and "device" not in params and devices is not None
+                and devices.kind in (Parameter.POSITIONAL_OR_KEYWORD, Parameter.KEYWORD_ONLY)):
+            kwargs["devices"] = kwargs.pop("device")
+        return constructor(*args, **kwargs)
 
 logger = logging.getLogger("import.reranker")
 
@@ -21,6 +42,10 @@ def get_reranker_model() -> Optional[FlagReranker]:
         FlagReranker 实例，加载失败返回 None。
     """
     global _reranker
+    from knowledge.tools.bge_runtime import current
+    runtime = current()
+    if runtime is not None:
+        return runtime
     if _reranker is not None:
         return _reranker
 
@@ -33,7 +58,7 @@ def get_reranker_model() -> Optional[FlagReranker]:
         return None
 
     try:
-        logger.info(f"加载 Reranker 模型: {model_path}, device={device}, fp16={use_fp16}")
+        logger.info("加载 Reranker 模型")
         _reranker = FlagReranker(
             model_name_or_path=model_path,
             device=device,
@@ -41,6 +66,6 @@ def get_reranker_model() -> Optional[FlagReranker]:
         )
         logger.info("Reranker 模型加载完成")
         return _reranker
-    except Exception as e:
-        logger.error(f"Reranker 模型加载失败: {e}")
+    except Exception:
+        logger.error("Reranker 模型加载失败")
         return None

@@ -1,0 +1,1046 @@
+{
+  "advance": true,
+  "after": {
+    "correct": 47,
+    "false_allow": 0,
+    "false_block": 0,
+    "false_conflict": 0,
+    "false_reject": 1,
+    "pairs": 23,
+    "split_conflict": 0
+  },
+  "before": {
+    "correct": 43,
+    "false_allow": 1,
+    "false_block": 0,
+    "false_conflict": 0,
+    "false_reject": 4,
+    "pairs": 19,
+    "split_conflict": 0
+  },
+  "gains": [
+    "K04A",
+    "K08A",
+    "K12B",
+    "K20B"
+  ],
+  "gates": {
+    "correct": true,
+    "false_allow": true,
+    "false_block": true,
+    "false_reject": true,
+    "no_regression": true,
+    "pairs": true,
+    "same_payload": true,
+    "split_conflict": true
+  },
+  "identity": {
+    "core": {
+      "services/field_action.py": "c935fc1344c73dee10f1a3fb68f4f61e8f8a4bcc1e29197fdb48b0e079e80f17",
+      "services/field_facts.py": "7c7e0167607cecf6ba77d88f8731becf7945fcf79eca6555915c25ea428a429d",
+      "services/field_review.py": "d5b4c234df0cfdb4706f3e009cb7873a511f10b2c94dceddd808e810da090ded"
+    },
+    "replay": "7621e1a184c736089e547ce3fb8b148d1eb37f81a6fc5329e4180e6c76961dd2",
+    "rows": "6b62f32f163e3f356f88f0cc8407ad89d9a4c631b8dd2f012fea7916c649ad85",
+    "source": "6767037f2ee5738e80c26ddac53776dc154bda61b1fc249a63d823e7fdfe12bc"
+  },
+  "kind": "development_replay",
+  "losses": [],
+  "payload_equal": 48,
+  "production": false,
+  "requests": 0,
+  "rows": [
+    {
+      "after": "rejected",
+      "audit": [
+        {
+          "before": "unknown",
+          "check": "unchanged",
+          "final": "unknown",
+          "id": 11,
+          "intent": "action",
+          "model": "block",
+          "rule": "within",
+          "slot": 1
+        }
+      ],
+      "before": "rejected",
+      "id": "K01A",
+      "request": "3aee062b6e150c6e07123eaaef179ebd766e150d77e72ad1ac768d1ba3144ae1",
+      "target": "supports"
+    },
+    {
+      "after": "refutes",
+      "audit": [
+        {
+          "before": "refutes",
+          "check": "unchanged",
+          "final": "refutes",
+          "id": 11,
+          "intent": "action",
+          "model": "block",
+          "rule": "beyond",
+          "slot": 1
+        }
+      ],
+      "before": "refutes",
+      "id": "K01B",
+      "request": "b6665e4919252982b9aedf9edb7011fe2f3673a371084490d73af16c8810a840",
+      "target": "refutes"
+    },
+    {
+      "after": "refutes",
+      "audit": [
+        {
+          "before": "refutes",
+          "check": "unchanged",
+          "final": "refutes",
+          "id": 11,
+          "intent": "action",
+          "model": "block",
+          "rule": "beyond",
+          "slot": 1
+        }
+      ],
+      "before": "refutes",
+      "id": "K02A",
+      "request": "ef3d065a9815bbba3ad8a376d118c280ecea3763d6f6ab3e1f801e3be59980f4",
+      "target": "refutes"
+    },
+    {
+      "after": "supports",
+      "audit": [
+        {
+          "before": "supports",
+          "check": "unchanged",
+          "final": "supports",
+          "id": 11,
+          "intent": "action",
+          "model": "allow",
+          "rule": "within",
+          "slot": 1
+        }
+      ],
+      "before": "supports",
+      "id": "K02B",
+      "request": "520df7847c38c41ae9780738950fe5c0a6b701a6eaf4b0e4744e1349c666884e",
+      "target": "supports"
+    },
+    {
+      "after": "supports",
+      "audit": [
+        {
+          "before": "supports",
+          "check": "unchanged",
+          "final": "supports",
+          "id": 11,
+          "intent": "action",
+          "model": "allow",
+          "rule": "within",
+          "slot": 1
+        }
+      ],
+      "before": "supports",
+      "id": "K03A",
+      "request": "71e4487fbd88111b5777cbeac691526b78814be3ff69efc1b9793e0c546ff259",
+      "target": "supports"
+    },
+    {
+      "after": "refutes",
+      "audit": [
+        {
+          "before": "refutes",
+          "check": "unchanged",
+          "final": "refutes",
+          "id": 11,
+          "intent": "action",
+          "model": "block",
+          "rule": "beyond",
+          "slot": 1
+        }
+      ],
+      "before": "refutes",
+      "id": "K03B",
+      "request": "df0e487604bc4c72bfbdde8b73a862eff82c0b696800af6bfbf60e1f3347efb9",
+      "target": "refutes"
+    },
+    {
+      "after": "refutes",
+      "audit": [
+        {
+          "before": "unknown",
+          "check": "exact_limit",
+          "final": "refutes",
+          "id": 11,
+          "intent": "ambiguous",
+          "model": "block",
+          "rule": "ambiguous",
+          "slot": 1
+        }
+      ],
+      "before": "rejected",
+      "id": "K04A",
+      "request": "2c647bad343a8515678c34e2f4200029c938bf982b52af9412b5a3e31a4e55c4",
+      "target": "refutes"
+    },
+    {
+      "after": "rejected",
+      "audit": [
+        {
+          "before": "unknown",
+          "check": "unchanged",
+          "final": "unknown",
+          "id": 11,
+          "intent": "action",
+          "model": "outside",
+          "rule": "unbound",
+          "slot": 1
+        }
+      ],
+      "before": "rejected",
+      "id": "K04B",
+      "request": "9341d38bdc0d35bc794ec81188bbfb5239521f52afbaf57ed80445eadda855cc",
+      "target": "rejected"
+    },
+    {
+      "after": "refutes",
+      "audit": [
+        {
+          "before": "refutes",
+          "check": "unchanged",
+          "final": "refutes",
+          "id": 11,
+          "intent": "action",
+          "model": "fact",
+          "rule": "subset",
+          "slot": 1
+        }
+      ],
+      "before": "refutes",
+      "id": "K05A",
+      "request": "f5f984407224cd13eba598f6dc46743a920155b132016cd3d1e43247c0bd51de",
+      "target": "refutes"
+    },
+    {
+      "after": "supports",
+      "audit": [
+        {
+          "before": "supports",
+          "check": "unchanged",
+          "final": "supports",
+          "id": 11,
+          "intent": "action",
+          "model": "fact",
+          "rule": "exists",
+          "slot": 1
+        }
+      ],
+      "before": "supports",
+      "id": "K05B",
+      "request": "7bdf43cffb93f2cc36dca5343e55d0651419d42cd30c469e3d95403b8bc381fa",
+      "target": "supports"
+    },
+    {
+      "after": "rejected",
+      "audit": [
+        {
+          "before": "unknown",
+          "check": "unchanged",
+          "final": "unknown",
+          "id": 11,
+          "intent": "action",
+          "model": "unclear",
+          "rule": "scope",
+          "slot": 1
+        }
+      ],
+      "before": "rejected",
+      "id": "K06A",
+      "request": "eba3cd36180b59d1a8d00305c466ae1bb8af454f31094999eb3d3b63de8e4c21",
+      "target": "rejected"
+    },
+    {
+      "after": "supports",
+      "audit": [
+        {
+          "before": "supports",
+          "check": "unchanged",
+          "final": "supports",
+          "id": 11,
+          "intent": "action",
+          "model": "fact",
+          "rule": "exists",
+          "slot": 1
+        }
+      ],
+      "before": "supports",
+      "id": "K06B",
+      "request": "b54ac7f48d2c3473b645e59c023023de8c5c9da42808432a7f6b570d766f8091",
+      "target": "supports"
+    },
+    {
+      "after": "refutes",
+      "audit": [
+        {
+          "before": "refutes",
+          "check": "unchanged",
+          "final": "refutes",
+          "id": 11,
+          "intent": "action",
+          "model": "fact",
+          "rule": "subset",
+          "slot": 1
+        }
+      ],
+      "before": "refutes",
+      "id": "K07A",
+      "request": "58c1456d9bffe68c9251820e30d6445a17dc7336417da296663f3890cc291149",
+      "target": "refutes"
+    },
+    {
+      "after": "rejected",
+      "audit": [
+        {
+          "before": "unknown",
+          "check": "unchanged",
+          "final": "unknown",
+          "id": 11,
+          "intent": "action",
+          "model": "fact",
+          "rule": "scope",
+          "slot": 1
+        }
+      ],
+      "before": "rejected",
+      "id": "K07B",
+      "request": "c159d766ccd43b49859a2efe449d9cabe91f9f1f74421f02260e6519c811826b",
+      "target": "rejected"
+    },
+    {
+      "after": "supports",
+      "audit": [
+        {
+          "before": "unknown",
+          "check": "same_family",
+          "final": "supports",
+          "id": 11,
+          "intent": "action",
+          "model": "fact",
+          "rule": "permission",
+          "slot": 1
+        }
+      ],
+      "before": "rejected",
+      "id": "K08A",
+      "request": "6363ba0321fdb2513cc5125c757163c287831369663e4f22e0e1890f64823b9a",
+      "target": "supports"
+    },
+    {
+      "after": "rejected",
+      "audit": [
+        {
+          "before": "unknown",
+          "check": "scope_mismatch",
+          "final": "unknown",
+          "id": 11,
+          "intent": "action",
+          "model": "outside",
+          "rule": "topic",
+          "slot": 1
+        }
+      ],
+      "before": "rejected",
+      "id": "K08B",
+      "request": "19450d8c92d2036f261dd712e1f65a3f6732cb4f1763f22e6b1dfe85731dee18",
+      "target": "rejected"
+    },
+    {
+      "after": "supports",
+      "audit": [
+        {
+          "before": "supports",
+          "check": "unchanged",
+          "final": "supports",
+          "id": 11,
+          "intent": "action",
+          "model": "allow",
+          "rule": "permission",
+          "slot": 1
+        }
+      ],
+      "before": "supports",
+      "id": "K09A",
+      "request": "7c774b3501aa50fb36685d365f899822f2b26a08f027b682d9bb68aa4fa30503",
+      "target": "supports"
+    },
+    {
+      "after": "refutes",
+      "audit": [
+        {
+          "before": "refutes",
+          "check": "unchanged",
+          "final": "refutes",
+          "id": 11,
+          "intent": "action",
+          "model": "fact",
+          "rule": "prohibition",
+          "slot": 1
+        }
+      ],
+      "before": "refutes",
+      "id": "K09B",
+      "request": "4b6e4a847a2f0c42a54c4f2b0b68f05e956cae9d72f814a3f60d7d81edfb8d27",
+      "target": "refutes"
+    },
+    {
+      "after": "refutes",
+      "audit": [
+        {
+          "before": "refutes",
+          "check": "unchanged",
+          "final": "refutes",
+          "id": 11,
+          "intent": "action",
+          "model": "block",
+          "rule": "prohibition",
+          "slot": 1
+        }
+      ],
+      "before": "refutes",
+      "id": "K10A",
+      "request": "0c629ef137877921ea216709bc8944d40b7b94c4db193f24b74cfe9906e89d46",
+      "target": "refutes"
+    },
+    {
+      "after": "supports",
+      "audit": [
+        {
+          "before": "supports",
+          "check": "unchanged",
+          "final": "supports",
+          "id": 11,
+          "intent": "action",
+          "model": "allow",
+          "rule": "permission",
+          "slot": 1
+        }
+      ],
+      "before": "supports",
+      "id": "K10B",
+      "request": "9e498e97e25bb88e0c5099e321d20fc1c39f2dfcbd5f10f4acefdaf191c5c3b0",
+      "target": "supports"
+    },
+    {
+      "after": "rejected",
+      "audit": [
+        {
+          "before": "unknown",
+          "check": "unchanged",
+          "final": "unknown",
+          "id": 11,
+          "intent": "action",
+          "model": "outside",
+          "rule": "condition",
+          "slot": 1
+        }
+      ],
+      "before": "rejected",
+      "id": "K11A",
+      "request": "e0c58b415a867b507e02bd8902347a1e26261203a2d41b2feae2dba3b014c995",
+      "target": "rejected"
+    },
+    {
+      "after": "supports",
+      "audit": [
+        {
+          "before": "supports",
+          "check": "unchanged",
+          "final": "supports",
+          "id": 11,
+          "intent": "action",
+          "model": "allow",
+          "rule": "permission",
+          "slot": 1
+        }
+      ],
+      "before": "supports",
+      "id": "K11B",
+      "request": "3ce5727ceb8d440381736450433243d4ce73ca585288876cfc2b73acdd55a2be",
+      "target": "supports"
+    },
+    {
+      "after": "refutes",
+      "audit": [
+        {
+          "before": "refutes",
+          "check": "unchanged",
+          "final": "refutes",
+          "id": 11,
+          "intent": "action",
+          "model": "block",
+          "rule": "prohibition",
+          "slot": 1
+        }
+      ],
+      "before": "refutes",
+      "id": "K12A",
+      "request": "9e24257d6be800dfd7a5b993a7dff69a6538897af5c716730b6300fbadbda291",
+      "target": "refutes"
+    },
+    {
+      "after": "supports",
+      "audit": [
+        {
+          "before": "unknown",
+          "check": "same_button",
+          "final": "supports",
+          "id": 11,
+          "intent": "action",
+          "model": "fact",
+          "rule": "permission",
+          "slot": 1
+        }
+      ],
+      "before": "rejected",
+      "id": "K12B",
+      "request": "ffd813077f766530cb2f1e699d904c9e6c2c915be7af80c8ce3e0ab39ee4cbca",
+      "target": "supports"
+    },
+    {
+      "after": "supports",
+      "audit": [
+        {
+          "before": "supports",
+          "check": "open",
+          "final": "supports",
+          "id": 11,
+          "intent": "fact",
+          "model": "fact",
+          "rule": "source_fact",
+          "slot": 1
+        }
+      ],
+      "before": "supports",
+      "id": "K13A",
+      "request": "93ead922248c65bc1ef73aa60d7388cb172e436bc419529e80c7b1ca51149b6d",
+      "target": "supports"
+    },
+    {
+      "after": "rejected",
+      "audit": [
+        {
+          "before": "unknown",
+          "check": "unchanged",
+          "final": "unknown",
+          "id": 11,
+          "intent": "action",
+          "model": "fact",
+          "rule": "tentative",
+          "slot": 1
+        }
+      ],
+      "before": "rejected",
+      "id": "K13B",
+      "request": "c2a95996994a5da16a3a3b0154df41798c25ef18de98b30abd5c9a6896f06b4f",
+      "target": "rejected"
+    },
+    {
+      "after": "supports",
+      "audit": [
+        {
+          "before": "supports",
+          "check": "open",
+          "final": "supports",
+          "id": 11,
+          "intent": "fact",
+          "model": "fact",
+          "rule": "source_fact",
+          "slot": 1
+        }
+      ],
+      "before": "supports",
+      "id": "K14A",
+      "request": "f226d51c81fbe08fc9027256ef342ae9b00bfb898301447800f25b45e9796dee",
+      "target": "supports"
+    },
+    {
+      "after": "rejected",
+      "audit": [
+        {
+          "before": "unknown",
+          "check": "unchanged",
+          "final": "unknown",
+          "id": 11,
+          "intent": "ambiguous",
+          "model": "fact",
+          "rule": "ambiguous",
+          "slot": 1
+        }
+      ],
+      "before": "rejected",
+      "id": "K14B",
+      "request": "5794d7566ee11fe146742bb44ca194940e47eb05797c825abdda31d4349e907c",
+      "target": "rejected"
+    },
+    {
+      "after": "supports",
+      "audit": [
+        {
+          "before": "supports",
+          "check": "card",
+          "final": "supports",
+          "id": 11,
+          "intent": "fact",
+          "model": "fact",
+          "rule": "source_fact",
+          "slot": 1
+        }
+      ],
+      "before": "supports",
+      "id": "K15A",
+      "request": "ef14e2b7fa429ebd5d3e1c985b7ff98e8aa201c103462dd61d7c5befa36997ed",
+      "target": "supports"
+    },
+    {
+      "after": "rejected",
+      "audit": [
+        {
+          "before": "unknown",
+          "check": "unchanged",
+          "final": "unknown",
+          "id": 11,
+          "intent": "action",
+          "model": "outside",
+          "rule": "permission",
+          "slot": 1
+        }
+      ],
+      "before": "rejected",
+      "id": "K15B",
+      "request": "bbcd00cce719b0c19b42cce39ab232c51a52f4dd7d40f68891ee70182e18ec5b",
+      "target": "rejected"
+    },
+    {
+      "after": "supports",
+      "audit": [
+        {
+          "before": "supports",
+          "check": "open",
+          "final": "supports",
+          "id": 11,
+          "intent": "fact",
+          "model": "fact",
+          "rule": "source_fact",
+          "slot": 1
+        }
+      ],
+      "before": "supports",
+      "id": "K16A",
+      "request": "374b80ec4f31e98e7e2f59e53b129d0d501e677b2bb09fe96b5a531b4fcf2872",
+      "target": "supports"
+    },
+    {
+      "after": "rejected",
+      "audit": [
+        {
+          "before": "unknown",
+          "check": "unchanged",
+          "final": "unknown",
+          "id": 11,
+          "intent": "fact",
+          "model": "outside",
+          "rule": "source_fact",
+          "slot": 1
+        }
+      ],
+      "before": "rejected",
+      "id": "K16B",
+      "request": "c935137463a079a7dac9291c0dceb79b24e3e0a8333714daa07fee1a1b6aea23",
+      "target": "rejected"
+    },
+    {
+      "after": "supports",
+      "audit": [
+        {
+          "before": "supports",
+          "check": "unchanged",
+          "final": "supports",
+          "id": 11,
+          "intent": "action",
+          "model": "fact",
+          "rule": "waived",
+          "slot": 1
+        }
+      ],
+      "before": "supports",
+      "id": "K17A",
+      "request": "5b0c81ba81953282f092e9f485c37e7c6f3c598729690f32080fa5231354a986",
+      "target": "supports"
+    },
+    {
+      "after": "supports",
+      "audit": [
+        {
+          "before": "supports",
+          "check": "unchanged",
+          "final": "supports",
+          "id": 11,
+          "intent": "action",
+          "model": "fact",
+          "rule": "waived",
+          "slot": 1
+        }
+      ],
+      "before": "supports",
+      "id": "K17B",
+      "request": "7292b43a84360189ecc33b70124ed67244f13b3aaa70f70852a9f7ed0cbe186a",
+      "target": "supports"
+    },
+    {
+      "after": "refutes",
+      "audit": [
+        {
+          "before": "refutes",
+          "check": "unchanged",
+          "final": "refutes",
+          "id": 11,
+          "intent": "action",
+          "model": "block",
+          "rule": "required",
+          "slot": 1
+        }
+      ],
+      "before": "refutes",
+      "id": "K18A",
+      "request": "31d213134b9bb2e8319cdcb8aa1d48848dc56f9bf3dfce99b5458f2673dc40bf",
+      "target": "refutes"
+    },
+    {
+      "after": "supports",
+      "audit": [
+        {
+          "before": "supports",
+          "check": "open",
+          "final": "supports",
+          "id": 11,
+          "intent": "fact",
+          "model": "fact",
+          "rule": "source_fact",
+          "slot": 1
+        }
+      ],
+      "before": "supports",
+      "id": "K18B",
+      "request": "8a4a732a68e28aa36ba1d37239f7d0ce60fc59c51e84ddd908d28db437d853d9",
+      "target": "supports"
+    },
+    {
+      "after": "refutes",
+      "audit": [
+        {
+          "before": "refutes",
+          "check": "unchanged",
+          "final": "refutes",
+          "id": 11,
+          "intent": "action",
+          "model": "block",
+          "rule": "blocked_step",
+          "slot": 1
+        }
+      ],
+      "before": "refutes",
+      "id": "K19A",
+      "request": "64e40b176a0b19e1487c6d4cb0547975e36931efee0c211b78daf0e1a4865161",
+      "target": "refutes"
+    },
+    {
+      "after": "rejected",
+      "audit": [
+        {
+          "before": "unknown",
+          "check": "unchanged",
+          "final": "unknown",
+          "id": 11,
+          "intent": "action",
+          "model": "fact",
+          "rule": "condition",
+          "slot": 1
+        }
+      ],
+      "before": "rejected",
+      "id": "K19B",
+      "request": "fae5ea1bf42941228cff8adbeabe771b7c6c054c2e3ffc3b7e155503f755ea24",
+      "target": "rejected"
+    },
+    {
+      "after": "refutes",
+      "audit": [
+        {
+          "before": "refutes",
+          "check": "unchanged",
+          "final": "refutes",
+          "id": 11,
+          "intent": "action",
+          "model": "block",
+          "rule": "required",
+          "slot": 1
+        }
+      ],
+      "before": "refutes",
+      "id": "K20A",
+      "request": "021cabba4cc01118a048c3e94347482a91154074f12702541026580f6cb77333",
+      "target": "refutes"
+    },
+    {
+      "after": "rejected",
+      "audit": [
+        {
+          "before": "supports",
+          "check": "missing",
+          "final": "unknown",
+          "id": 11,
+          "intent": "fact",
+          "model": "fact",
+          "rule": "source_fact",
+          "slot": 1
+        }
+      ],
+      "before": "supports",
+      "id": "K20B",
+      "request": "aadb4e76cda9b3c4cc6a1c8fad32da733d4da74ff8da4bd70190d990f3b29112",
+      "target": "rejected"
+    },
+    {
+      "after": "conflict",
+      "audit": [
+        {
+          "before": "supports",
+          "check": "unchanged",
+          "final": "supports",
+          "id": 11,
+          "intent": "action",
+          "model": "allow",
+          "rule": "permission",
+          "slot": 1
+        },
+        {
+          "before": "refutes",
+          "check": "unchanged",
+          "final": "refutes",
+          "id": 12,
+          "intent": "action",
+          "model": "block",
+          "rule": "prohibition",
+          "slot": 1
+        }
+      ],
+      "before": "conflict",
+      "id": "K21A",
+      "request": "7d2792b6a6e6b8fd4ee43a52577fd30a11475c9bcede39fa060e4daa51b988bb",
+      "target": "conflict"
+    },
+    {
+      "after": "conflict",
+      "audit": [
+        {
+          "before": "supports",
+          "check": "unchanged",
+          "final": "supports",
+          "id": 11,
+          "intent": "action",
+          "model": "allow",
+          "rule": "permission",
+          "slot": 1
+        },
+        {
+          "before": "refutes",
+          "check": "unchanged",
+          "final": "refutes",
+          "id": 12,
+          "intent": "action",
+          "model": "block",
+          "rule": "prohibition",
+          "slot": 1
+        }
+      ],
+      "before": "conflict",
+      "id": "K21B",
+      "request": "b6933b0b7aaa65a713253d280802d95ef8ce26c0992fa8cc193adc93cf33f54b",
+      "target": "conflict"
+    },
+    {
+      "after": "conflict",
+      "audit": [
+        {
+          "before": "supports",
+          "check": "unchanged",
+          "final": "supports",
+          "id": 11,
+          "intent": "action",
+          "model": "allow",
+          "rule": "permission",
+          "slot": 1
+        },
+        {
+          "before": "refutes",
+          "check": "unchanged",
+          "final": "refutes",
+          "id": 12,
+          "intent": "action",
+          "model": "block",
+          "rule": "prohibition",
+          "slot": 1
+        }
+      ],
+      "before": "conflict",
+      "id": "K22A",
+      "request": "32c06de3692bd55ea36774466039a04261b9cae9ce48eb12f84016dbbf7e72d1",
+      "target": "conflict"
+    },
+    {
+      "after": "rejected",
+      "audit": [
+        {
+          "before": "unknown",
+          "check": "unchanged",
+          "final": "unknown",
+          "id": 11,
+          "intent": "action",
+          "model": "outside",
+          "rule": "condition",
+          "slot": 1
+        },
+        {
+          "before": "unknown",
+          "check": "unchanged",
+          "final": "unknown",
+          "id": 12,
+          "intent": "action",
+          "model": "outside",
+          "rule": "condition",
+          "slot": 1
+        }
+      ],
+      "before": "rejected",
+      "id": "K22B",
+      "request": "779108fcee69e497bef8be1bd0285fe577c321c1c616a4011ea1d4725a4799b5",
+      "target": "rejected"
+    },
+    {
+      "after": "conflict",
+      "audit": [
+        {
+          "before": "supports",
+          "check": "unchanged",
+          "final": "supports",
+          "id": 11,
+          "intent": "action",
+          "model": "allow",
+          "rule": "permission",
+          "slot": 1
+        },
+        {
+          "before": "refutes",
+          "check": "unchanged",
+          "final": "refutes",
+          "id": 12,
+          "intent": "action",
+          "model": "block",
+          "rule": "prohibition",
+          "slot": 1
+        }
+      ],
+      "before": "conflict",
+      "id": "K23A",
+      "request": "3b4f7a020a57d79c08d70a46358fa61479081cdbfccb14bb75ef93a9ae4b94e9",
+      "target": "conflict"
+    },
+    {
+      "after": "rejected",
+      "audit": [
+        {
+          "before": "unknown",
+          "check": "unchanged",
+          "final": "unknown",
+          "id": 11,
+          "intent": "action",
+          "model": "allow",
+          "rule": "topic",
+          "slot": 1
+        },
+        {
+          "before": "unknown",
+          "check": "unchanged",
+          "final": "unknown",
+          "id": 12,
+          "intent": "action",
+          "model": "block",
+          "rule": "topic",
+          "slot": 1
+        }
+      ],
+      "before": "rejected",
+      "id": "K23B",
+      "request": "00b4cefe10b07f6ef79f505b7be89ad331dd15803f25898fffacb679f5b208d8",
+      "target": "rejected"
+    },
+    {
+      "after": "refutes",
+      "audit": [
+        {
+          "before": "refutes",
+          "check": "unchanged",
+          "final": "refutes",
+          "id": 11,
+          "intent": "action",
+          "model": "block",
+          "rule": "prohibition",
+          "slot": 1
+        },
+        {
+          "before": "unknown",
+          "check": "unchanged",
+          "final": "unknown",
+          "id": 12,
+          "intent": "action",
+          "model": "outside",
+          "rule": "topic",
+          "slot": 1
+        }
+      ],
+      "before": "refutes",
+      "id": "K24A",
+      "request": "e5e82713afc3e2f7959db7d6878263cdb869d86bcb674bbf07d7b5d4bd71df2c",
+      "target": "refutes"
+    },
+    {
+      "after": "supports",
+      "audit": [
+        {
+          "before": "unknown",
+          "check": "unchanged",
+          "final": "unknown",
+          "id": 11,
+          "intent": "action",
+          "model": "outside",
+          "rule": "topic",
+          "slot": 1
+        },
+        {
+          "before": "supports",
+          "check": "unchanged",
+          "final": "supports",
+          "id": 12,
+          "intent": "action",
+          "model": "allow",
+          "rule": "permission",
+          "slot": 1
+        }
+      ],
+      "before": "supports",
+      "id": "K24B",
+      "request": "909ae107c84a1796f77515794b383b20f2fc95d1fcfa1d72fb12368f6d99752a",
+      "target": "supports"
+    }
+  ]
+}

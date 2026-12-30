@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; style-src 'sha256-AujC+SIz4Zu7Jafs4Cn3zuXj92PirUViU05KPoQQ48s='; script-src 'sha256-LkWxlFxctot+j16n6JxVQmTvNrlrHRoaYkW5EjxHkbs='">
+<title>证据在哪一步消失？ · 掌柜智库 20</title>
+<style>
+:root{color-scheme:light;--ink:#152d3e;--dim:#496172;--accent:#00665f;--soft:#e2f3ee;--line:#dbe3e7;--alert:#9a4219;--warm:#ffefdf;--paper:white}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f7;color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;-webkit-font-smoothing:antialiased}
+header,main{margin:auto;max-width:1350px;padding:0 clamp(16px,4.1vw,64px)}
+header,.flex,.between,.switch,.tabs,.brand,.pin,.crumb,.stats,.hint,.spot{display:flex;align-items:center;gap:12px}
+header,.between{justify-content:space-between}
+header{padding-top:22px;padding-bottom:22px}
+.brand{font-weight:700;font-size:17px;gap:10px}
+.logo{display:grid;place-items:center;border-radius:9px;width:34px;height:34px;background:#163849;color:white}
+.crumb{border-left:1px solid #bacad1;padding-left:14px;font-size:13px;font-weight:400;color:var(--dim)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,2.3vw,34px);letter-spacing:-.03em;line-height:1.3;margin:7px 0 10px}
+h2{font-size:21px;letter-spacing:-.02em}
+h3{font-size:15px}
+button,input,select{font:inherit;color:inherit;border:1px solid #cbd8de;border-radius:8px;padding:8px 11px;background:white;min-width:0;max-width:100%}
+button,summary,select{cursor:pointer}
+button{font-size:14px;line-height:1.45;white-space:nowrap}
+button:hover:not(:disabled){border-color:#5c978c;background:#f2fbf8}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid #297cc0;outline-offset:2px}
+small,.sub{font-size:13px;color:var(--dim)}
+.num,.score,.cell,.timing,code{font-variant-numeric:tabular-nums}
+.switch{background:#e3eaed;border-radius:10px;padding:4px;gap:2px}
+.switch button{border:0;background:transparent;color:var(--dim);font-weight:600;padding:7px 15px}
+.switch button[aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 1px 5px #192d3f18}
+.hero{border-radius:17px;background:#142f40;color:white;padding:25px 30px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.hero p,.hero small{color:#c7dce1;font-size:14px}
+.hero .pin{color:#ffd3a3;font-size:13px;font-weight:700;gap:8px}
+.pin::before{content:"";display:inline-block;width:8px;height:8px;background:#ffc18b;border-radius:2px}
+.hero .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.stat{border-left:1px solid #436070;padding-left:21px}
+.score{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:clamp(17px,1.82vw,25px);font-weight:650;margin:2px 0}
+.score b{font-weight:650;color:#ffd3a3}
+.score span{font-weight:400;color:#b4c7cf}
+.stats .timing{grid-column:1/-1;margin:0;color:#c7dce1;border-top:1px solid #426170;padding-top:10px;font-size:13px}
+.hero .timing strong{color:white}
+.toolbar{gap:12px;padding:22px 0 14px;flex-wrap:wrap}
+.tabs{gap:5px}
+.tabs button{border-color:transparent;background:transparent;color:var(--dim);font-weight:600;padding:8px 13px}
+.tabs button[aria-pressed=true]{background:#184d51;color:white}
+.controls{gap:8px}
+.controls input,.controls select{font-size:14px}
+.controls input{width:154px}
+#reset{background:transparent;border-color:transparent;color:var(--accent)}
+.workspace{display:grid;grid-template-columns:minmax(206px,23%) minmax(0,1fr);gap:17px;align-items:stretch}
+.card{border:1px solid var(--line);border-radius:15px;background:var(--paper);min-width:0}
+aside{padding:15px 12px 12px}
+aside .between{padding:0 7px 12px}
+#list{display:flex;flex-direction:column;gap:4px;max-height:398px;overflow:auto;padding:5px}
+.pick{border:1px solid transparent;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;min-height:49px;padding:10px 12px;flex-shrink:0}
+.pick[aria-pressed=true]{background:#e9f4f1;border-color:#599b90}
+.pick strong{font-size:15px;font-weight:650}
+.pick span{font-size:12px;color:var(--dim)}
+.pick.loss span,.badge.loss{color:var(--alert);background:var(--warm);border-radius:6px;padding:3px 7px}
+.pick.gain span,.badge.gain{color:var(--accent)}
+.badge{display:inline-block;background:#edf3f6;color:var(--dim);font-size:13px;border-radius:5px;padding:3px 8px;font-weight:600}
+#details{padding:20px 25px 23px;display:flex;flex-direction:column;gap:14px}
+#details h2{font-size:22px}
+.spot{flex-wrap:wrap;gap:9px}
+.nav{display:flex;gap:6px}
+.nav button{padding:6px 10px;font-size:13px}
+.note{font-size:14px;line-height:1.65;border-radius:9px;padding:11px 14px;background:#f1f5f7;color:#3c5361}
+.note.loss{background:#fff3e7;color:#823d1e}
+.note.gain{background:var(--soft);color:var(--accent)}
+.path{padding-top:2px}
+.phase{display:grid;align-items:stretch;grid-template-columns:72px repeat(6,minmax(0,1fr));gap:5px;margin-top:5px}
+.phase>span{display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:13px;padding:5px 0}
+.phase .item{justify-content:flex-start;font-weight:600}
+.cell{background:#e7f4f0;color:var(--accent);text-align:center;padding:8px 2px;line-height:1.25;border-radius:7px}
+.cell b{font-size:16px;font-weight:700}
+.cell small{font-size:12px;color:inherit;opacity:.92;white-space:nowrap}
+.cell.miss{color:var(--alert);background:var(--warm)}
+.cell.none{color:var(--dim);background:#f1f4f6}
+.cell.miss b,.cell.none b{font-size:13px}
+.mobile-label{display:none}
+.hint{font-size:13px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.hint b{color:var(--ink)}
+#matrix{margin-top:18px;padding:20px 24px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;margin-top:12px}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid #e7edef}
+th{font-size:13px;font-weight:600;color:var(--dim);background:#f5f8f9}
+th:first-child,td:first-child{text-align:left}
+td:last-child{font-weight:600}
+td.lower{color:var(--alert);font-weight:650}
+td.better{color:var(--accent);font-weight:650}
+#matrix p{margin-top:10px}
+details{margin:18px 0 50px;padding:15px 24px}
+summary{font-weight:600}
+details p{font-size:14px;margin:10px 0;color:var(--dim)}
+code{word-break:break-all;font-size:12px}
+.empty{padding:35px 0;display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap}
+@media(max-width:1020px){
+.hero{grid-template-columns:1fr 1fr;padding:22px;gap:16px}
+.stat{padding-left:12px}
+.workspace{grid-template-columns:minmax(178px,22%) minmax(0,1fr);gap:10px}
+#details{padding:16px}
+.phase{grid-template-columns:49px repeat(6,minmax(0,1fr));gap:4px}
+.cell small{display:block;margin-top:2px}
+aside{padding:12px 5px}
+.pick{padding:9px 6px}
+.tabs button{padding:8px 10px}
+th,td{padding:8px 5px}
+}
+@media(max-width:820px){
+.hero{grid-template-columns:1fr}
+.stat{border-left:0;padding-left:0}
+.hero .stats{gap:10px}
+header{padding-top:15px;padding-bottom:15px}
+.crumb{display:none}
+.workspace{grid-template-columns:1fr}
+aside{padding:9px}
+aside .between{padding:0 5px 3px}
+#list{flex-direction:row}
+.pick{gap:10px;min-height:40px;padding:7px 10px}
+.toolbar{padding-top:15px;gap:10px}
+.tabs,.controls{width:100%}
+.tabs button{flex:1;padding:8px 5px}
+.controls input{flex:1;width:0}
+.controls select{max-width:44%}
+#matrix{padding:15px}
+details{padding:15px}
+}
+@media(max-width:670px){
+main,header{padding-left:11px;padding-right:11px}
+header{gap:5px}
+.brand{font-size:15px;gap:6px}
+.logo{width:29px;height:29px}
+.switch button{padding:6px 9px;font-size:13px}
+.hero{padding:17px}
+.hero p,.hero small,.hero .timing{font-size:13px}
+.hero .pin{font-size:12px}
+.score{font-size:clamp(15px,4.7vw,21px);gap:4px}
+h1{font-size:23px}
+.tabs{gap:2px}
+.tabs button{font-size:13px}
+#details{padding:13px;gap:12px}
+#details h2{font-size:18px}
+#details>.between{align-items:flex-start;flex-wrap:wrap;gap:7px}
+.phase{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.phase>span:not(.item){display:none}
+.phase .item{grid-column:1/-1;padding:1px 0 0}
+.cell small{display:inline}
+.mobile-label{display:block;color:inherit;font-size:12px;margin-bottom:2px}
+.cell{padding:6px 1px}
+.hint{flex-wrap:wrap;gap:4px}
+table,tbody,tr{display:block}
+tr{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding:9px 0;gap:5px}
+thead{display:none}
+td{display:block;text-align:center;border:0;padding:2px;background:#f5f8f9;border-radius:5px}
+td:first-child{grid-column:1/3;align-self:center;background:white;font-weight:700}
+td:not(:first-child)::before{content:attr(data-title);display:block;font-size:12px;color:var(--dim)}
+td:last-child{grid-row:1;grid-column:3}
+}
+@media(max-width:360px){
+.hero{padding:14px}
+.stat small{font-size:12px;letter-spacing:-.035em}
+.tabs button{font-size:12px;padding:7px 3px}
+.controls,.switch{gap:2px}
+.controls input,.controls select{padding:7px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 9 16 4 27 9 16 14Z M5 15 16 20 27 15 M5 21 16 26 27 21" stroke-linejoin="round"/></svg></span>掌柜智库<span class="crumb">检索评测　/　Phase 20</span></div>
+  <div id="rounds" class="switch" role="group" aria-label="实验轮次"></div>
+</header>
+<main>
+  <section id="summary" class="hero" aria-label="实验结论"></section>
+  <div class="between toolbar">
+    <div class="tabs" id="groups" role="group" aria-label="问题类别"></div>
+    <div class="flex controls">
+      <input type="search" id="search" placeholder="搜索题号" aria-label="搜索题号" maxlength="30">
+      <select id="filter" aria-label="筛选结果">
+        <option value="">全部结果</option><option value="lost">分问丢证</option><option value="changed">位置变化</option><option value="same">位置不变</option>
+      </select>
+      <button id="reset" type="button">重置</button>
+    </div>
+  </div>
+  <section class="workspace" aria-label="逐题核对">
+    <aside class="card"><div class="between"><h3>题目</h3><small id="count" aria-live="polite"></small></div><div id="list"></div></aside>
+    <article class="card" id="details" aria-live="polite"></article>
+  </section>
+  <section class="card" id="matrix" aria-label="各阶段目标覆盖"></section>
+  <details class="card">
+    <summary>评测方法与限制</summary>
+    <p>本次只读取证，使用同目录已见开发题。36 道原题加 12 个等价变换，分两轮按相反顺序执行。每轮 18 个输入各进行整问和分问检索，另 30 个共用路径只执行一次。两轮共 132 个位置，没有生成请求。无金标的题目只核验技术状态。</p>
+    <p>两种方案都用同一商品、同一混合检索与 BGE 重排配置。普通和聚焦窗口分别从已核实归属的原片选取完整行。两个窗口相互独立，出现目标片段且同句包含预标短语才算可见。时延取每轮 18 个配对输入各自的近秩 P95，包含取证核对。</p>
+    <p>历史模型规划用词未留存，本次无法复建当时的动态查询。原句可见只说明材料进入了窗口，未验证模型选证、语义复核与最终答案。默认问答保持原状。页面不含问题原文、原片、商品名或片号。</p>
+    <div id="seals"></div>
+  </details>
+  <noscript>此离线报告需要启用本地 JavaScript 才能逐题查看。</noscript>
+</main>
+<script id="data" type="application/json">{"seal":"465a1c31b842afa24686223ea1a0ad0a122670c6137c9534f5ce5420c12574e0","protocol":"95c86e5a718d96eafb8e8c8548e330d48a433da770fdc19a4ca38287f13e9a6c","audit":{"passed":true,"eligible":false,"recorded":132,"errors":[],"unexecuted":[],"stable":true,"drift":[],"valid_meta":true,"unknown":8,"rounds":[{"original":{"whole":{"questions":6,"targets":12,"hits":[12,12,12,12,12,12],"complete":[6,6,6,6,6,6],"rank_mrr":0.8208333333333333},"split":{"questions":6,"targets":12,"hits":[12,12,11,11,11,11],"complete":[6,6,5,5,5,5],"rank_mrr":0.8611111111111112},"lost":["U09/1"],"gained":[]},"transformed":{"whole":{"questions":12,"targets":24,"hits":[24,24,24,24,24,24],"complete":[12,12,12,12,12,12],"rank_mrr":0.7800925925925926},"split":{"questions":12,"targets":24,"hits":[24,24,22,22,22,22],"complete":[12,12,10,10,10,10],"rank_mrr":0.8611111111111112},"lost":["U09-order/1","U09-swap/2"],"gained":[]},"common":{"questions":22,"targets":24,"hits":[24,24,24,24,24,24],"complete":[22,22,22,22,22,22],"rank_mrr":0.8787878787878788},"positions":{"R01":{"whole":[[1,1,1,1,18,1],[1,1,1,1,19,1]],"split":[[1,1,3,2,30,1],[1,1,1,1,19,1]]},"R02":{"common":[[1,1,1,1,1,1]]},"R03":{"common":[[2,2,1,1,1,1]]},"R04":{"common":[[1,1,1,1,2,1]]},"R05":{"common":[[5,5,1,1,3,1]]},"R06":{"common":[[1,1,1,1,2,1]]},"R07":{"split":[[1,1,1,1,3,2],[1,1,1,1,3,1]],"whole":[[1,1,1,1,3,2],[2,2,2,2,11,1]]},"R08":{"whole":[[3,3,4,3,3,1],[3,3,1,1,1,1]],"split":[[4,4,1,1,2,1],[3,3,1,1,1,1]]},"R09":{"common":[[4,4,1,1,2,1],[4,4,2,2,3,1]]},"R10":{"common":[[1,1,1,1,16,1]]},"R11":{"common":[[2,2,1,1,12,1]]},"R12":{"common":[[1,1,1,1,5,1]]},"R13":{"common":[[4,4,1,1,8,1]]},"R14":{"common":[[1,1,1,1,1,1]]},"U01":{"common":[[1,1,2,2,23,1]]},"U02":{"common":[[1,1,1,1,2,1]]},"U03":{"common":[[2,2,2,2,9,1]]},"U04":{"split":[[1,1,1,1,9,1],[1,1,1,1,9,1]],"whole":[[1,1,1,1,9,1],[1,1,1,1,9,1]]},"U05":{"common":[[1,1,1,1,5,1]]},"U06":{"common":[[1,1,1,1,3,1]]},"U07":{"common":[[1,1,1,1,2,11],[1,1,1,1,2,12]]},"U08":{"whole":[[1,1,1,1,2,1],[1,1,1,1,11,1]],"split":[[1,1,1,1,2,1],[1,1,1,1,11,1]]},"U09":{"split":[[12,12,null,null,null,null],[1,1,1,1,8,8]],"whole":[[9,9,10,10,5,1],[1,1,1,1,8,8]]},"U10":{"common":[[1,1,1,1,3,2]]},"U11":{"common":[[1,1,1,1,1,1]]},"U12":{"common":[[13,13,11,11,80,5]]},"U13":{"common":[[1,1,1,1,2,1]]},"U14":{"common":[[1,1,2,2,5,1]]},"R01-order":{"whole":[[1,1,2,2,30,1],[1,1,1,1,19,1]],"split":[[1,1,3,2,30,1],[1,1,1,1,19,1]]},"R01-swap":{"split":[[1,1,1,1,19,1],[1,1,3,2,30,1]],"whole":[[1,1,1,1,19,1],[1,1,2,2,30,1]]},"R07-order":{"whole":[[1,1,1,1,3,2],[2,2,3,3,31,1]],"split":[[1,1,1,1,3,2],[1,1,1,1,3,1]]},"R07-swap":{"split":[[1,1,1,1,3,1],[1,1,1,1,3,2]],"whole":[[2,2,3,3,31,1],[1,1,1,1,3,2]]},"R08-order":{"whole":[[3,3,3,2,3,1],[2,2,1,1,1,1]],"split":[[4,4,1,1,2,1],[3,3,1,1,1,1]]},"R08-swap":{"split":[[3,3,1,1,1,1],[4,4,1,1,2,1]],"whole":[[2,2,1,1,1,1],[3,3,2,2,3,1]]},"U04-order":{"whole":[[1,1,1,1,9,1],[1,1,1,1,9,1]],"split":[[1,1,1,1,9,1],[1,1,1,1,9,1]]},"U04-swap":{"split":[[1,1,1,1,9,1],[1,1,1,1,9,1]],"whole":[[1,1,1,1,9,1],[1,1,1,1,9,1]]},"U08-order":{"whole":[[1,1,1,1,2,1],[1,1,1,1,11,1]],"split":[[1,1,1,1,2,1],[1,1,1,1,11,1]]},"U08-swap":{"split":[[1,1,1,1,11,1],[1,1,1,1,2,1]],"whole":[[1,1,1,1,11,1],[1,1,1,1,2,1]]},"U09-order":{"whole":[[10,10,9,9,4,1],[1,1,1,1,8,8]],"split":[[12,12,null,null,null,null],[1,1,1,1,8,8]]},"U09-swap":{"split":[[1,1,1,1,8,8],[12,12,null,null,null,null]],"whole":[[1,1,1,1,8,8],[10,10,9,9,4,1]]}},"p95_ms":{"whole":1723.693,"split":1412.873},"speed":true,"u09":false,"improved":true,"coverage":false,"eligible":false},{"original":{"whole":{"questions":6,"targets":12,"hits":[12,12,12,12,12,12],"complete":[6,6,6,6,6,6],"rank_mrr":0.8208333333333333},"split":{"questions":6,"targets":12,"hits":[12,12,11,11,11,11],"complete":[6,6,5,5,5,5],"rank_mrr":0.8611111111111112},"lost":["U09/1"],"gained":[]},"transformed":{"whole":{"questions":12,"targets":24,"hits":[24,24,24,24,24,24],"complete":[12,12,12,12,12,12],"rank_mrr":0.7800925925925926},"split":{"questions":12,"targets":24,"hits":[24,24,22,22,22,22],"complete":[12,12,10,10,10,10],"rank_mrr":0.8611111111111112},"lost":["U09-order/1","U09-swap/2"],"gained":[]},"common":{"questions":22,"targets":24,"hits":[24,24,24,24,24,24],"complete":[22,22,22,22,22,22],"rank_mrr":0.8787878787878788},"positions":{"U09-swap":{"whole":[[1,1,1,1,8,8],[10,10,9,9,4,1]],"split":[[1,1,1,1,8,8],[12,12,null,null,null,null]]},"U09-order":{"split":[[12,12,null,null,null,null],[1,1,1,1,8,8]],"whole":[[10,10,9,9,4,1],[1,1,1,1,8,8]]},"U08-swap":{"whole":[[1,1,1,1,11,1],[1,1,1,1,2,1]],"split":[[1,1,1,1,11,1],[1,1,1,1,2,1]]},"U08-order":{"split":[[1,1,1,1,2,1],[1,1,1,1,11,1]],"whole":[[1,1,1,1,2,1],[1,1,1,1,11,1]]},"U04-swap":{"whole":[[1,1,1,1,9,1],[1,1,1,1,9,1]],"split":[[1,1,1,1,9,1],[1,1,1,1,9,1]]},"U04-order":{"split":[[1,1,1,1,9,1],[1,1,1,1,9,1]],"whole":[[1,1,1,1,9,1],[1,1,1,1,9,1]]},"R08-swap":{"whole":[[2,2,1,1,1,1],[3,3,2,2,3,1]],"split":[[3,3,1,1,1,1],[4,4,1,1,2,1]]},"R08-order":{"split":[[4,4,1,1,2,1],[3,3,1,1,1,1]],"whole":[[3,3,3,2,3,1],[2,2,1,1,1,1]]},"R07-swap":{"whole":[[2,2,3,3,31,1],[1,1,1,1,3,2]],"split":[[1,1,1,1,3,1],[1,1,1,1,3,2]]},"R07-order":{"split":[[1,1,1,1,3,2],[1,1,1,1,3,1]],"whole":[[1,1,1,1,3,2],[2,2,3,3,31,1]]},"R01-swap":{"whole":[[1,1,1,1,19,1],[1,1,2,2,30,1]],"split":[[1,1,1,1,19,1],[1,1,3,2,30,1]]},"R01-order":{"split":[[1,1,3,2,30,1],[1,1,1,1,19,1]],"whole":[[1,1,2,2,30,1],[1,1,1,1,19,1]]},"U14":{"common":[[1,1,2,2,5,1]]},"U13":{"common":[[1,1,1,1,2,1]]},"U12":{"common":[[13,13,11,11,80,5]]},"U11":{"common":[[1,1,1,1,1,1]]},"U10":{"common":[[1,1,1,1,3,2]]},"U09":{"whole":[[9,9,10,10,5,1],[1,1,1,1,8,8]],"split":[[12,12,null,null,null,null],[1,1,1,1,8,8]]},"U08":{"split":[[1,1,1,1,2,1],[1,1,1,1,11,1]],"whole":[[1,1,1,1,2,1],[1,1,1,1,11,1]]},"U07":{"common":[[1,1,1,1,2,11],[1,1,1,1,2,12]]},"U06":{"common":[[1,1,1,1,3,1]]},"U05":{"common":[[1,1,1,1,5,1]]},"U04":{"whole":[[1,1,1,1,9,1],[1,1,1,1,9,1]],"split":[[1,1,1,1,9,1],[1,1,1,1,9,1]]},"U03":{"common":[[2,2,2,2,9,1]]},"U02":{"common":[[1,1,1,1,2,1]]},"U01":{"common":[[1,1,2,2,23,1]]},"R14":{"common":[[1,1,1,1,1,1]]},"R13":{"common":[[4,4,1,1,8,1]]},"R12":{"common":[[1,1,1,1,5,1]]},"R11":{"common":[[2,2,1,1,12,1]]},"R10":{"common":[[1,1,1,1,16,1]]},"R09":{"common":[[4,4,1,1,2,1],[4,4,2,2,3,1]]},"R08":{"split":[[4,4,1,1,2,1],[3,3,1,1,1,1]],"whole":[[3,3,4,3,3,1],[3,3,1,1,1,1]]},"R07":{"whole":[[1,1,1,1,3,2],[2,2,2,2,11,1]],"split":[[1,1,1,1,3,2],[1,1,1,1,3,1]]},"R06":{"common":[[1,1,1,1,2,1]]},"R05":{"common":[[5,5,1,1,3,1]]},"R04":{"common":[[1,1,1,1,2,1]]},"R03":{"common":[[2,2,1,1,1,1]]},"R02":{"common":[[1,1,1,1,1,1]]},"R01":{"split":[[1,1,3,2,30,1],[1,1,1,1,19,1]],"whole":[[1,1,1,1,18,1],[1,1,1,1,19,1]]}},"p95_ms":{"whole":1482.986,"split":1442.225},"speed":true,"u09":false,"improved":true,"coverage":false,"eligible":false}]},"production":false,"calls":0,"rows":[{"id":"R01","arm":"whole","repeat":1,"position":1,"ms":1723.693,"slots":[{"counts":[16,16,12,11,35,39],"positions":[1,1,1,1,18,1]},{"counts":[16,16,12,11,36,39],"positions":[1,1,1,1,19,1]}]},{"id":"R01","arm":"split","repeat":1,"position":2,"ms":1353.129,"slots":[{"counts":[16,16,12,11,35,38],"positions":[1,1,3,2,30,1]},{"counts":[16,16,11,10,35,38],"positions":[1,1,1,1,19,1]}]},{"id":"R02","arm":"common","repeat":1,"position":3,"ms":714.707,"slots":[{"counts":[16,16,11,10,66,66],"positions":[1,1,1,1,1,1]}]},{"id":"R03","arm":"common","repeat":1,"position":4,"ms":567.076,"slots":[{"counts":[12,12,11,11,93,92],"positions":[2,2,1,1,1,1]}]},{"id":"R04","arm":"common","repeat":1,"position":5,"ms":687.754,"slots":[{"counts":[16,16,10,10,56,54],"positions":[1,1,1,1,2,1]}]},{"id":"R05","arm":"common","repeat":1,"position":6,"ms":703.815,"slots":[{"counts":[16,16,12,12,58,56],"positions":[5,5,1,1,3,1]}]},{"id":"R06","arm":"common","repeat":1,"position":7,"ms":694.519,"slots":[{"counts":[16,16,11,10,71,69],"positions":[1,1,1,1,2,1]}]},{"id":"R07","arm":"split","repeat":1,"position":8,"ms":1382.814,"slots":[{"counts":[16,16,12,12,37,24],"positions":[1,1,1,1,3,2]},{"counts":[16,16,12,12,37,29],"positions":[1,1,1,1,3,1]}]},{"id":"R07","arm":"whole","repeat":1,"position":9,"ms":1381.326,"slots":[{"counts":[16,16,11,11,33,25],"positions":[1,1,1,1,3,2]},{"counts":[16,16,10,10,37,29],"positions":[2,2,2,2,11,1]}]},{"id":"R08","arm":"whole","repeat":1,"position":10,"ms":1197.78,"slots":[{"counts":[11,11,10,9,34,31],"positions":[3,3,4,3,3,1]},{"counts":[16,16,12,12,36,36],"positions":[3,3,1,1,1,1]}]},{"id":"R08","arm":"split","repeat":1,"position":11,"ms":1172.856,"slots":[{"counts":[11,11,10,9,33,33],"positions":[4,4,1,1,2,1]},{"counts":[16,16,12,12,34,34],"positions":[3,3,1,1,1,1]}]},{"id":"R09","arm":"common","repeat":1,"position":12,"ms":1362.994,"slots":[{"counts":[16,16,10,10,40,27],"positions":[4,4,1,1,2,1]},{"counts":[16,16,12,12,27,27],"positions":[4,4,2,2,3,1]}]},{"id":"R10","arm":"common","repeat":1,"position":13,"ms":710.237,"slots":[{"counts":[16,16,12,12,71,71],"positions":[1,1,1,1,16,1]}]},{"id":"R11","arm":"common","repeat":1,"position":14,"ms":429.338,"slots":[{"counts":[9,9,9,9,83,83],"positions":[2,2,1,1,12,1]}]},{"id":"R12","arm":"common","repeat":1,"position":15,"ms":551.959,"slots":[{"counts":[12,12,10,10,91,89],"positions":[1,1,1,1,5,1]}]},{"id":"R13","arm":"common","repeat":1,"position":16,"ms":687.775,"slots":[{"counts":[16,16,12,11,92,90],"positions":[4,4,1,1,8,1]}]},{"id":"R14","arm":"common","repeat":1,"position":17,"ms":722.39,"slots":[{"counts":[16,16,12,11,91,91],"positions":[1,1,1,1,1,1]}]},{"id":"R15","arm":"common","repeat":1,"position":18,"ms":1437.115,"slots":[{"counts":[16,16,12,12,40,40],"positions":[null,null,null,null,null,null]},{"counts":[16,16,12,12,40,40],"positions":[null,null,null,null,null,null]}]},{"id":"R16","arm":"common","repeat":1,"position":19,"ms":1266.53,"slots":[{"counts":[16,16,11,10,36,37],"positions":[null,null,null,null,null,null]},{"counts":[12,12,12,11,38,38],"positions":[null,null,null,null,null,null]}]},{"id":"R17","arm":"common","repeat":1,"position":20,"ms":422.274,"slots":[{"counts":[9,9,9,9,83,83],"positions":[null,null,null,null,null,null]}]},{"id":"R18","arm":"common","repeat":1,"position":21,"ms":687.995,"slots":[{"counts":[16,16,12,12,68,68],"positions":[null,null,null,null,null,null]}]},{"id":"U01","arm":"common","repeat":1,"position":22,"ms":687.307,"slots":[{"counts":[16,16,12,12,58,54],"positions":[1,1,2,2,23,1]}]},{"id":"U02","arm":"common","repeat":1,"position":23,"ms":672.605,"slots":[{"counts":[16,16,12,12,21,21],"positions":[1,1,1,1,2,1]}]},{"id":"U03","arm":"common","repeat":1,"position":24,"ms":706.058,"slots":[{"counts":[16,16,10,10,65,55],"positions":[2,2,2,2,9,1]}]},{"id":"U04","arm":"split","repeat":1,"position":25,"ms":1371.385,"slots":[{"counts":[16,16,12,11,32,29],"positions":[1,1,1,1,9,1]},{"counts":[16,16,11,10,32,34],"positions":[1,1,1,1,9,1]}]},{"id":"U04","arm":"whole","repeat":1,"position":26,"ms":1407.843,"slots":[{"counts":[16,16,12,11,30,29],"positions":[1,1,1,1,9,1]},{"counts":[16,16,11,10,32,33],"positions":[1,1,1,1,9,1]}]},{"id":"U05","arm":"common","repeat":1,"position":27,"ms":501.734,"slots":[{"counts":[11,11,10,9,63,63],"positions":[1,1,1,1,5,1]}]},{"id":"U06","arm":"common","repeat":1,"position":28,"ms":715.247,"slots":[{"counts":[16,16,10,10,75,75],"positions":[1,1,1,1,3,1]}]},{"id":"U07","arm":"common","repeat":1,"position":29,"ms":1332.781,"slots":[{"counts":[16,16,10,10,43,33],"positions":[1,1,1,1,2,11]},{"counts":[15,15,12,12,37,34],"positions":[1,1,1,1,2,12]}]},{"id":"U08","arm":"whole","repeat":1,"position":30,"ms":1217.168,"slots":[{"counts":[16,16,12,12,26,23],"positions":[1,1,1,1,2,1]},{"counts":[11,11,10,9,36,33],"positions":[1,1,1,1,11,1]}]},{"id":"U08","arm":"split","repeat":1,"position":31,"ms":1244.53,"slots":[{"counts":[16,16,12,12,26,23],"positions":[1,1,1,1,2,1]},{"counts":[11,11,11,10,35,32],"positions":[1,1,1,1,11,1]}]},{"id":"U09","arm":"split","repeat":1,"position":32,"ms":1393.328,"slots":[{"counts":[16,16,11,11,48,39],"positions":[12,12,null,null,null,null]},{"counts":[16,16,10,10,34,23],"positions":[1,1,1,1,8,8]}]},{"id":"U09","arm":"whole","repeat":1,"position":33,"ms":1430.691,"slots":[{"counts":[16,16,10,10,36,32],"positions":[9,9,10,10,5,1]},{"counts":[16,16,11,11,27,23],"positions":[1,1,1,1,8,8]}]},{"id":"U10","arm":"common","repeat":1,"position":34,"ms":707.298,"slots":[{"counts":[16,16,12,12,66,66],"positions":[1,1,1,1,3,2]}]},{"id":"U11","arm":"common","repeat":1,"position":35,"ms":561.542,"slots":[{"counts":[12,12,10,10,88,82],"positions":[1,1,1,1,1,1]}]},{"id":"U12","arm":"common","repeat":1,"position":36,"ms":676.992,"slots":[{"counts":[16,16,11,11,94,94],"positions":[13,13,11,11,80,5]}]},{"id":"U13","arm":"common","repeat":1,"position":37,"ms":690.22,"slots":[{"counts":[16,16,12,10,61,63],"positions":[1,1,1,1,2,1]}]},{"id":"U14","arm":"common","repeat":1,"position":38,"ms":707.19,"slots":[{"counts":[16,16,10,10,100,101],"positions":[1,1,2,2,5,1]}]},{"id":"U15","arm":"common","repeat":1,"position":39,"ms":683.935,"slots":[{"counts":[16,16,12,12,76,76],"positions":[null,null,null,null,null,null]}]},{"id":"U16","arm":"common","repeat":1,"position":40,"ms":1332.88,"slots":[{"counts":[16,16,10,10,37,31],"positions":[null,null,null,null,null,null]},{"counts":[15,15,11,11,38,35],"positions":[null,null,null,null,null,null]}]},{"id":"U17","arm":"common","repeat":1,"position":41,"ms":544.226,"slots":[{"counts":[12,12,12,12,94,93],"positions":[null,null,null,null,null,null]}]},{"id":"U18","arm":"common","repeat":1,"position":42,"ms":1380.408,"slots":[{"counts":[16,16,10,9,34,35],"positions":[null,null,null,null,null,null]},{"counts":[16,16,10,9,35,36],"positions":[null,null,null,null,null,null]}]},{"id":"R01-order","arm":"whole","repeat":1,"position":43,"ms":1378.956,"slots":[{"counts":[16,16,12,11,35,37],"positions":[1,1,2,2,30,1]},{"counts":[16,16,12,11,36,39],"positions":[1,1,1,1,19,1]}]},{"id":"R01-order","arm":"split","repeat":1,"position":44,"ms":1372.442,"slots":[{"counts":[16,16,12,11,35,38],"positions":[1,1,3,2,30,1]},{"counts":[16,16,11,10,35,38],"positions":[1,1,1,1,19,1]}]},{"id":"R01-swap","arm":"split","repeat":1,"position":45,"ms":1370.81,"slots":[{"counts":[16,16,11,10,35,38],"positions":[1,1,1,1,19,1]},{"counts":[16,16,12,11,35,38],"positions":[1,1,3,2,30,1]}]},{"id":"R01-swap","arm":"whole","repeat":1,"position":46,"ms":1419.397,"slots":[{"counts":[16,16,12,11,36,38],"positions":[1,1,1,1,19,1]},{"counts":[16,16,12,11,35,37],"positions":[1,1,2,2,30,1]}]},{"id":"R07-order","arm":"whole","repeat":1,"position":47,"ms":1486.769,"slots":[{"counts":[16,16,10,10,33,24],"positions":[1,1,1,1,3,2]},{"counts":[16,16,10,10,37,30],"positions":[2,2,3,3,31,1]}]},{"id":"R07-order","arm":"split","repeat":1,"position":48,"ms":1399.633,"slots":[{"counts":[16,16,12,12,37,24],"positions":[1,1,1,1,3,2]},{"counts":[16,16,12,12,37,29],"positions":[1,1,1,1,3,1]}]},{"id":"R07-swap","arm":"split","repeat":1,"position":49,"ms":1412.873,"slots":[{"counts":[16,16,12,12,37,30],"positions":[1,1,1,1,3,1]},{"counts":[16,16,12,12,36,24],"positions":[1,1,1,1,3,2]}]},{"id":"R07-swap","arm":"whole","repeat":1,"position":50,"ms":1400.878,"slots":[{"counts":[16,16,11,11,37,29],"positions":[2,2,3,3,31,1]},{"counts":[16,16,12,12,33,25],"positions":[1,1,1,1,3,2]}]},{"id":"R08-order","arm":"whole","repeat":1,"position":51,"ms":1206.619,"slots":[{"counts":[11,11,10,9,36,32],"positions":[3,3,3,2,3,1]},{"counts":[16,16,12,12,36,36],"positions":[2,2,1,1,1,1]}]},{"id":"R08-order","arm":"split","repeat":1,"position":52,"ms":1176.104,"slots":[{"counts":[11,11,10,9,33,33],"positions":[4,4,1,1,2,1]},{"counts":[16,16,12,12,34,34],"positions":[3,3,1,1,1,1]}]},{"id":"R08-swap","arm":"split","repeat":1,"position":53,"ms":1187.43,"slots":[{"counts":[16,16,12,12,34,34],"positions":[3,3,1,1,1,1]},{"counts":[11,11,10,9,33,33],"positions":[4,4,1,1,2,1]}]},{"id":"R08-swap","arm":"whole","repeat":1,"position":54,"ms":1188.69,"slots":[{"counts":[16,16,12,12,37,37],"positions":[2,2,1,1,1,1]},{"counts":[11,11,10,9,32,32],"positions":[3,3,2,2,3,1]}]},{"id":"U04-order","arm":"whole","repeat":1,"position":55,"ms":1399.0,"slots":[{"counts":[16,16,12,11,33,31],"positions":[1,1,1,1,9,1]},{"counts":[16,16,10,9,32,33],"positions":[1,1,1,1,9,1]}]},{"id":"U04-order","arm":"split","repeat":1,"position":56,"ms":1404.295,"slots":[{"counts":[16,16,12,11,32,29],"positions":[1,1,1,1,9,1]},{"counts":[16,16,11,10,32,34],"positions":[1,1,1,1,9,1]}]},{"id":"U04-swap","arm":"split","repeat":1,"position":57,"ms":1368.786,"slots":[{"counts":[16,16,11,10,32,34],"positions":[1,1,1,1,9,1]},{"counts":[16,16,12,11,32,28],"positions":[1,1,1,1,9,1]}]},{"id":"U04-swap","arm":"whole","repeat":1,"position":58,"ms":1404.445,"slots":[{"counts":[16,16,10,9,32,33],"positions":[1,1,1,1,9,1]},{"counts":[16,16,12,12,33,31],"positions":[1,1,1,1,9,1]}]},{"id":"U08-order","arm":"whole","repeat":1,"position":59,"ms":1208.742,"slots":[{"counts":[16,16,12,12,26,23],"positions":[1,1,1,1,2,1]},{"counts":[11,11,10,9,36,33],"positions":[1,1,1,1,11,1]}]},{"id":"U08-order","arm":"split","repeat":1,"position":60,"ms":1192.157,"slots":[{"counts":[16,16,12,12,26,23],"positions":[1,1,1,1,2,1]},{"counts":[11,11,11,10,35,32],"positions":[1,1,1,1,11,1]}]},{"id":"U08-swap","arm":"split","repeat":1,"position":61,"ms":1195.118,"slots":[{"counts":[11,11,11,10,35,32],"positions":[1,1,1,1,11,1]},{"counts":[16,16,12,12,26,23],"positions":[1,1,1,1,2,1]}]},{"id":"U08-swap","arm":"whole","repeat":1,"position":62,"ms":1233.128,"slots":[{"counts":[11,11,11,10,36,33],"positions":[1,1,1,1,11,1]},{"counts":[16,16,12,12,26,23],"positions":[1,1,1,1,2,1]}]},{"id":"U09-order","arm":"whole","repeat":1,"position":63,"ms":1391.265,"slots":[{"counts":[16,16,11,11,36,32],"positions":[10,10,9,9,4,1]},{"counts":[16,16,11,11,27,23],"positions":[1,1,1,1,8,8]}]},{"id":"U09-order","arm":"split","repeat":1,"position":64,"ms":1397.553,"slots":[{"counts":[16,16,11,11,48,39],"positions":[12,12,null,null,null,null]},{"counts":[16,16,10,10,34,23],"positions":[1,1,1,1,8,8]}]},{"id":"U09-swap","arm":"split","repeat":1,"position":65,"ms":1365.296,"slots":[{"counts":[16,16,10,10,34,23],"positions":[1,1,1,1,8,8]},{"counts":[16,16,11,11,48,39],"positions":[12,12,null,null,null,null]}]},{"id":"U09-swap","arm":"whole","repeat":1,"position":66,"ms":1378.908,"slots":[{"counts":[16,16,11,11,28,24],"positions":[1,1,1,1,8,8]},{"counts":[16,16,10,10,36,32],"positions":[10,10,9,9,4,1]}]},{"id":"U09-swap","arm":"whole","repeat":2,"position":67,"ms":1356.644,"slots":[{"counts":[16,16,11,11,28,24],"positions":[1,1,1,1,8,8]},{"counts":[16,16,10,10,36,32],"positions":[10,10,9,9,4,1]}]},{"id":"U09-swap","arm":"split","repeat":2,"position":68,"ms":1375.639,"slots":[{"counts":[16,16,10,10,34,23],"positions":[1,1,1,1,8,8]},{"counts":[16,16,11,11,48,39],"positions":[12,12,null,null,null,null]}]},{"id":"U09-order","arm":"split","repeat":2,"position":69,"ms":1369.278,"slots":[{"counts":[16,16,11,11,48,39],"positions":[12,12,null,null,null,null]},{"counts":[16,16,10,10,34,23],"positions":[1,1,1,1,8,8]}]},{"id":"U09-order","arm":"whole","repeat":2,"position":70,"ms":1368.18,"slots":[{"counts":[16,16,11,11,36,32],"positions":[10,10,9,9,4,1]},{"counts":[16,16,11,11,27,23],"positions":[1,1,1,1,8,8]}]},{"id":"U08-swap","arm":"whole","repeat":2,"position":71,"ms":1243.036,"slots":[{"counts":[11,11,11,10,36,33],"positions":[1,1,1,1,11,1]},{"counts":[16,16,12,12,26,23],"positions":[1,1,1,1,2,1]}]},{"id":"U08-swap","arm":"split","repeat":2,"position":72,"ms":1210.411,"slots":[{"counts":[11,11,11,10,35,32],"positions":[1,1,1,1,11,1]},{"counts":[16,16,12,12,26,23],"positions":[1,1,1,1,2,1]}]},{"id":"U08-order","arm":"split","repeat":2,"position":73,"ms":1204.753,"slots":[{"counts":[16,16,12,12,26,23],"positions":[1,1,1,1,2,1]},{"counts":[11,11,11,10,35,32],"positions":[1,1,1,1,11,1]}]},{"id":"U08-order","arm":"whole","repeat":2,"position":74,"ms":1205.382,"slots":[{"counts":[16,16,12,12,26,23],"positions":[1,1,1,1,2,1]},{"counts":[11,11,10,9,36,33],"positions":[1,1,1,1,11,1]}]},{"id":"U04-swap","arm":"whole","repeat":2,"position":75,"ms":1377.823,"slots":[{"counts":[16,16,10,9,32,33],"positions":[1,1,1,1,9,1]},{"counts":[16,16,12,12,33,31],"positions":[1,1,1,1,9,1]}]},{"id":"U04-swap","arm":"split","repeat":2,"position":76,"ms":1382.573,"slots":[{"counts":[16,16,11,10,32,34],"positions":[1,1,1,1,9,1]},{"counts":[16,16,12,11,32,28],"positions":[1,1,1,1,9,1]}]},{"id":"U04-order","arm":"split","repeat":2,"position":77,"ms":1397.945,"slots":[{"counts":[16,16,12,11,32,29],"positions":[1,1,1,1,9,1]},{"counts":[16,16,11,10,32,34],"positions":[1,1,1,1,9,1]}]},{"id":"U04-order","arm":"whole","repeat":2,"position":78,"ms":1393.061,"slots":[{"counts":[16,16,12,11,33,31],"positions":[1,1,1,1,9,1]},{"counts":[16,16,10,9,32,33],"positions":[1,1,1,1,9,1]}]},{"id":"R08-swap","arm":"whole","repeat":2,"position":79,"ms":1224.402,"slots":[{"counts":[16,16,12,12,37,37],"positions":[2,2,1,1,1,1]},{"counts":[11,11,10,9,32,32],"positions":[3,3,2,2,3,1]}]},{"id":"R08-swap","arm":"split","repeat":2,"position":80,"ms":1179.559,"slots":[{"counts":[16,16,12,12,34,34],"positions":[3,3,1,1,1,1]},{"counts":[11,11,10,9,33,33],"positions":[4,4,1,1,2,1]}]},{"id":"R08-order","arm":"split","repeat":2,"position":81,"ms":1171.089,"slots":[{"counts":[11,11,10,9,33,33],"positions":[4,4,1,1,2,1]},{"counts":[16,16,12,12,34,34],"positions":[3,3,1,1,1,1]}]},{"id":"R08-order","arm":"whole","repeat":2,"position":82,"ms":1179.209,"slots":[{"counts":[11,11,10,9,36,32],"positions":[3,3,3,2,3,1]},{"counts":[16,16,12,12,36,36],"positions":[2,2,1,1,1,1]}]},{"id":"R07-swap","arm":"whole","repeat":2,"position":83,"ms":1404.613,"slots":[{"counts":[16,16,11,11,37,29],"positions":[2,2,3,3,31,1]},{"counts":[16,16,12,12,33,25],"positions":[1,1,1,1,3,2]}]},{"id":"R07-swap","arm":"split","repeat":2,"position":84,"ms":1412.35,"slots":[{"counts":[16,16,12,12,37,30],"positions":[1,1,1,1,3,1]},{"counts":[16,16,12,12,36,24],"positions":[1,1,1,1,3,2]}]},{"id":"R07-order","arm":"split","repeat":2,"position":85,"ms":1442.225,"slots":[{"counts":[16,16,12,12,37,24],"positions":[1,1,1,1,3,2]},{"counts":[16,16,12,12,37,29],"positions":[1,1,1,1,3,1]}]},{"id":"R07-order","arm":"whole","repeat":2,"position":86,"ms":1482.986,"slots":[{"counts":[16,16,10,10,33,24],"positions":[1,1,1,1,3,2]},{"counts":[16,16,10,10,37,30],"positions":[2,2,3,3,31,1]}]},{"id":"R01-swap","arm":"whole","repeat":2,"position":87,"ms":1440.183,"slots":[{"counts":[16,16,12,11,36,38],"positions":[1,1,1,1,19,1]},{"counts":[16,16,12,11,35,37],"positions":[1,1,2,2,30,1]}]},{"id":"R01-swap","arm":"split","repeat":2,"position":88,"ms":1383.523,"slots":[{"counts":[16,16,11,10,35,38],"positions":[1,1,1,1,19,1]},{"counts":[16,16,12,11,35,38],"positions":[1,1,3,2,30,1]}]},{"id":"R01-order","arm":"split","repeat":2,"position":89,"ms":1374.426,"slots":[{"counts":[16,16,12,11,35,38],"positions":[1,1,3,2,30,1]},{"counts":[16,16,11,10,35,38],"positions":[1,1,1,1,19,1]}]},{"id":"R01-order","arm":"whole","repeat":2,"position":90,"ms":1394.492,"slots":[{"counts":[16,16,12,11,35,37],"positions":[1,1,2,2,30,1]},{"counts":[16,16,12,11,36,39],"positions":[1,1,1,1,19,1]}]},{"id":"U18","arm":"common","repeat":2,"position":91,"ms":1369.655,"slots":[{"counts":[16,16,10,9,34,35],"positions":[null,null,null,null,null,null]},{"counts":[16,16,10,9,35,36],"positions":[null,null,null,null,null,null]}]},{"id":"U17","arm":"common","repeat":2,"position":92,"ms":563.369,"slots":[{"counts":[12,12,12,12,94,93],"positions":[null,null,null,null,null,null]}]},{"id":"U16","arm":"common","repeat":2,"position":93,"ms":1382.708,"slots":[{"counts":[16,16,10,10,37,31],"positions":[null,null,null,null,null,null]},{"counts":[15,15,11,11,38,35],"positions":[null,null,null,null,null,null]}]},{"id":"U15","arm":"common","repeat":2,"position":94,"ms":711.624,"slots":[{"counts":[16,16,12,12,76,76],"positions":[null,null,null,null,null,null]}]},{"id":"U14","arm":"common","repeat":2,"position":95,"ms":715.517,"slots":[{"counts":[16,16,10,10,100,101],"positions":[1,1,2,2,5,1]}]},{"id":"U13","arm":"common","repeat":2,"position":96,"ms":703.52,"slots":[{"counts":[16,16,12,10,61,63],"positions":[1,1,1,1,2,1]}]},{"id":"U12","arm":"common","repeat":2,"position":97,"ms":695.254,"slots":[{"counts":[16,16,11,11,94,94],"positions":[13,13,11,11,80,5]}]},{"id":"U11","arm":"common","repeat":2,"position":98,"ms":546.474,"slots":[{"counts":[12,12,10,10,88,82],"positions":[1,1,1,1,1,1]}]},{"id":"U10","arm":"common","repeat":2,"position":99,"ms":690.835,"slots":[{"counts":[16,16,12,12,66,66],"positions":[1,1,1,1,3,2]}]},{"id":"U09","arm":"whole","repeat":2,"position":100,"ms":1367.889,"slots":[{"counts":[16,16,10,10,36,32],"positions":[9,9,10,10,5,1]},{"counts":[16,16,11,11,27,23],"positions":[1,1,1,1,8,8]}]},{"id":"U09","arm":"split","repeat":2,"position":101,"ms":1371.982,"slots":[{"counts":[16,16,11,11,48,39],"positions":[12,12,null,null,null,null]},{"counts":[16,16,10,10,34,23],"positions":[1,1,1,1,8,8]}]},{"id":"U08","arm":"split","repeat":2,"position":102,"ms":1213.983,"slots":[{"counts":[16,16,12,12,26,23],"positions":[1,1,1,1,2,1]},{"counts":[11,11,11,10,35,32],"positions":[1,1,1,1,11,1]}]},{"id":"U08","arm":"whole","repeat":2,"position":103,"ms":1225.785,"slots":[{"counts":[16,16,12,12,26,23],"positions":[1,1,1,1,2,1]},{"counts":[11,11,10,9,36,33],"positions":[1,1,1,1,11,1]}]},{"id":"U07","arm":"common","repeat":2,"position":104,"ms":1353.902,"slots":[{"counts":[16,16,10,10,43,33],"positions":[1,1,1,1,2,11]},{"counts":[15,15,12,12,37,34],"positions":[1,1,1,1,2,12]}]},{"id":"U06","arm":"common","repeat":2,"position":105,"ms":695.546,"slots":[{"counts":[16,16,10,10,75,75],"positions":[1,1,1,1,3,1]}]},{"id":"U05","arm":"common","repeat":2,"position":106,"ms":539.021,"slots":[{"counts":[11,11,10,9,63,63],"positions":[1,1,1,1,5,1]}]},{"id":"U04","arm":"whole","repeat":2,"position":107,"ms":1408.759,"slots":[{"counts":[16,16,12,11,30,29],"positions":[1,1,1,1,9,1]},{"counts":[16,16,11,10,32,33],"positions":[1,1,1,1,9,1]}]},{"id":"U04","arm":"split","repeat":2,"position":108,"ms":1408.591,"slots":[{"counts":[16,16,12,11,32,29],"positions":[1,1,1,1,9,1]},{"counts":[16,16,11,10,32,34],"positions":[1,1,1,1,9,1]}]},{"id":"U03","arm":"common","repeat":2,"position":109,"ms":693.289,"slots":[{"counts":[16,16,10,10,65,55],"positions":[2,2,2,2,9,1]}]},{"id":"U02","arm":"common","repeat":2,"position":110,"ms":685.305,"slots":[{"counts":[16,16,12,12,21,21],"positions":[1,1,1,1,2,1]}]},{"id":"U01","arm":"common","repeat":2,"position":111,"ms":707.413,"slots":[{"counts":[16,16,12,12,58,54],"positions":[1,1,2,2,23,1]}]},{"id":"R18","arm":"common","repeat":2,"position":112,"ms":666.757,"slots":[{"counts":[16,16,12,12,68,68],"positions":[null,null,null,null,null,null]}]},{"id":"R17","arm":"common","repeat":2,"position":113,"ms":444.139,"slots":[{"counts":[9,9,9,9,83,83],"positions":[null,null,null,null,null,null]}]},{"id":"R16","arm":"common","repeat":2,"position":114,"ms":1249.889,"slots":[{"counts":[16,16,11,10,36,37],"positions":[null,null,null,null,null,null]},{"counts":[12,12,12,11,38,38],"positions":[null,null,null,null,null,null]}]},{"id":"R15","arm":"common","repeat":2,"position":115,"ms":1403.917,"slots":[{"counts":[16,16,12,12,40,40],"positions":[null,null,null,null,null,null]},{"counts":[16,16,12,12,40,40],"positions":[null,null,null,null,null,null]}]},{"id":"R14","arm":"common","repeat":2,"position":116,"ms":740.112,"slots":[{"counts":[16,16,12,11,91,91],"positions":[1,1,1,1,1,1]}]},{"id":"R13","arm":"common","repeat":2,"position":117,"ms":710.538,"slots":[{"counts":[16,16,12,11,92,90],"positions":[4,4,1,1,8,1]}]},{"id":"R12","arm":"common","repeat":2,"position":118,"ms":538.809,"slots":[{"counts":[12,12,10,10,91,89],"positions":[1,1,1,1,5,1]}]},{"id":"R11","arm":"common","repeat":2,"position":119,"ms":445.41,"slots":[{"counts":[9,9,9,9,83,83],"positions":[2,2,1,1,12,1]}]},{"id":"R10","arm":"common","repeat":2,"position":120,"ms":683.024,"slots":[{"counts":[16,16,12,12,71,71],"positions":[1,1,1,1,16,1]}]},{"id":"R09","arm":"common","repeat":2,"position":121,"ms":1362.11,"slots":[{"counts":[16,16,10,10,40,27],"positions":[4,4,1,1,2,1]},{"counts":[16,16,12,12,27,27],"positions":[4,4,2,2,3,1]}]},{"id":"R08","arm":"split","repeat":2,"position":122,"ms":1203.274,"slots":[{"counts":[11,11,10,9,33,33],"positions":[4,4,1,1,2,1]},{"counts":[16,16,12,12,34,34],"positions":[3,3,1,1,1,1]}]},{"id":"R08","arm":"whole","repeat":2,"position":123,"ms":1177.551,"slots":[{"counts":[11,11,10,9,34,31],"positions":[3,3,4,3,3,1]},{"counts":[16,16,12,12,36,36],"positions":[3,3,1,1,1,1]}]},{"id":"R07","arm":"whole","repeat":2,"position":124,"ms":1407.862,"slots":[{"counts":[16,16,11,11,33,25],"positions":[1,1,1,1,3,2]},{"counts":[16,16,10,10,37,29],"positions":[2,2,2,2,11,1]}]},{"id":"R07","arm":"split","repeat":2,"position":125,"ms":1400.014,"slots":[{"counts":[16,16,12,12,37,24],"positions":[1,1,1,1,3,2]},{"counts":[16,16,12,12,37,29],"positions":[1,1,1,1,3,1]}]},{"id":"R06","arm":"common","repeat":2,"position":126,"ms":705.874,"slots":[{"counts":[16,16,11,10,71,69],"positions":[1,1,1,1,2,1]}]},{"id":"R05","arm":"common","repeat":2,"position":127,"ms":679.855,"slots":[{"counts":[16,16,12,12,58,56],"positions":[5,5,1,1,3,1]}]},{"id":"R04","arm":"common","repeat":2,"position":128,"ms":698.166,"slots":[{"counts":[16,16,10,10,56,54],"positions":[1,1,1,1,2,1]}]},{"id":"R03","arm":"common","repeat":2,"position":129,"ms":553.785,"slots":[{"counts":[12,12,11,11,93,92],"positions":[2,2,1,1,1,1]}]},{"id":"R02","arm":"common","repeat":2,"position":130,"ms":687.959,"slots":[{"counts":[16,16,11,10,66,66],"positions":[1,1,1,1,1,1]}]},{"id":"R01","arm":"split","repeat":2,"position":131,"ms":1379.369,"slots":[{"counts":[16,16,12,11,35,38],"positions":[1,1,3,2,30,1]},{"counts":[16,16,11,10,35,38],"positions":[1,1,1,1,19,1]}]},{"id":"R01","arm":"whole","repeat":2,"position":132,"ms":1371.237,"slots":[{"counts":[16,16,12,11,35,39],"positions":[1,1,1,1,18,1]},{"counts":[16,16,12,11,36,39],"positions":[1,1,1,1,19,1]}]}]}</script>
+<script>(() => {
+  "use strict";
+  const el = k => document.getElementById(k);
+  const data = JSON.parse(el("data").textContent);
+  const stages = ["混合召回","融合","重排","核对归属","普通窗口","聚焦窗口"];
+  const names = {whole:"整问",split:"分问",common:"共用路径"};
+  const groups = {original:"原题",transformed:"变换",common:"共用",unknown:"无金标"};
+  const seconds = ms => (ms/1000).toFixed(3);
+  const order = ["whole","split","common"];
+  let round = 1, group = "original", key = "U09";
+  const node = (tag, cls="", text="") => {
+    const element = document.createElement(tag);
+    if (cls) element.className=cls;
+    element.textContent=String(text);
+    return element;
+  };
+  const box = (cls,...children) => {
+    const element = node("div",cls);
+    element.append(...children);
+    return element;
+  };
+  function button(label,action,pressed,cls="") {
+    const b=node("button",cls,label);
+    b.type="button";
+    b.onclick=action;
+    if (pressed!==undefined) b.setAttribute("aria-pressed",String(pressed));
+    return b;
+  }
+  const metrics = () => data.audit.rounds[round-1];
+  function stat(title,scope) {
+    const {whole,split}=metrics()[scope];
+    const line=box("score",node("strong","",whole.hits[5]+"/"+whole.targets),
+                   node("span","","→"),node("b","",split.hits[5]+"/"+split.targets));
+    return box("stat",node("small","",title),line);
+  }
+  function summary() {
+    const m=metrics(), slow=m.p95_ms;
+    const intro=box("",node("div","pin","分问未采用　·　两轮结果一致"),
+      node("h1","","证据在哪一步消失？"),
+      node("p","","分问提高了原题的重排 MRR，但 U09 的一款商品在重排后丢失了目标原句。交换语序或调换选品也会复现。"));
+    const time=box("timing",node("strong","","检索 P95　"),
+      node("span","","整问 "+seconds(slow.whole)+" 秒　分问 "+seconds(slow.split)+" 秒"));
+    el("summary").replaceChildren(intro,box("stats",stat("原题可见 · 整问 → 分问","original"),
+      stat("变换可见 · 整问 → 分问","transformed"),time));
+  }
+  function describe(id,arms) {
+    const category=arms.common ? (Number(id.slice(1))>=15?"unknown":"common") :
+      (id.length===3?"original":"transformed");
+    const a=arms.whole,b=arms.split;
+    let status="",lost=[],gains=[];
+    if (a && b) {
+      a.slots.forEach((s,i)=>{
+        const t=b.slots[i];
+        if (s.positions[5] && !t.positions[5]) lost.push(i);
+        if (!s.positions[5] && t.positions[5]) gains.push(i);
+      });
+      if (lost.length) status="lost";
+      else if (a.slots.some((s,i)=>s.positions.some((v,j)=>v!==b.slots[i].positions[j]))) status="changed";
+      else status="same";
+    }
+    return {id,arms,category,status,lost,gains};
+  }
+  function cases() {
+    const map = new Map();
+    for (const row of data.rows) {
+      if (row.repeat!==round) continue;
+      if (!map.has(row.id)) map.set(row.id,{});
+      map.get(row.id)[row.arm]=row;
+    }
+    return Array.from(map,([k,v])=>describe(k,v)).filter(c=>c.category===group)
+      .sort((a,b)=>a.id.localeCompare(b.id));
+  }
+  const label = c => ({lost:"丢证",changed:"位置变化",same:"位置不变"}[c.status]
+    ||(c.category==="unknown"?"无金标":"同一路径"));
+  const tone = c => c.status==="lost"?"loss":c.gains.length?"gain":"";
+  function note(c) {
+    if (c.category==="unknown") return "这道题没有预标事实。只显示每个阶段的数量，不计算命中、拒答或问答正确率。";
+    if (c.id==="U06") return "目标原句在聚焦窗口排第 1。历史问答在选证后仍未通过复核，本次未测试该环节。";
+    if (c.arms.common) return "该题沿用共用路径，只检索一次。它不参与分问与整问的收益比较。";
+    if (c.lost.length) {
+      const i=c.lost[0],a=c.arms.whole.slots[i].positions,b=c.arms.split.slots[i].positions;
+      const missing=[0,1,2,3,5].find(j=>!b[j]);
+      const before=missing>0 ? "，此前在"+stages[missing===5?3:missing-1]+"排第 "+b[missing===5?3:missing-1]+" 位" : "";
+      return "第 "+(i+1)+" 款 · 整问在聚焦窗口排第 "+a[5]+" 位。分问在"+stages[missing]+"阶段未保留目标片段"+before+"。";
+    }
+    if (c.status==="same") return "两种检索的目标位置一致。命中位置相同，候选数量和其余内容仍可能有差异。";
+    return "两种检索的目标位置有变化，聚焦窗口都保住了两款商品的目标原句。";
+  }
+  function path(row,unknown) {
+    const head=box("between",node("h3","",names[row.arm]),node("small","timing",
+      "执行位置 "+row.position+"　·　"+seconds(row.ms)+" 秒"));
+    const grid=box("phase",node("span","item","商品"),...stages.map(s=>node("span","",s)));
+    grid.children[0].className="head";
+    row.slots.forEach((slot,i)=>{
+      grid.append(node("span","item","第 "+(i+1)+" 款"));
+      slot.positions.forEach((pos,j)=>{
+        const title=unknown?"无金标":pos===null?"未命中":String(pos);
+        const style=unknown?"none":pos===null?"miss":"";
+        const cell=box("cell "+style,node("span","mobile-label",stages[j]),node("b","",title),
+                       node("small",""," / "+slot.counts[j]));
+        cell.setAttribute("data-stage",j);
+        cell.setAttribute("data-slot",i+1);
+        cell.setAttribute("aria-label","第 "+(i+1)+" 款，"+stages[j]+"，"+(pos?"第 "+pos+" 位":title)+"，共 "+slot.counts[j]+" 条");
+        grid.append(cell);
+      });
+    });
+    const section=box("path",head,grid);
+    section.setAttribute("data-position",row.position);
+    return section;
+  }
+  function details(c,index,kept) {
+    if (!c) {
+      el("details").replaceChildren(box("empty",node("span","","没有匹配的题目"),button("清空筛选",reset)));
+      return;
+    }
+    const jump=(delta,caption)=>{
+      const target=kept[index+delta];
+      const b=button(caption,()=>{
+        if (target) {key=target.id;draw("nav",delta);}
+      });
+      b.disabled=!target;
+      return b;
+    };
+    const nav=box("nav",jump(-1,"上一题"),jump(1,"下一题"));
+    const title=box("spot",node("h2","",c.id),node("span","badge "+tone(c),label(c)));
+    if (c.id.endsWith("-order")) title.append(node("small","","语序反转"));
+    if (c.id.endsWith("-swap")) title.append(node("small","","商品对调"));
+    const paths=order.filter(k=>c.arms[k]).map(k=>path(c.arms[k],c.category==="unknown"));
+    const hint=box("hint",node("b","","位置 / 数量"),
+      node("span","","前四列按片段计，后两列按完整原句计。普通窗口与聚焦窗口独立生成。"));
+    el("details").replaceChildren(box("between",title,nav),node("p","note "+tone(c),note(c)),...paths,hint);
+    return nav;
+  }
+  function matrix() {
+    const m=metrics(),table=node("table"),head=node("thead"),body=node("tbody");
+    const labels=["样本与方式",...stages,"重排 MRR"];
+    const tr=node("tr");
+    for (const name of labels) tr.append(node("th","",name));
+    head.append(tr);
+    for (const kind of ["original","transformed","common"]) {
+      for (const arm of (kind==="common"?["common"]:["whole","split"])) {
+        const stats=kind==="common"?m.common:m[kind][arm];
+        const row=node("tr");
+        row.append(node("td","",kind==="common"?"共用路径":groups[kind]+" · "+names[arm]));
+        for (let i=0;i<7;i++) {
+          const cls=i===6?"":stats.hits[i]<stats.targets?"lower":"";
+          const td=node("td",cls,i===6?stats.rank_mrr.toFixed(4):stats.hits[i]+" / "+stats.targets);
+          td.setAttribute("data-title",labels[i+1]);
+          if (i<6) td.title="整题覆盖 "+stats.complete[i]+" / "+stats.questions;
+          row.append(td);
+        }
+        body.append(row);
+      }
+    }
+    table.append(head,body);
+    el("matrix").replaceChildren(node("h2","","第 "+round+" 轮 · 目标覆盖"),table,
+      node("p","sub","MRR 是目标重排位置的倒数均值，未命中按 0 计。原题完整覆盖由 6/6 降至 5/6，等价变换由 12/12 降至 10/12。8 道无金标的题目不计分。"));
+  }
+  function reset() {
+    el("search").value=el("filter").value="";
+    key=group==="original"?"U09":"";
+    draw();
+  }
+  let active;
+  function reveal() {
+    const holder=el("list");
+    if (!active || !active.getBoundingClientRect) return;
+    const frame=holder.getBoundingClientRect(),rect=active.getBoundingClientRect();
+    holder.scrollTop+=Math.max(0,rect.bottom-frame.bottom)+Math.min(0,rect.top-frame.top);
+    holder.scrollLeft+=Math.max(0,rect.right-frame.right)+Math.min(0,rect.left-frame.left);
+  }
+  window.addEventListener("resize",reveal);
+  function draw(focus,delta) {
+    const paired=group==="original"||group==="transformed";
+    el("filter").disabled=!paired;
+    const list=cases(),term=el("search").value.trim().toLowerCase(),status=el("filter").value;
+    const kept=list.filter(c=>c.id.toLowerCase().includes(term)&&(!status||c.status===status));
+    if (!kept.some(c=>c.id===key)) key=kept.length?kept[0].id:"";
+    el("count").textContent=kept.length+" / "+list.length+" 问";
+    const index=kept.findIndex(c=>c.id===key);
+    const buttons=kept.map(c=>{
+      const b=button("",()=>{key=c.id;draw("list");},c.id===key,"pick "+tone(c));
+      b.append(node("strong","",c.id),node("span","",label(c)));
+      return b;
+    });
+    const holder=el("list");
+    holder.replaceChildren(...buttons);
+    active=buttons[index];
+    const nav=details(kept[index],index,kept);
+    if (index>=0) {
+      const target=buttons[index];
+      if(focus==="list") target.focus({preventScroll:true});
+      if(focus==="nav") {
+        const b=nav.children[delta>0?1:0];
+        (b.disabled?nav.children[delta>0?0:1]:b).focus({preventScroll:true});
+      }
+      reveal();
+    } else if (focus==="list") el("search").focus();
+  }
+  function setGroup(next,move=true) {
+    group=next;
+    const tabs=Object.entries(groups).map(([k,title])=>button(title,()=>setGroup(k),group===k));
+    el("groups").replaceChildren(...tabs);
+    if(move) tabs[Object.keys(groups).indexOf(group)].focus({preventScroll:true});
+    reset();
+  }
+  function setRound(next,move=true) {
+    round=next;
+    const switches=[1,2].map(n=>button("第 "+n+" 轮",()=>setRound(n),round===n));
+    el("rounds").replaceChildren(...switches);
+    if (move) switches[round-1].focus({preventScroll:true});
+    summary();matrix();draw();
+  }
+  for (const [title,value] of [["协议",data.protocol],["首批",data.seal]]) {
+    el("seals").append(box("",node("small","",title+" SHA-256　"),node("code","",value)));
+  }
+  el("search").oninput=()=>draw();
+  el("filter").onchange=()=>draw();
+  el("reset").onclick=reset;
+  setGroup("original",false);
+  setRound(1,false);
+})();
+</script>
+</body>
+</html>

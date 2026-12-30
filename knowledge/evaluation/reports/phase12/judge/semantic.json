@@ -1,0 +1,352 @@
+{
+  "ragas": "0.4.3",
+  "billing": {
+    "calls": 0,
+    "input": 0,
+    "output": 0,
+    "hit": 0,
+    "usd": 0.0
+  },
+  "results": [
+    {
+      "id": "Q01",
+      "method": "agent",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q01",
+      "method": "candidate",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q01",
+      "method": "semantic",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q02",
+      "method": "candidate",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q02",
+      "method": "semantic",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q02",
+      "method": "agent",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q04",
+      "method": "agent",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q04",
+      "method": "candidate",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q04",
+      "method": "semantic",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q07",
+      "method": "agent",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q07",
+      "method": "candidate",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q07",
+      "method": "semantic",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q08",
+      "method": "candidate",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q08",
+      "method": "semantic",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q08",
+      "method": "agent",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q10",
+      "method": "agent",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q10",
+      "method": "candidate",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q10",
+      "method": "semantic",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q12",
+      "method": "semantic",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q12",
+      "method": "agent",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q12",
+      "method": "candidate",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q14",
+      "method": "candidate",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q14",
+      "method": "semantic",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q14",
+      "method": "agent",
+      "repeat": 1,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q01",
+      "method": "semantic",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q01",
+      "method": "candidate",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q01",
+      "method": "agent",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q02",
+      "method": "agent",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q02",
+      "method": "semantic",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q02",
+      "method": "candidate",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q04",
+      "method": "semantic",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q04",
+      "method": "candidate",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q04",
+      "method": "agent",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q07",
+      "method": "semantic",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q07",
+      "method": "candidate",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q07",
+      "method": "agent",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q08",
+      "method": "agent",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q08",
+      "method": "semantic",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q08",
+      "method": "candidate",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q10",
+      "method": "semantic",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q10",
+      "method": "candidate",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q10",
+      "method": "agent",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q12",
+      "method": "candidate",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q12",
+      "method": "agent",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q12",
+      "method": "semantic",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q14",
+      "method": "agent",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q14",
+      "method": "semantic",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    },
+    {
+      "id": "Q14",
+      "method": "candidate",
+      "repeat": 2,
+      "verdict": null,
+      "issue": "unavailable"
+    }
+  ],
+  "batch": "b266b863f518ee034f43c6562ac96f9b1cd0cc0e350500360143cf02b23df4ce",
+  "start": "2026-12-29T07:32:45.978473+00:00",
+  "end": "2026-12-29T07:32:53.742214+00:00",
+  "model": "deepseek-flash"
+}

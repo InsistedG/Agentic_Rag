@@ -1,0 +1,9 @@
+# coding: utf-8
+# 仅补充已验证的 Windows 手册运行环境，在独立目录安装，避免覆盖 BGE 和问答依赖。
+mem0ai==2.2.1
+qdrant-client==1.20.1
+portalocker==4.5.0
+posthog==8.20.1
+h2==4.4.0
+hpack==4.2.0
+hyperframe==6.2.0

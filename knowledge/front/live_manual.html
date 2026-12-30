@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>智能手册问答 · 掌柜智库</title>
+<style>
+:root{color-scheme:light;--ink:#142e31;--muted:#566d70;--border:#dce5e3;--green:#07665a}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f5f7f6;font:15px/1.65 "Microsoft YaHei UI",system-ui,sans-serif}
+header{background:white;border-bottom:1px solid var(--border)}nav,main{width:min(1150px,92%);margin:auto}nav{height:72px;display:flex;align-items:center;gap:12px}
+nav strong{font-size:19px;letter-spacing:.05em}nav small{border-left:1px solid var(--border);padding-left:14px}svg{color:var(--green)}
+#connection{margin-left:auto;color:var(--green);font-size:13px}main{padding:36px 0}
+h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:.02em}h2{font-size:18px}small,.sub,.source,footer{font-size:13px;color:var(--muted)}
+.sub{margin:4px 0 22px;font-size:14px}.grid{display:grid;grid-template-columns: minmax(300px, .87fr) minmax(330px,1.23fr);gap:20px;align-items:start}
+form,section{border:1px solid var(--border);background:white;border-radius:17px;padding:26px;min-width:0}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}select,textarea,button{font:inherit;color:inherit}
+select,textarea{background:#fff;border:1px solid #becdca;border-radius:9px;width:100%;padding:11px 12px;margin:0 0 18px}
+textarea{resize:vertical;display:block;min-height:92px;margin-bottom:10px}
+button{cursor:pointer;border:none;background:none;padding:0}button:hover{color:var(--green);text-decoration:underline}button:disabled{cursor:wait;opacity:.6}
+:focus-visible{outline:3px solid #7ac6b2;outline-offset:2px}button.primary{border-radius:10px;background:var(--green);padding:12px 20px;color:#fff;width:100%;font-weight:600;margin:20px 0 12px}
+button.primary:hover{background:#045249;text-decoration:none}
+.row{display:flex;align-items:baseline;gap:10px;justify-content:space-between}.samples{display:flex;flex-wrap:wrap;gap:7px}
+.samples button{padding:4px 10px;border-radius:8px;background:#eef5f3;color:#205b54;font-size:13px}section{min-height:420px}
+section>.row{padding-bottom:18px;border-bottom:1px solid var(--border)}#result{overflow-wrap:anywhere}#result h3{font-size:16px;margin:24px 0 10px}
+#result p{white-space:pre-wrap;margin:6px 0}article{border-left:3px solid #8dbeae;margin:14px 0 18px;padding-left:14px}
+.empty{padding:60px 6px;text-align:center}.empty p{color:var(--muted);font-size:14px}.source{overflow-wrap:anywhere}.alert{color:#8e4d17;background:#fff6e7;border-radius:9px;padding:12px}
+footer{line-height:1.9;padding:20px 0}.note{display:block}.busy{display:inline-block;width:19px;height:19px;border:2px solid #cae1db;border-top-color:var(--green);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:810px){.grid{grid-template-columns:1fr}nav small{display:none}main{padding:22px 0}h1{font-size:25px}form,section{padding:19px}section{min-height:240px}.empty{padding:28px 0}#connection{font-size:12px}}
+.memory{background:#f3f7f5;border-radius:10px;padding:12px 14px;margin:0 0 17px;font-size:13px}
+.memory .actions{display:flex;gap:12px;flex-wrap:wrap}.memory button{font-size:13px;color:var(--green);font-weight:600}
+.memory small{display:block;margin-top:5px;overflow-wrap:anywhere}.memory b{font-weight:600}
+.memory button[hidden]{display:none}.memory button:disabled{opacity:.5}
+#profilePanel{border:1px solid var(--border);border-radius:15px;margin:0 0 18px;background:white;font-size:14px}
+#profilePanel summary{cursor:pointer;padding:14px 20px;line-height:1.8}#profileSummary{font-size:13px;color:var(--green);margin-left:12px}
+.manage{float:right;color:var(--green)}.profileInner{padding:0 20px 16px;color:var(--muted)}
+#profilePanel button{font-weight:600;color:var(--green);font-size:14px}
+#profilePanel .accent{background:var(--green);color:white;padding:7px 16px;border-radius:8px}
+.prefActions,.prefEdit,.prefRow{display:flex;align-items:center;gap:14px}
+.prefActions{margin:12px 0}.prefRow{justify-content:space-between;border-bottom:1px solid var(--border);padding:7px 0}
+.prefRow small{display:block}.prefRow b,h2{color:var(--ink)}.prefRow .prefActions{flex-shrink:0}
+.profileCols{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:14px}
+#aboutMe{min-height:68px}.manualField{margin-top:16px}.prefEdit select{width:130px;margin:0}
+.prefEdit input{flex:1;min-width:0;padding:11px 10px;font:inherit;border:1px solid #becdca;border-radius:9px}
+#profileNote{display:block;color:var(--green)}#skipLine{font-weight:400;margin:12px 0 0;font-size:13px}
+[hidden]{display:none!important}#confirmTools button{margin-left:10px}
+@media(max-width:810px){.profileCols{grid-template-columns:1fr;gap:12px}.prefEdit{gap:8px}.prefEdit select{width:102px}.manage{font-size:13px}}
+.summary{margin:18px 0 10px;padding:14px 16px;border-radius:10px;background:#eaf5ef;color:#124e43}
+.mode{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px}
+.mode label,.mode select{margin:0}.mode select{width:auto;font-size:14px;padding:7px 10px;background:#f3f7f5}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 6px}.steps span{font-size:12px;border:1px solid var(--border);border-radius:6px;padding:2px 7px}
+.trace{margin:14px 0 0;font-size:13px;text-align:left;color:var(--muted);line-height:2}
+#result article.negative{border-color:#c8893b}.negative .source{color:#8e4d17}
+</style>
+</head>
+<body>
+<header><nav><svg width="30" height="32" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M3 5 Q10 3 16 8 Q22 3 29 5 V25 Q22 23 16 28 Q10 23 3 25Z M16 8V28 M7 11l5 1 M7 16l5 1 M20 12l5-1 M20 17l5-1"/></svg><strong>掌柜智库</strong><small>真实手册 · 只读查询</small><span id="connection">读取商品目录…</span></nav></header>
+<main>
+<h1>智能手册问答</h1>
+<p class="sub">选择一款商品或对比两款。智能查询会按需补查，核验后显示手册原文和出处。</p>
+<details id="profilePanel">
+<summary><strong>长期记忆</strong><span id="profileSummary">读取中…</span><span class="manage">管理偏好</span></summary>
+<div class="profileInner">
+<p>开启后，手册回答有依据时会自动提取你的明确偏好，保存 30 天，限本机同一浏览器。共用浏览器的人也能看到。</p>
+<p>相关偏好会随问题发给 DeepSeek。提取时会发送你的陈述，最多额外调用一次，按量计费。只保存结构化偏好，请勿填写个人敏感信息。</p>
+<div class="prefActions"><button id="enableProfile" class="accent" disabled>开启记忆</button><button id="reloadProfile">重新读取</button></div>
+<div id="profileTools" hidden>
+<div class="profileCols"><div><h2>已保存的偏好</h2><div id="profileRecords"></div></div>
+<div><label for="aboutMe">介绍你的需求</label>
+<textarea rows="2" maxlength="300" id="aboutMe" placeholder="例如：我是程序员，平时使用 MacBook Pro M3，预算 2000 元以内，我偏好 HDMI。"></textarea>
+<button class="accent" id="learnProfile">提取并保存</button>
+<label for="fieldValue" class="manualField">单项编辑</label>
+<div class="prefEdit"><select aria-label="偏好类型" id="fieldName"></select><input id="fieldValue" maxlength="60"><button id="saveField">保存</button></div>
+</div></div>
+<div class="prefActions"><button id="clearProfile">清空记忆</button><button id="disableProfile">停用并清空</button></div>
+<div id="confirmTools" hidden><span id="confirmNote"></span> <button id="doConfirm">确认</button> <button id="cancelChange">取消</button></div>
+</div>
+<small id="profileNote" role="status"></small>
+</div></details>
+<div class="grid">
+<form id="ask">
+<div class="mode"><label for="mode">查询方式</label><select id="mode"><option value="agent" selected>智能查询 · Agent</option><option value="manual">原文查询 · 基线</option></select></div>
+<div id="runOptions" class="memory" hidden>
+<b>可恢复查询</b>
+<small>本机加密暂存问题、证据及结果 30 分钟。刷新本标签可接续。断线后任务仍可能继续计费，停止请点取消任务。</small>
+<label><input id="pausePlan" type="checkbox"> 规划后暂停，确认再检索</label>
+</div>
+<label for="first">查询商品</label><select id="first" required></select>
+<label for="second">对比商品 <small>可选</small></label><select id="second"><option value="">只查一款</option></select>
+<div class="memory">
+<div class="row"><b>常用商品 · Mem0</b><div class="actions"><button type="button" id="remember" disabled>记住选择</button><button type="button" id="forget" hidden>忘记</button></div></div>
+<small id="saved" role="status">读取本浏览器的偏好…</small>
+<small>仅在主动保存后记住商品 30 天，不保存问答。</small>
+</div>
+<div class="row"><label for="question">想了解什么？</label><small id="count">0 / 300</small></div>
+<textarea id="question" maxlength="300" required rows="3" placeholder="例如，怎样通过 HDMI 连接计算机？"></textarea>
+<div class="samples"><button type="button" data-q="如何使用 HDMI 连接计算机？">HDMI 连接</button><button type="button" data-q="如何调节屏幕亮度？">调节亮度</button><button type="button" data-q="屏幕没有图像时，应该先检查什么？">无图像排查</button></div>
+<label id="skipLine" hidden><input id="skipProfile" type="checkbox"> 本次不读取或写入长期偏好</label>
+<button class="primary" id="submit" type="submit" disabled>查询手册</button>
+<small class="note">问题、商品名及相关原文会发给 DeepSeek。智能查询最多调用 12 次，原文查询最多 2 次，按实际用量计费。请勿输入个人信息或密钥。</small>
+</form>
+<section aria-live="polite"><div class="row"><h2>核验结果</h2><small id="meta"></small></div>
+<div class="memory" id="runPanel" hidden>
+<b id="runMessage"></b><div class="actions">
+<button id="continueRun">继续执行</button><button id="cancelRun">取消任务</button>
+<button id="reconnectRun">重新连接</button><button id="retryEffect">核对偏好更新</button><button id="leaveRun">返回提问</button>
+</div></div>
+<div id="result"><div class="empty"><h3>等待提问</h3><p>在这里查看手册原文和出处。<br>未找到依据时，会单独列出对应商品。</p></div></div></section>
+</div>
+<footer>DeepSeek Flash 规划与核验 · 本地 BGE-M3 与 BGE Reranker · VMware Milvus 混合检索 · Neo4j 图谱与归属核对<br>普通查询不保存整段问答，可恢复任务本机暂存 30 分钟。已开启的长期偏好可在上方管理。原文与片号经过核对，适用条件请结合商品版本确认。</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), a=el('first'),b=el('second'),q=el('question'),result=el('result'),submit=el('submit');
+let catalog=[],busy=false;
+const empty=result.firstElementChild.cloneNode(true);
+function add(parent,tag,value,style=''){const node=document.createElement(tag);node.textContent=value;node.className=style;parent.append(node);return node}
+function clear(){result.replaceChildren(empty.cloneNode(true));el('meta').textContent='';el('count').textContent=q.value.length+' / 300'}
+function options(){
+ const prev=b.value;
+ b.replaceChildren(new Option('只查一款',''));
+ for(const name of catalog)if(name!==a.value)b.add(new Option(name,name));
+ b.value=prev===a.value?'':prev;
+ clear()
+}
+a.onchange=options;b.onchange=clear;q.oninput=clear;el('mode').onchange=clear;
+document.querySelectorAll('[data-q]').forEach(btn=>btn.onclick=()=>{q.value=btn.dataset.q;clear();q.focus()});
+const remember=el('remember'),forget=el('forget'),saved=el('saved');
+let preference=null;
+function readonly(active){
+ for(const node of el('ask').elements)node.disabled=active;
+ remember.disabled=active||!preference;
+ forget.disabled=active||!preference;
+}
+async function memory(change){
+ if(busy)return;
+ busy=true;readonly(true);
+ try{await readSelection(change,true)}finally{busy=false;readonly(false)}
+}
+async function readSelection(change,restore){
+ saved.textContent=change?'正在保存变更…':'正在读取…';
+ try{
+  const opts=change?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:change,version:preference.version})}:{cache:'no-store'};
+  const response=await fetch('/api/manual-devices',opts);
+  if(!response.ok)throw Error(String(response.status));
+  preference=await response.json();
+  const items=preference.items;
+  if(restore&&!change&&items.length){
+   a.value=items[0];options();b.value=items[1]||'';
+  }
+  remember.textContent=items.length?'更新选择':'记住选择';
+  forget.hidden=!items.length;
+  saved.textContent=items.length?'已记住 '+items.join('、')+' · 至 '+new Date(preference.expires*1000).toLocaleDateString('zh-CN'):(change?'已忘记。当前选择仍可查询，下次打开将使用默认商品。':'尚未保存，刷新后使用默认商品。');
+  if(preference.pending)saved.textContent+=' 旧选择已停用，存储清理待重试。';
+ }catch(err){
+  preference=null;forget.hidden=true;
+  saved.textContent=err.message==='409'?'选择已在其他页面变更，请刷新后再操作。':'记忆暂不可用，请刷新重试。仍可查询手册。';
+ }
+}
+remember.onclick=()=>memory([a.value,b.value].filter(Boolean));
+forget.onclick=()=>memory([]);
+async function init(){
+ try{
+  const r=await fetch('/api/products',{cache:'no-store'});if(!r.ok)throw Error();
+  catalog=await r.json();if(!catalog.length)throw Error();
+  for(const name of catalog)a.add(new Option(name,name));
+  if(catalog.includes('华为显示器 B3-241H'))a.value='华为显示器 B3-241H';
+  options();el('connection').textContent=catalog.length+' 款商品可查';await memory();
+ }catch{el('connection').textContent='目录不可用，请刷新重试'}
+}
+async function readAgent(response,notify){
+ const reader=response.body.getReader(),decoder=new TextDecoder('utf-8',{fatal:true});
+ let buffer='',result=null;
+ try{
+  while(true){
+   const {value,done}=await reader.read();
+   buffer+=decoder.decode(value,{stream:!done});
+   const packets=buffer.split('\n\n');buffer=packets.pop();
+   for(const packet of packets){
+    if(packet.startsWith(':'))continue;
+    if(result||!packet.startsWith('data: '))throw Error();
+    const event=JSON.parse(packet.slice(6));
+    if(event.type==='progress')notify(event.stage);
+    else if(event.type==='error')throw Error(String(event.code));
+    else if(event.type==='result'&&event.data)result=event.data;
+    else throw Error();
+   }
+   if(done)break;
+  }
+  if(buffer||!result)throw Error();
+  return result
+ }finally{await reader.cancel().catch(()=>{})}
+}
+function show(data,items,elapsed){
+ result.replaceChildren();
+ el('meta').textContent=(elapsed===null?'任务完成 · ':elapsed+' 秒 · ')+data.sources.length+' 条原文';
+ if(data.path){
+  const labels={fast:'快速查证',agentic:'智能规划',clarify:'需要补充',direct:'直接回复'};
+  add(result,'p',data.summary||data.answer,'summary');
+  if(!data.steps.length){el('meta').textContent=labels[data.path];return}
+  const stages=add(result,'div','','steps');
+  add(stages,'span',labels[data.path]);add(stages,'span','补查 '+data.rounds+' 轮');
+  const tools={embedding:'混合检索',kg:'知识图谱',hyde:'HyDE'};
+  const state={empty:'无结果',error:'失败',skipped:'跳过',timeout:'超时'};
+  for(const step of data.steps){
+   add(stages,'span','第 '+step.round+' 轮 · '+(items.length>1?step.item+' · ':'')+tools[step.tool]+(step.status==='ok'?'':' · '+state[step.status]))
+  }
+  add(result,'small',data.usage.reserved===data.usage.reported?'模型调用 '+data.usage.reported+' 次':'模型用量回报不完整')
+ }
+ for(const item of items){
+  add(result,'h3',item);
+  if(data.missing.includes(item))add(result,'p','未找到足够的手册依据，无法确认。','alert');
+  for(const s of data.sources.filter(x=>x.item===item)){
+   const block=add(result,'article','',s.polarity==='refutes'?'negative':'');
+   if(s.polarity==='refutes')add(block,'b','限制或反证');
+   add(block,'p',(data.claims?'〔'+(data.sources.indexOf(s)+1)+'〕':'')+s.text);
+   add(block,'div',(s.title.replace(/^#+\s*/,'')||'未命名章节')+' · 原片 '+s.chunk_id+(s.channels?' · '+s.channels.map(k=>({embedding:'混合检索',kg:'知识图谱',hyde:'HyDE'})[k]).join(' / '):''),'source')
+  }
+ }
+ add(result,'small','召回 '+data.retrieved+' 片 · 重排后核对通过 '+data.checked+' 片'+(data.usage.total_tokens?' · '+data.usage.total_tokens+' tokens':''))
+}
+el('ask').onsubmit=async e=>{
+ e.preventDefault();if(busy||!q.value.trim())return;
+ if(el('mode').value==='durable')return startRun();
+ busy=true;const start=performance.now(),items=[a.value,b.value].filter(Boolean);
+ readonly(true);
+ result.replaceChildren();el('meta').textContent='';
+ const wait=add(result,'div','','empty');add(wait,'span','','busy');add(wait,'p','正在查询手册并核对出处…');
+ try{
+  const useProfile=activeProfile();
+  const body={items,question:q.value.trim()};
+  if(useProfile)body.version=profileView.version;
+  const agent=el('mode').value==='agent';
+  const url=agent?(useProfile?'/api/profile/agent':'/api/agent'):(useProfile?'/api/profile/ask':'/api/ask');
+  const trail=add(wait,'div','','trace');
+  const response=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!response.ok)throw Error(String(response.status));
+  const data=agent?await readAgent(response,stage=>{
+   add(trail,'div','·  '+stage);el('meta').textContent=stage
+  }):await response.json();
+  show(data,items,((performance.now()-start)/1000).toFixed(1));
+  showProfileResult(data.memory);
+  el('skipProfile').checked=false;
+  if(data.memory?.status==='updated'||data.memory?.status==='unavailable'){
+   try{await profileFetch();profileNote.textContent=''}
+   catch{renderProfile(null);profileNote.textContent='请重新读取长期偏好。'}
+  }
+ }catch(err){
+  el('meta').textContent='';result.replaceChildren();add(result,'p',['409','403'].includes(err.message)?'长期偏好已变化，请在管理偏好中重新读取后再试。':err.message==='429'?'正在处理另一条查询，请稍后再试。':err.message==='400'?'请检查商品、问题长度和敏感内容。':'本次查询未完成，请检查本机服务、模型和虚拟机连接后重试。','alert')
+ }finally{busy=false;readonly(false)}
+};
+const ready=init();
+</script>
+<script>
+const profileBox=el('profilePanel'),stateLine=el('profileSummary'),profileNote=el('profileNote');
+let profileView=null,confirmation='';
+const labels={port:'偏好接口',device:'常用设备',budget:'预算上限',usage:'主要用途',role:'职业',refresh:'偏好刷新率'};
+const examples={port:'HDMI、DP、VGA、USB-C 等，填一项',device:'MacBook Pro M3、Windows 台式机等',budget:'例如 2000 元',usage:'编程、游戏、办公等，最多三项',role:'例如 程序员、设计师、学生',refresh:'例如 144 Hz'};
+const brief=p=>p.enabled?'已开启 · '+p.facts.length+' 条偏好':'未开启';
+const activeProfile=()=>profileView?.enabled&&!profileView.unavailable&&!el('skipProfile').checked;
+for(const [key,name] of Object.entries(labels))el('fieldName').add(new Option(name,key));
+function fieldHint(){el('fieldValue').placeholder=examples[el('fieldName').value]}
+el('fieldName').onchange=()=>{fieldHint();el('fieldValue').value=''};
+fieldHint();
+function confirmReset(){
+ confirmation='';el('confirmTools').hidden=true;
+}
+function renderProfile(p){
+ profileView=p;
+ stateLine.textContent=p?.unavailable?'偏好读取失败':p?brief(p):'暂不可用';
+ el('enableProfile').disabled=!p;
+ el('enableProfile').hidden=!!p?.enabled;
+ el('profileTools').hidden=!p?.enabled;
+ el('skipLine').hidden=!p?.enabled||!!p.unavailable;
+ el('learnProfile').disabled=el('saveField').disabled=!!p?.unavailable;
+ el('profileRecords').replaceChildren();
+ confirmReset();
+ if(!p?.enabled)return;
+ if(p.unavailable){add(el('profileRecords'),'small','偏好暂时无法读取，已切换到普通查询。仍可清空或停用。');return}
+ if(!p.facts.length)add(el('profileRecords'),'small','还没有偏好。可以在下方介绍你的需求，也可以直接提问。');
+ for(const row of p.facts){
+  const line=add(el('profileRecords'),'div','','prefRow');
+  const info=add(line,'div','');
+  add(info,'b',row.label+' · '+row.value);
+  add(info,'small',(row.source==='manual'?'手动编辑':'陈述提取')+' · 至 '+new Date(row.expires*1000).toLocaleDateString('zh-CN'));
+  const tools=add(line,'div','','prefActions');
+  const edit=add(tools,'button','编辑');
+  edit.setAttribute('aria-label','编辑'+row.label);
+  edit.onclick=()=>{el('fieldName').value=row.key;fieldHint();el('fieldValue').value=row.value;el('fieldValue').focus()};
+  const forgetOne=add(tools,'button','忘记');
+  forgetOne.setAttribute('aria-label','忘记'+row.label);
+  forgetOne.onclick=()=>profileAction('forget',{field:row.key});
+ }
+}
+async function profileFetch(action,extra={}){
+ const opts=action?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:profileView.version,action,...extra})}:{cache:'no-store'};
+ const r=await fetch('/api/profile',opts);
+ if(!r.ok)throw Error(String(r.status));
+ const p=await r.json();renderProfile(p);return p
+}
+async function profileAction(action,extra={}){
+ if(busy)return;
+ busy=true;readonly(true);
+ profileNote.textContent=action==='extract'?'正在核对陈述…':'正在读取…';
+ try{
+  const p=await profileFetch(action,extra);
+  let msg={enable:'已开启。可随时清空或停用。',disable:'已停用并清空偏好。',clear:'已清空。后续提问仍可形成新记忆。',forget:'已忘记该偏好。',edit:'已保存当前值。'}[action]||'';
+  if(action==='extract'){
+   msg=p.matched.length?'已核对：'+p.matched.map(k=>labels[k]).join('、'):'没有提取到明确偏好。可改用下方单项编辑。';
+   if(p.matched.length)el('aboutMe').value='';
+  }
+  if(action&&action!=='enable'){
+   el('fieldValue').value='';
+   if(action!=='extract')el('aboutMe').value='';
+   clear();
+  }
+  if(action==='enable'||action==='disable')el('skipProfile').checked=false;
+  profileNote.textContent=msg+(p.pending?' 旧记录已停用，存储清理待重试。':'');
+ }catch(e){
+  if(e.message==='400')profileNote.textContent='请按示例填写支持的偏好，去掉敏感信息。';
+  else{
+   renderProfile(null);
+   profileNote.textContent=e.message==='409'?'其他页面已更新，请重新读取。':'记忆暂不可用，可重新读取或继续普通查询。';
+  }
+ }finally{busy=false;readonly(false);submit.disabled=!catalog.length}
+}
+el('enableProfile').onclick=()=>profileAction('enable');
+el('reloadProfile').onclick=()=>profileAction();
+el('learnProfile').onclick=()=>profileAction('extract',{text:el('aboutMe').value.trim()});
+el('saveField').onclick=()=>profileAction('edit',{field:el('fieldName').value,value:el('fieldValue').value.trim()});
+function confirmChange(action){
+ confirmation=action;
+ el('confirmNote').textContent=action==='disable'?'停用并清空全部长期偏好？':'清空全部长期偏好并保持开启？';
+ el('confirmTools').hidden=false;
+}
+el('clearProfile').onclick=()=>confirmChange('clear');
+el('disableProfile').onclick=()=>confirmChange('disable');
+el('doConfirm').onclick=()=>{if(confirmation)profileAction(confirmation)};
+el('cancelChange').onclick=confirmReset;
+function showProfileResult(info){
+ if(!info)return;
+ const note=document.createElement('div');note.className='memory';
+ const used=Object.entries(info.used).map(([k,v])=>k+' · '+v);
+ add(note,'b',used.length?'本次参考：'+used.join('，'):'本次未引用长期偏好');
+ const message={updated:'本次已记住：'+info.updated.join('、'),unavailable:'记忆暂不可用或未能确认更新，请重新读取。',no_evidence:'资料不完整，本轮未更新记忆。'}[info.status];
+ if(message)add(note,'small',message);
+ if(info.extraction_usage?.total_tokens)add(note,'small','另用 '+info.extraction_usage.total_tokens+' tokens 提取偏好');
+ result.prepend(note);
+}
+const runKey='manual.active.v1',mode=el('mode'),panel=el('runPanel');
+let currentRun=null, watching=false;
+mode.onchange=()=>{el('runOptions').hidden=mode.value!=='durable';clear()};
+async function readRun(response,id,onProgress){
+ const reader=response.body.getReader(),decode=new TextDecoder('utf-8',{fatal:true});
+ let pending='',last=-1,doneView=null;
+ try{
+  while(true){
+   const part=await reader.read();
+   pending+=decode.decode(part.value,{stream:!part.done});
+   const frames=pending.split('\n\n');pending=frames.pop();
+   for(const frame of frames){
+    if(!frame.startsWith('data: ')||doneView)throw Error();
+    const row=JSON.parse(frame.slice(6));
+    if(row.run_id!==id||!Number.isSafeInteger(row.revision)||row.revision<last||
+       (row.status==='completed')!==!!row.data)throw Error();
+    last=row.revision;
+    if(row.status==='running')onProgress(row);
+    else if(['completed','paused','interrupted','failed','cancelled','queued'].includes(row.status))doneView=row;
+    else throw Error()
+   }
+   if(part.done)break
+  }
+  if(pending||!doneView)throw Error();
+  return doneView
+ }finally{await reader.cancel().catch(()=>{})}
+}
+function runPanel(message,buttons){
+ panel.hidden=false;el('runMessage').textContent=message;
+ for(const button of panel.querySelectorAll('button'))button.hidden=!buttons.includes(button.id)
+}
+function detachRun(){
+ sessionStorage.removeItem(runKey);currentRun=null;panel.hidden=true;
+ busy=false;readonly(false);el('skipProfile').checked=false
+}
+async function runRequest(url,options){
+ const response=await fetch(url,options);
+ if(!response.ok)throw Error(String(response.status));
+ return response
+}
+function runError(e){
+ const expired=['403','404'].includes(e.message);
+ runPanel(expired?'任务已过期或授权已失效。':e.message==='429'?'服务正在忙，请稍后重新连接。':
+ e.message==='409'?'任务或偏好版本已变化，请重新连接。':'暂时无法确认进度。重新连接只读取状态，不会重复查询。',
+ expired?['leaveRun']:['reconnectRun','cancelRun','leaveRun'])
+}
+async function trackRun(action=''){
+ if(!currentRun||watching)return;
+ watching=true;busy=true;readonly(true);clear();
+ const id=currentRun.id,base=currentRun.base+'/'+id;
+ result.replaceChildren();runPanel('正在读取任务…',['cancelRun']);
+ try{
+  if(action)await runRequest(base+'/'+action,{method:'POST'});
+  const r=await runRequest(base+'/events');
+  const view=await readRun(r,id,row=>{
+   runPanel(['分析问题与规划','检索手册与重排','分级与补查','复核原文','提交任务'][row.step]+'…',['cancelRun'])
+  });
+  // 刷新时两类偏好读取可能被正在执行的任务占用。工作槽释放后只读重取，不覆盖任务的选品。
+  if(!preference)await readSelection(null,false);
+  if(!profileView||view.data?.memory){
+   try{await profileFetch();profileNote.textContent=''}
+   catch{renderProfile(null);profileNote.textContent='请重新读取长期偏好。'}
+  }
+  if(view.status==='completed'){
+   a.value=view.items[0];options();b.value=view.items[1]||'';
+   show(view.data,view.items,null);showProfileResult(view.data.memory);
+   if(view.effect==='pending'){
+    runPanel('回答已完成，偏好更新尚未确认。',['retryEffect','leaveRun'])
+   }else detachRun()
+  }else if(['paused','queued','interrupted'].includes(view.status)){
+   const label={paused:'规划已保存，继续后将开始取证。',queued:'任务已创建，等待执行。',interrupted:'上次执行中断。继续时将核对断点，无法确认的步骤会安全停止。'};
+   runPanel(label[view.status],['continueRun','cancelRun'])
+  }else{
+   detachRun();add(result,'p',view.status==='cancelled'?'任务已取消。':'执行未完成，已停止。请检查服务或偏好后重新提问。','alert')
+  }
+ }catch(e){runError(e)}finally{watching=false}
+}
+async function startRun(){
+ busy=true;readonly(true);clear();
+ const use=activeProfile(),base=use?'/api/profile/runs':'/api/runs';
+ try{
+  await runRequest(base);
+  const body={items:[a.value,b.value].filter(Boolean),question:q.value.trim()};
+  if(use)body.version=profileView.version;
+  const r=await runRequest(base,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const id=(await r.json()).run_id;
+  sessionStorage.setItem(runKey,JSON.stringify({id,base}));currentRun={id,base};
+  await trackRun(el('pausePlan').checked?'plan':'continue')
+ }catch(e){
+  busy=false;readonly(false);result.replaceChildren();
+  add(result,'p',e.message==='400'?'请检查商品、问题长度和敏感内容。':'任务未启动，请检查恢复服务、容量或偏好版本。','alert')
+ }
+}
+el('continueRun').onclick=()=>trackRun('continue');
+el('reconnectRun').onclick=()=>trackRun();
+el('retryEffect').onclick=()=>trackRun('compensate');
+el('leaveRun').onclick=()=>{detachRun();clear()};
+el('cancelRun').onclick=async()=>{
+ if(!currentRun)return;
+ try{
+  await runRequest(currentRun.base+'/'+currentRun.id+'/cancel',{method:'POST'});
+  if(!watching)await trackRun()
+ }catch(e){if(!watching)runError(e);else el('runMessage').textContent='取消尚未确认，请重新尝试。'}
+};
+ready.then(async()=>{
+ await profileAction();
+ try{
+  const enabled=(await (await runRequest('/api/health')).json()).recovery;
+  const stored=JSON.parse(sessionStorage.getItem(runKey)||'null');
+  if(!enabled)return;
+  mode.add(new Option('可恢复查询 · Agent','durable'));
+  if(!stored||!/^r_[a-f0-9]{32}$/.test(stored.id)||!['/api/runs','/api/profile/runs'].includes(stored.base))return;
+  currentRun=stored;mode.value='durable';mode.onchange();await trackRun()
+ }catch{el('runOptions').hidden=true}
+});
+</script>
+</body>
+</html>

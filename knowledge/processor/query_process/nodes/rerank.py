@@ -1,6 +1,6 @@
 """重排序节点
 
-使用 Reranker 模型对 RRF 融合结果和网络搜索结果进行精排，
+使用 Reranker 模型对 RRF 融合截断后的候选进行精排，
 并通过断崖检测实现动态 TopK 截断。
 """
 
@@ -21,7 +21,20 @@ class RerankNode(BaseNode):
     def process(self, state: QueryGraphState) -> QueryGraphState:
         question = state.get("rewritten_query") or state.get("original_query", "")
 
-        # Step 2-3: 合并本地 RRF 结果 + 网页搜索结果
+        if getattr(self, "retrieval", None) is not None:
+            from ..retrieval.evidence import select
+
+            table = state["task_rankings"]["root"]
+            rows = [dict(doc, _key=rank["key"]) for doc, rank in zip(
+                state["rrf_chunks"], table["fused"], strict=True)]
+            docs, reason = self.rank_task(question, rows)
+            by_key = {doc.pop("_key"): doc for doc in docs}
+            selection = select({"root": list(by_key)}, self.config.rerank_max_top_k)
+            selected = [by_key[key] for key in selection["selected"]]
+            return {"reranked_docs": selected,
+                    "task_rankings": {"root": {**table, **selection, "reason": reason}}}
+
+        # Step 2-3: 投影融合结果
         doc_items = self._merge_docs(state)
 
         # Step 4-5: Reranker 精排
@@ -38,50 +51,29 @@ class RerankNode(BaseNode):
     #                      文档合并                                        #
     # ================================================================== #
 
+    def rank_task(self, question, rows):
+        """候选路径先校验整组分数，任一坏分都按融合原序有界降级。"""
+        import math
+        docs = self._merge_docs({"rrf_chunks": rows})
+        if not docs:
+            return [], ""
+        ranked = self._rerank(question, docs)
+        if len(ranked) != len(docs) or any(
+            row.get("score") is None or not math.isfinite(row["score"]) for row in ranked
+        ):
+            fallback = [{**doc, "score": None} for doc in docs]
+            return self._cliff_cutoff(fallback), "rerank_failed"
+        return self._cliff_cutoff(ranked), ""
+
     def _merge_docs(self, state: QueryGraphState) -> List[Dict[str, Any]]:
-        """合并本地 RRF 结果和网络搜索结果为统一格式。"""
-        doc_items = []
-
-        # 本地 RRF 结果
-        for doc in (state.get("rrf_chunks") or []):
-            if not isinstance(doc, dict) or not doc.get("content"):
-                continue
-            doc_items.append(self._make_doc_item(
-                text=doc["content"],
-                chunk_id=doc.get("chunk_id") or doc.get("id"),
-                title=doc.get("title", ""),
-                source="local",
-            ))
-
-        # 网络搜索结果
-        for doc in (state.get("web_search_docs") or []):
-            text = (doc.get("snippet") or doc.get("content") or "").strip()
-            if not text:
-                continue
-            doc_items.append(self._make_doc_item(
-                text=text,
-                title=doc.get("title", "").strip(),
-                url=doc.get("url", "").strip(),
-                source="web",
-            ))
-
-        self.logger.info(f"合并文档: {len(doc_items)} 篇")
-        return doc_items
-
-    @staticmethod
-    def _make_doc_item(
-        text: str, source: str = "",
-        chunk_id=None, title: str = "", url: str = "",
-    ) -> Dict[str, Any]:
-        return {
-            "text": text, "source": source,
-            "chunk_id": chunk_id, "doc_id": chunk_id,
-            "title": title, "url": url,
-        }
-
-    # ================================================================== #
-    #                      Reranker 排序                                  #
-    # ================================================================== #
+        """只消费通过融合截断的候选，保留来源与各路贡献。"""
+        return [
+            {**doc, "text": doc["content"], "doc_id": doc.get("chunk_id"),
+             "source": doc.get("source", "local"), "title": doc.get("title", ""),
+             "url": doc.get("url", "")}
+            for doc in state.get("rrf_chunks") or []
+            if isinstance(doc, dict) and doc.get("content")
+        ]
 
     def _rerank(
         self, question: str, doc_items: List[Dict[str, Any]],
@@ -107,13 +99,13 @@ class RerankNode(BaseNode):
             # 附加得分并排序
             scored = [
                 {**item, "score": float(s)}
-                for item, s in zip(doc_items, scores)
+                for item, s in zip(doc_items, scores, strict=True)
             ]
             scored.sort(key=lambda x: x["score"], reverse=True)
             return scored
 
-        except Exception as e:
-            self.logger.error(f"重排序失败，降级为原序: {e}")
+        except Exception:
+            self.logger.error("重排序失败，降级为原序")
             return [{**item, "score": None} for item in doc_items]
 
     # ================================================================== #

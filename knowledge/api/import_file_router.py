@@ -50,10 +50,28 @@ async def upload_file_endpoint(
 
 
 @router.get("/status/{task_id}", response_model=TaskStatusResponse)
-async def status_endpoint(
+def status_endpoint(
     task_id: str,
+    request: Request,
     task_service: TaskService = Depends(get_task_service),
 ) -> TaskStatusResponse:
-    task_info = task_service.get_task_info(task_id)
-    return TaskStatusResponse(**task_info)
+    from uuid import UUID
+    from fastapi import HTTPException
+    from knowledge.api.query_access import authorize_task
+    from knowledge.utils.task_utils import get_task_status
 
+    query = task_id.startswith("q_")
+    if query:
+        authorize_task(request, task_id)
+    else:
+        try:
+            is_import = str(UUID(task_id)) == task_id and get_task_status(task_id)
+        except ValueError:
+            is_import = False
+        if not is_import:
+            raise HTTPException(404, "not_found")
+    task_info = task_service.get_task_info(task_id, query=query)
+    if query:
+        # 读取快照期间也可能发生会话撤销或任务回收。
+        authorize_task(request, task_id)
+    return TaskStatusResponse(**task_info)

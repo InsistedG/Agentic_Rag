@@ -1,0 +1,12 @@
+{
+  "stage": "holdout",
+  "model": "deepseek-flash",
+  "start": "2026-12-29T06:04:43.318311+00:00",
+  "cases": "dcd2793f99b41c33cc035a247567fa4043a517828896bd11b1186b58816b3143",
+  "corpus": "84abec3aa1dd02f3af69fcf4dc16179d53507af61f1dad17ec4e2dee6673383d",
+  "ownership": "a170272a3cfdfa4849b4afcbba2cf028e294026f7d982e04ed940e4f7cda1bdf",
+  "end": "2026-12-29T06:09:05.788388+00:00",
+  "complete": true,
+  "positions": 80,
+  "sha256": "eca9bda5839116fdeb679d27a9f747a388c062cbffb68850371e25f869729ec8"
+}

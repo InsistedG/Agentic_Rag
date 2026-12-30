@@ -1,0 +1,44 @@
+{
+  "scores": {
+    "agent": {
+      "H01": {
+        "faithfulness": 1.0
+      },
+      "H03": {
+        "faithfulness": 1.0
+      },
+      "H09": {
+        "faithfulness": 1.0
+      },
+      "H11": {
+        "faithfulness": 1.0
+      }
+    },
+    "compact": {
+      "H01": {
+        "faithfulness": 1.0
+      },
+      "H03": {
+        "faithfulness": 1.0
+      },
+      "H09": {
+        "faithfulness": 1.0
+      },
+      "H11": {
+        "faithfulness": 1.0
+      }
+    }
+  },
+  "issues": [],
+  "billing": {
+    "calls": 16,
+    "input": 10807,
+    "output": 1564,
+    "hit": 7808,
+    "usd": 0.001411674
+  },
+  "ragas": "0.4.3",
+  "start": "2026-12-28T12:54:04.350285+00:00",
+  "end": "2026-12-28T12:54:32.356851+00:00",
+  "model": "deepseek-flash"
+}

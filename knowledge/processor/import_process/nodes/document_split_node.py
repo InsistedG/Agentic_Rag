@@ -14,6 +14,7 @@
 import re
 import os
 import json
+from html.parser import HTMLParser
 from typing import List, Tuple, Optional
 
 from bs4 import BeautifulSoup
@@ -23,6 +24,45 @@ from knowledge.processor.import_process.base import BaseNode, setup_logging
 from knowledge.processor.import_process.state import ImportGraphState
 from knowledge.processor.import_process.config import get_config
 from knowledge.processor.import_process.exceptions import DocumentSplitError
+
+
+class _TableRanges(HTMLParser):
+    """定位闭合的独立表格，嵌套表及表外的 Markdown 不经 HTML 序列化。"""
+
+    def __init__(self, source):
+        super().__init__()
+        self.source = source
+        self.lines = [0, *(m.end() for m in re.finditer("\n", source))]
+        self.depth = 0
+        self.ranges = []
+        # 围栏里的示例不转为商品参数。只遮住定位器输入的行，仍按原文行号切片。
+        lines = source.split("\n")
+        fence = None
+        for i, line in enumerate(lines):
+            if fence:
+                if line.strip() == fence:
+                    fence = None
+                lines[i] = ""
+            elif marker := re.match(r"`{3,}|~{3,}", line.lstrip()):
+                fence = marker.group()
+                lines[i] = ""
+        self.feed("\n".join(lines))
+        self.close()
+
+    def _offset(self):
+        line, column = self.getpos()
+        return self.lines[line - 1] + column
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "table":
+            self.start = self._offset() if self.depth == 0 else None
+            self.depth += 1
+
+    def handle_endtag(self, tag):
+        if tag == "table" and self.depth:
+            self.depth -= 1
+            if self.depth == 0 and self.start is not None:
+                self.ranges.append((self.start, self.source.index(">", self._offset()) + 1))
 
 
 class DocumentSplitNode(BaseNode):
@@ -105,189 +145,129 @@ class DocumentSplitNode(BaseNode):
     # ------------------------------------------------------------------ #
 
     def _normalize_tables(self, content: str) -> str:
-        """
-        将文档中的 HTML <table> 降维转译为自然语言句子，
-        消除 HTML 标签对 RAG embedding 的噪声干扰。
-
-        算法：2D 矩阵投影 → 意图嗅探 → 逐行语义重构。
-        """
-        soup = BeautifulSoup(content, "html.parser")
-        tables = soup.find_all("table")
-        if not tables:
+        """只改写表格范围，表外的比较符、实体、标签与空白保留原样。"""
+        if "<table" not in content.lower():
             return content
-
-        for table in tables:
-            rows = table.find_all("tr")
-            if not rows:
+        pieces = []
+        cursor = 0
+        for start, end in _TableRanges(content).ranges:
+            raw = content[start:end]
+            table = BeautifulSoup(raw, "html.parser").find("table")
+            if table is None:
                 continue
-
-            # —— 第1步：构建 2D 矩阵（rowspan/colspan 全填充） ——
-            grid = self._build_table_grid(rows)
-            if not grid or not grid[0]:
-                continue
-
-            col_count = max(len(r) for r in grid)
-            for r in grid:
-                while len(r) < col_count:
-                    r.append("")
-
-            # —— 第2步：检测表格类型 + 合并多级表头 ——
-            table_type, headers = self._detect_table_type(grid, col_count)
-
-            # —— 第3步：语义重构 ——
-            nl_lines = self._matrix_to_natural_language(
-                grid, col_count, table_type, headers
-            )
-
-            # —— 第4步：替换原始 HTML table ——
-            nl_block = "\n".join(nl_lines)
-            tag = soup.new_string(f"\n{nl_block}\n")
-            table.replace_with(tag)
-
-        return str(soup)
-
-    def _build_table_grid(self, rows) -> List[List[str]]:
-        """
-        构建 2D 矩阵：将每个 cell 的文本填充到它跨的所有 rowspan × colspan 位置。
-        对标 markdown_utils 的 grid 构建方式，简洁且正确处理复杂 rowspan。
-        """
-        grid: List[List[str]] = []
-        for _ in range(len(rows)):
-            grid.append([])
-
-        for row_idx, row in enumerate(rows):
-            col_idx = 0
-            for cell in row.find_all(["td", "th"]):
-                # 跳过已被前面 cell 的 colspan/rowspan 占用的列
-                while col_idx < len(grid[row_idx]) and grid[row_idx][col_idx] != "":
-                    col_idx += 1
-
-                rowspan = int(cell.get("rowspan", 1))
-                colspan = int(cell.get("colspan", 1))
-                text = cell.get_text(separator=" ", strip=True)
-
-                # 将 cell 文本填到它跨的所有行和列中
-                for r in range(row_idx, row_idx + rowspan):
-                    while len(grid) <= r:
-                        grid.append([])
-                    # 补齐当前行到目标列数
-                    while len(grid[r]) < col_idx + colspan:
-                        grid[r].append("")
-                    for c in range(col_idx, col_idx + colspan):
-                        grid[r][c] = text
-
-                col_idx += colspan
-
-        return grid
-
-    def _detect_table_type(
-        self, grid: List[List[str]], col_count: int
-    ) -> Tuple[str, List[str]]:
-        """
-        检测表格类型 + 合并多级表头，返回 (type, headers)。
-        先判断类型（基于原始 grid），再输出合并表头。
-        """
-        if len(grid) < 2 or col_count < 2:
-            return "normal", grid[0] if grid else []
-
-        # —— 类型预判（基于原始 grid） ——
-        # 交叉表：左上角空，首行其余列和首列其余行均有值
-        is_cross = (
-            grid[0][0] == ""
-            and all(grid[0][c] for c in range(1, col_count))
-            and all(grid[r][0] for r in range(1, len(grid)))
-        )
-        # 键值表：两列，左列全非空
-        is_kv = (
-            col_count == 2
-            and all(grid[r][0] for r in range(len(grid)))
-        )
-
-        # —— 多级表头检测 ——
-        header_end = 1
-        has_colspan_artifact = any(
-            grid[0][c] == grid[0][c - 1] for c in range(1, col_count)
-        )
-        if has_colspan_artifact:
-            for r in range(1, min(len(grid), 5)):
-                filled = sum(1 for cell in grid[r] if cell)
-                if filled > col_count * 0.5:
-                    header_end = r + 1
-        # 最多 3 行表头（子表头的子表头的最终极限）；超过的视为数据行
-        header_end = min(header_end, 3)
-
-        # 合并表头行
-        merged_headers: List[str] = []
-        for c in range(col_count):
-            parts: List[str] = []
-            for r in range(header_end):
-                val = grid[r][c]
-                if val and val not in parts:
-                    parts.append(val)
-            # 保持原始空值（交叉表左上角），不替换为 "列N"
-            merged_headers.append("/".join(parts) if parts else "")
-
-        # 用合并表头替换原表头行
-        data_start = header_end
-        data_matrix = [merged_headers] + grid[data_start:] if data_start < len(grid) else [merged_headers]
-        grid.clear()
-        grid.extend(data_matrix)
-
-        if is_cross:
-            return "cross", merged_headers
-        if is_kv:
-            return "kv", merged_headers
-        return "normal", merged_headers
-
-    def _matrix_to_natural_language(
-        self,
-        matrix: List[List[str]],
-        col_count: int,
-        table_type: str,
-        headers: List[str],
-    ) -> List[str]:
-        """
-        逐行转译为自然语言句子。每行自包含完整表头信息，适合 RAG 检索。
-        """
-        lines: List[str] = []
-
-        if table_type == "cross":
-            row_headers = headers[1:]
-            for r in range(1, len(matrix)):
-                row_key = matrix[r][0]
-                if not row_key:
+            lines = self._table_lines(table)
+            if not lines:
+                # 结构不明确时只保留可见文本，不重复展开跨列值或虚构列名。
+                text = table.get_text(" ", strip=True)
+                if not text:
                     continue
-                parts = []
-                for c in range(1, col_count):
-                    val = matrix[r][c]
-                    if not val:
-                        continue
-                    label = row_headers[c - 1] if c - 1 < len(row_headers) else f"列{c + 1}"
-                    parts.append(f"{label}：{val}")
-                if parts:
-                    lines.append(f"【{row_key}】{'；'.join(parts)}。")
+                lines = ["- " + text]
+            elif table.caption:
+                lines.insert(0, table.caption.get_text(" ", strip=True))
+            pieces.extend((content[cursor:start], "\n", "\n".join(lines), "\n"))
+            cursor = end
+        return "".join(pieces) + content[cursor:]
 
-        elif table_type == "kv":
-            for r in range(len(matrix)):
-                key = matrix[r][0]
-                val = matrix[r][1] if col_count > 1 else ""
-                if key:
-                    lines.append(f"- {key}：{val}。")
+    @staticmethod
+    def _build_table_grid(rows) -> List[List[str]]:
+        """按实际格位记录占用。空白单元仍占位，遇到重叠或不合理跨度则回退。"""
+        if not rows or len(rows) > 4096:
+            return []
+        grid = [{} for _ in rows]
+        width = 0
+        for i, cells in enumerate(rows):
+            col = 0
+            for cell in cells:
+                while col in grid[i]:
+                    col += 1
+                spans = [cell.get(key, "1").strip() for key in ("rowspan", "colspan")]
+                if not all(re.fullmatch(r"[0-9]{1,4}", s) for s in spans):
+                    return []
+                height, length = map(int, spans)
+                end = col + length
+                # 先限界再展开，不能由一个异常属性创建任意多的行或列。
+                if (not height or not length or i + height > len(rows)
+                        or end > 256 or end * len(rows) > 65536):
+                    return []
+                text = cell.get_text(separator=" ", strip=True)
+                for r in range(i, i + height):
+                    for c in range(col, end):
+                        if c in grid[r]:
+                            return []
+                        grid[r][c] = text
+                width = max(width, end)
+                col = end
+        if width < 2 or any(len(row) != width for row in grid):
+            return []
+        return [[row[c] for c in range(width)] for row in grid]
 
+    def _table_lines(self, table) -> List[str]:
+        # 表格内游离于单元格之外的限定词也可能影响结论。
+        if any(s.strip() and not s.find_parent(["td", "th", "caption"]) for s in table.strings):
+            return []
+        rows = table.find_all("tr")
+        cells = [row.find_all(["td", "th"], recursive=False) for row in rows]
+        # 游离单元格不在直接行网格内，继续结构化会丢掉它携带的限定或参数。
+        if sum(map(len, cells)) != len(table.find_all(["td", "th"])):
+            return []
+        grid = self._build_table_grid(cells)
+        if not grid:
+            return []
+
+        def sentence(text):
+            return text if text.endswith(("。", "？", "！", ".", "?", "!")) else text + "。"
+
+        # 首行合并格的行跨度可标记多层表头。不能凭重复文字或填充率把产品行并入表头。
+        width = len(grid[0])
+        thead = table.thead
+        if thead:
+            # 明确的表头边界优先，正文里的 th 不能延长表头。
+            depth = len(thead.find_all("tr"))
+            if not depth or any(row.parent is not thead for row in rows[:depth]):
+                return []
         else:
-            # 普通表：每行自包含完整表头
-            for r in range(1, len(matrix)):
-                row_parts = []
-                for c in range(col_count):
-                    val = matrix[r][c]
-                    if not val:
-                        continue
-                    hdr = headers[c] if c < len(headers) and headers[c] else ""
-                    label = hdr if hdr else f"列{c + 1}"
-                    row_parts.append(f"{label}：{val}")
-                if row_parts:
-                    lines.append(f"- {'；'.join(row_parts)}。")
+            depth = 0
+            for values in cells:
+                if not values or any(c.name != "th" for c in values):
+                    break
+                depth += 1
+            if len(cells[0]) < width:
+                depth = max(depth, max(int(c.get("rowspan", 1)) for c in cells[0]))
+        if len(cells[0]) < width and depth < 2:
+            return []
+        if any(i + int(c.get("rowspan", 1)) > max(depth, 1)
+               for i, row in enumerate(cells[:depth or 1]) for c in row):
+            return []
+        if not depth and width == 2 and grid[0][0]:
+            if any(len(row) != 2 or row[1].name != "td" for row in cells):
+                return []
+            return [sentence(f"- {k}：{v}") if k and v else "- " + (k or v)
+                    for k, v in grid if k or v]
 
+        # 普通表和左上角为空的交叉表沿用首行列名。单行、单列和不规则表不推断配对。
+        if not depth and grid[0][0] and len(grid) > 1:
+            # 首列连续出现含字母或汉字的编号，或同列连续出现数量时，首行也可能是数据。
+            first, second = grid[:2]
+            codes = all(any(c.isalpha() for c in key) and any(c.isdecimal() for c in key)
+                        for key in (first[0], second[0]))
+            if codes or any(a.isdecimal() and b.isdecimal() for a, b in zip(first, second)):
+                return []
+        depth = depth or 1
+        if depth == len(grid) or any(int(c.get("colspan", 1)) > 1 for row in cells[depth:] for c in row):
+            return []
+        headers = ["/".join(dict.fromkeys(v for v in group if v)) for group in zip(*grid[:depth])]
+        if not all(headers[1:]) or any(not any(col) for col in zip(*grid[depth:])):
+            return []
+        lines = []
+        cross = not headers[0]
+        for row in grid[depth:]:
+            if cross and not row[0]:
+                return []
+            pairs = [f"{key}：{value}" for key, value in zip(headers, row) if key and value]
+            if not pairs:
+                return []
+            prefix = f"【{row[0]}】" if cross else "- "
+            lines.append(sentence(prefix + "；".join(pairs)))
         return lines
 
     # ------------------------------------------------------------------ #
@@ -390,7 +370,7 @@ class DocumentSplitNode(BaseNode):
         for section in sections:
             split_result.extend(self._split_long_section(section, max_length, overlap))
 
-        # 4b: 合并过短的相邻章节（仅限同一 parent_title 下的子片段）
+        # 4b: 只合并同一父标题下标题相同的相邻短段
         return self._merge_short_sections(split_result, min_length, max_length)
 
     def _split_long_section(
@@ -445,7 +425,9 @@ class DocumentSplitNode(BaseNode):
                     if len(prev_sentences) >= overlap
                     else pieces[i - 1]
                 )
-                overlapped.append(prefix + pieces[i])
+                # 表格行首是异议预检的边界，不能与上个片段的尾句粘连。
+                joiner = "\n" if pieces[i].startswith(("- ", "【")) else ""
+                overlapped.append(prefix + joiner + pieces[i])
             pieces = overlapped
         # 组装切片结果
         sub_sections = []
@@ -464,8 +446,7 @@ class DocumentSplitNode(BaseNode):
         self, sections: List[dict], min_length: int, max_length: int
     ) -> List[dict]:
         """
-        合并过短的相邻子片段（仅限同一 parent_title 下的片段）。
-        空 body section 始终合并。合并后若超过 max_length 则不合并。
+        同一父标题下不同型号可能只有一行参数。空正文也不能跨标题合并。
         """
         if not sections:
             return []
@@ -478,9 +459,12 @@ class DocumentSplitNode(BaseNode):
             cur_body_len = len(cur_body)
             next_body = next_sec.get("body", "")
 
-            same_parent = (
+            same_section = (
                 current.get("parent_title")
                 and current["parent_title"] == next_sec.get("parent_title")
+                and current.get("title", "") == next_sec.get("title", "")
+                # 自动编号生成的标题可能与另一真实型号重名。
+                and "part" not in current and "part" not in next_sec
             )
 
             cur_empty = not cur_body.strip()
@@ -488,18 +472,13 @@ class DocumentSplitNode(BaseNode):
             cur_short = cur_body_len < min_length
             next_short = len(next_body) < min_length
 
-            # 任一为短/空且同宗同源则尝试合并
-            should_merge = (cur_empty or cur_short or next_empty or next_short) and same_parent
+            should_merge = same_section and (cur_empty or cur_short or next_empty or next_short)
 
             if should_merge:
                 merged_len = cur_body_len + len(next_body) + 2
                 if merged_len <= max_length or cur_empty or next_empty:
                     sep = "\n\n" if cur_body and next_body else ""
                     current["body"] = cur_body + sep + next_body
-                    if not current.get("title") or current["title"] == current.get("file_title", ""):
-                        current["title"] = next_sec.get("title", current.get("title", ""))
-                    if "part" in next_sec:
-                        current["part"] = next_sec["part"]
                     continue
 
             merged.append(current)

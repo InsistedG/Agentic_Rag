@@ -1,0 +1,461 @@
+{
+  "methods": {
+    "agent": {
+      "n": 40,
+      "expected": 40,
+      "missing": 0,
+      "incomplete": 36,
+      "correct": 4,
+      "groups": {
+        "dual": 0,
+        "single": 0,
+        "unknown": 0,
+        "clarify": 4
+      },
+      "errors": 36,
+      "tool_errors": 0,
+      "source_errors": 0,
+      "unsupported": 0,
+      "zero_calls": 4,
+      "first": {
+        "n": 40,
+        "p50": 0.057,
+        "p95": 0.089
+      },
+      "terminal": {
+        "n": 40,
+        "p50": 187.135,
+        "p95": 265.176
+      },
+      "success": {
+        "n": 4,
+        "p50": 0.047,
+        "p95": 0.195
+      },
+      "failure": {
+        "n": 36,
+        "p50": 190.116,
+        "p95": 439.754
+      },
+      "calls": 36,
+      "input": null,
+      "output": null,
+      "hit": null,
+      "usd": null,
+      "restriction": 0,
+      "false_blocks": 0,
+      "repeats": {
+        "1": {
+          "n": 20,
+          "expected": 20,
+          "missing": 0,
+          "incomplete": 18,
+          "correct": 2,
+          "groups": {
+            "dual": 0,
+            "single": 0,
+            "unknown": 0,
+            "clarify": 2
+          },
+          "errors": 18,
+          "tool_errors": 0,
+          "source_errors": 0,
+          "unsupported": 0,
+          "zero_calls": 2,
+          "first": {
+            "n": 20,
+            "p50": 0.055,
+            "p95": 0.089
+          },
+          "terminal": {
+            "n": 20,
+            "p50": 184.502,
+            "p95": 439.754
+          },
+          "success": {
+            "n": 2,
+            "p50": 0.097,
+            "p95": 0.195
+          },
+          "failure": {
+            "n": 18,
+            "p50": 190.116,
+            "p95": 14555.818
+          },
+          "calls": 18,
+          "input": null,
+          "output": null,
+          "hit": null,
+          "usd": null,
+          "restriction": 0,
+          "false_blocks": 0
+        },
+        "2": {
+          "n": 20,
+          "expected": 20,
+          "missing": 0,
+          "incomplete": 18,
+          "correct": 2,
+          "groups": {
+            "dual": 0,
+            "single": 0,
+            "unknown": 0,
+            "clarify": 2
+          },
+          "errors": 18,
+          "tool_errors": 0,
+          "source_errors": 0,
+          "unsupported": 0,
+          "zero_calls": 2,
+          "first": {
+            "n": 20,
+            "p50": 0.063,
+            "p95": 0.085
+          },
+          "terminal": {
+            "n": 20,
+            "p50": 187.135,
+            "p95": 251.861
+          },
+          "success": {
+            "n": 2,
+            "p50": 0.044,
+            "p95": 0.047
+          },
+          "failure": {
+            "n": 18,
+            "p50": 188.885,
+            "p95": 265.176
+          },
+          "calls": 18,
+          "input": null,
+          "output": null,
+          "hit": null,
+          "usd": null,
+          "restriction": 0,
+          "false_blocks": 0
+        }
+      }
+    },
+    "candidate": {
+      "n": 40,
+      "expected": 40,
+      "missing": 0,
+      "incomplete": 36,
+      "correct": 4,
+      "groups": {
+        "dual": 0,
+        "single": 0,
+        "unknown": 0,
+        "clarify": 4
+      },
+      "errors": 36,
+      "tool_errors": 0,
+      "source_errors": 0,
+      "unsupported": 0,
+      "zero_calls": 4,
+      "first": {
+        "n": 40,
+        "p50": 0.059,
+        "p95": 0.093
+      },
+      "terminal": {
+        "n": 40,
+        "p50": 183.153,
+        "p95": 324.065
+      },
+      "success": {
+        "n": 4,
+        "p50": 0.104,
+        "p95": 0.159
+      },
+      "failure": {
+        "n": 36,
+        "p50": 190.138,
+        "p95": 14250.298
+      },
+      "calls": 36,
+      "input": null,
+      "output": null,
+      "hit": null,
+      "usd": null,
+      "restriction": 0,
+      "false_blocks": 0,
+      "repeats": {
+        "1": {
+          "n": 20,
+          "expected": 20,
+          "missing": 0,
+          "incomplete": 18,
+          "correct": 2,
+          "groups": {
+            "dual": 0,
+            "single": 0,
+            "unknown": 0,
+            "clarify": 2
+          },
+          "errors": 18,
+          "tool_errors": 0,
+          "source_errors": 0,
+          "unsupported": 0,
+          "zero_calls": 2,
+          "first": {
+            "n": 20,
+            "p50": 0.059,
+            "p95": 0.078
+          },
+          "terminal": {
+            "n": 20,
+            "p50": 181.947,
+            "p95": 14250.298
+          },
+          "success": {
+            "n": 2,
+            "p50": 0.112,
+            "p95": 0.159
+          },
+          "failure": {
+            "n": 18,
+            "p50": 183.153,
+            "p95": 14256.558
+          },
+          "calls": 18,
+          "input": null,
+          "output": null,
+          "hit": null,
+          "usd": null,
+          "restriction": 0,
+          "false_blocks": 0
+        },
+        "2": {
+          "n": 20,
+          "expected": 20,
+          "missing": 0,
+          "incomplete": 18,
+          "correct": 2,
+          "groups": {
+            "dual": 0,
+            "single": 0,
+            "unknown": 0,
+            "clarify": 2
+          },
+          "errors": 18,
+          "tool_errors": 0,
+          "source_errors": 0,
+          "unsupported": 0,
+          "zero_calls": 2,
+          "first": {
+            "n": 20,
+            "p50": 0.059,
+            "p95": 0.093
+          },
+          "terminal": {
+            "n": 20,
+            "p50": 190.138,
+            "p95": 258.171
+          },
+          "success": {
+            "n": 2,
+            "p50": 0.051,
+            "p95": 0.104
+          },
+          "failure": {
+            "n": 18,
+            "p50": 192.312,
+            "p95": 268.075
+          },
+          "calls": 18,
+          "input": null,
+          "output": null,
+          "hit": null,
+          "usd": null,
+          "restriction": 0,
+          "false_blocks": 0
+        }
+      }
+    },
+    "semantic": {
+      "n": 40,
+      "expected": 40,
+      "missing": 0,
+      "incomplete": 36,
+      "correct": 4,
+      "groups": {
+        "dual": 0,
+        "single": 0,
+        "unknown": 0,
+        "clarify": 4
+      },
+      "errors": 36,
+      "tool_errors": 0,
+      "source_errors": 0,
+      "unsupported": 0,
+      "zero_calls": 4,
+      "first": {
+        "n": 40,
+        "p50": 0.059,
+        "p95": 0.092
+      },
+      "terminal": {
+        "n": 40,
+        "p50": 193.848,
+        "p95": 5085.271
+      },
+      "success": {
+        "n": 4,
+        "p50": 0.106,
+        "p95": 0.154
+      },
+      "failure": {
+        "n": 36,
+        "p50": 194.391,
+        "p95": 14229.428
+      },
+      "calls": 36,
+      "input": null,
+      "output": null,
+      "hit": null,
+      "usd": null,
+      "restriction": 0,
+      "false_blocks": 0,
+      "repeats": {
+        "1": {
+          "n": 20,
+          "expected": 20,
+          "missing": 0,
+          "incomplete": 18,
+          "correct": 2,
+          "groups": {
+            "dual": 0,
+            "single": 0,
+            "unknown": 0,
+            "clarify": 2
+          },
+          "errors": 18,
+          "tool_errors": 0,
+          "source_errors": 0,
+          "unsupported": 0,
+          "zero_calls": 2,
+          "first": {
+            "n": 20,
+            "p50": 0.058,
+            "p95": 0.091
+          },
+          "terminal": {
+            "n": 20,
+            "p50": 191.815,
+            "p95": 14229.428
+          },
+          "success": {
+            "n": 2,
+            "p50": 0.106,
+            "p95": 0.118
+          },
+          "failure": {
+            "n": 18,
+            "p50": 194.034,
+            "p95": 14434.176
+          },
+          "calls": 18,
+          "input": null,
+          "output": null,
+          "hit": null,
+          "usd": null,
+          "restriction": 0,
+          "false_blocks": 0
+        },
+        "2": {
+          "n": 20,
+          "expected": 20,
+          "missing": 0,
+          "incomplete": 18,
+          "correct": 2,
+          "groups": {
+            "dual": 0,
+            "single": 0,
+            "unknown": 0,
+            "clarify": 2
+          },
+          "errors": 18,
+          "tool_errors": 0,
+          "source_errors": 0,
+          "unsupported": 0,
+          "zero_calls": 2,
+          "first": {
+            "n": 20,
+            "p50": 0.065,
+            "p95": 0.092
+          },
+          "terminal": {
+            "n": 20,
+            "p50": 193.848,
+            "p95": 277.218
+          },
+          "success": {
+            "n": 2,
+            "p50": 0.046,
+            "p95": 0.154
+          },
+          "failure": {
+            "n": 18,
+            "p50": 194.391,
+            "p95": 5085.271
+          },
+          "calls": 18,
+          "input": null,
+          "output": null,
+          "hit": null,
+          "usd": null,
+          "restriction": 0,
+          "false_blocks": 0
+        }
+      }
+    }
+  },
+  "paired": {
+    "agent": {
+      "lost": [],
+      "gained": []
+    },
+    "candidate": {
+      "lost": [],
+      "gained": []
+    }
+  },
+  "semantic": {
+    "calibrated": true,
+    "methods": {
+      "agent": {
+        "expected": 16,
+        "valid": 0,
+        "empty": 0,
+        "supported": 0
+      },
+      "candidate": {
+        "expected": 16,
+        "valid": 0,
+        "empty": 0,
+        "supported": 0
+      },
+      "semantic": {
+        "expected": 16,
+        "valid": 0,
+        "empty": 0,
+        "supported": 0
+      }
+    }
+  },
+  "blockers": [
+    "incomplete_or_error",
+    "quality",
+    "direction",
+    "coverage",
+    "calls",
+    "input",
+    "cost",
+    "p95",
+    "judge_incomplete"
+  ],
+  "recommend": false,
+  "release": false
+}

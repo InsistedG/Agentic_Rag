@@ -1,0 +1,167 @@
+{
+  "ragas": "0.4.3",
+  "calibrated": true,
+  "anchors": {
+    "H01": {
+      "length": 101,
+      "digest": "befd05537465296b04d007a52008fdab91d3bcd0e45dfba98997846a127db72a"
+    },
+    "H03": {
+      "length": 54,
+      "digest": "b206d2753544a16f9bad6ab11d2f178e57adf91368d68b2293ddf52bb6f15941"
+    },
+    "H09": {
+      "length": 0,
+      "digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "H11": {
+      "length": 50,
+      "digest": "bea0a3429c9146d967ff02463a7048ce6363b530704e695e60627c050238afd8"
+    }
+  },
+  "controls": {
+    "expected": 18,
+    "valid": 18,
+    "correct": 18,
+    "rows": [
+      {
+        "id": "H01",
+        "kind": "correct",
+        "expected": 1,
+        "verdict": 1,
+        "issue": null
+      },
+      {
+        "id": "H01",
+        "kind": "wrong_fact",
+        "expected": 0,
+        "verdict": 0,
+        "issue": null
+      },
+      {
+        "id": "H01",
+        "kind": "wrong_item",
+        "expected": 0,
+        "verdict": 0,
+        "issue": null
+      },
+      {
+        "id": "H03",
+        "kind": "correct",
+        "expected": 1,
+        "verdict": 1,
+        "issue": null
+      },
+      {
+        "id": "H03",
+        "kind": "wrong_fact",
+        "expected": 0,
+        "verdict": 0,
+        "issue": null
+      },
+      {
+        "id": "H03",
+        "kind": "wrong_item",
+        "expected": 0,
+        "verdict": 0,
+        "issue": null
+      },
+      {
+        "id": "H09",
+        "kind": "correct",
+        "expected": 1,
+        "verdict": 1,
+        "issue": null
+      },
+      {
+        "id": "H09",
+        "kind": "wrong_fact",
+        "expected": 0,
+        "verdict": 0,
+        "issue": null
+      },
+      {
+        "id": "H09",
+        "kind": "wrong_item",
+        "expected": 0,
+        "verdict": 0,
+        "issue": null
+      },
+      {
+        "id": "H11",
+        "kind": "correct",
+        "expected": 1,
+        "verdict": 1,
+        "issue": null
+      },
+      {
+        "id": "H11",
+        "kind": "wrong_fact",
+        "expected": 0,
+        "verdict": 0,
+        "issue": null
+      },
+      {
+        "id": "H11",
+        "kind": "wrong_item",
+        "expected": 0,
+        "verdict": 0,
+        "issue": null
+      },
+      {
+        "id": "C01",
+        "kind": "correct",
+        "expected": 1,
+        "verdict": 1,
+        "issue": null
+      },
+      {
+        "id": "C01",
+        "kind": "wrong_fact",
+        "expected": 0,
+        "verdict": 0,
+        "issue": null
+      },
+      {
+        "id": "C01",
+        "kind": "wrong_condition",
+        "expected": 0,
+        "verdict": 0,
+        "issue": null
+      },
+      {
+        "id": "C02",
+        "kind": "correct",
+        "expected": 1,
+        "verdict": 1,
+        "issue": null
+      },
+      {
+        "id": "C02",
+        "kind": "wrong_fact",
+        "expected": 0,
+        "verdict": 0,
+        "issue": null
+      },
+      {
+        "id": "C02",
+        "kind": "wrong_condition",
+        "expected": 0,
+        "verdict": 0,
+        "issue": null
+      }
+    ]
+  },
+  "billing": {
+    "calls": 18,
+    "input": 16426,
+    "output": 1179,
+    "hit": 12416,
+    "usd": 0.001346148
+  },
+  "start": "2026-12-29T06:51:44.030697+00:00",
+  "end": "2026-12-29T06:52:07.252575+00:00",
+  "model": "deepseek-flash",
+  "corpus": "de17377badc7f96a1519be1a0a5d92af14682591aadc12758688b4b8ea441934",
+  "ownership": "b327e073bf5ec212bade5818f9c09ae2ce13caa4b3a394c0853919b2e3e769e8"
+}

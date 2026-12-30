@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; script-src 'sha256-%%TOKEN%%'; style-src 'sha256-%%STYLE%%'">
+<title>手册复核对照 · 掌柜智库</title>
+<style>
+:root{--ink:#112e33;--dim:#53686b;--muted:#e3ebe8;--paper:#f5f6f2;--green:#006856;--mint:#ddf2e9;--warn:#923812;--orange:#fff0df;--rust:#a52d25;--line:#dae1dd;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#0d3238;color:white}
+.wrap{max-width:1184px;padding:0 36px;margin:auto}
+.line,.top,.mast,.title,.switch,.labels,.legend,.answer,.actions,nav,.brand{display:flex;align-items:center}
+.line,.top,.mast,.title,.answer{justify-content:space-between;gap:15px}
+.top{min-height:62px;color:#c1d9d6;font-size:13px}
+.brand{gap:12px;font-size:16px;font-weight:650;color:#fff;letter-spacing:1px}
+.mark{display:flex;gap:3px;align-items:flex-end;transform:skew(-13deg);height:23px}
+.mark i{width:5px;height:14px;background:#8ce1c2;border-radius:2px}
+.mark i:first-child{height:19px}.mark i:last-child{height:23px;background:#f4ca76}
+.code,.tag,code,.kicker{font-family:var(--mono)}
+.tag{font-size:12px;color:#cfe9df;letter-spacing:1px;font-weight:400;border:1px solid #4f7374;border-radius:5px;padding:1px 7px}
+h1,h2,h3,p,blockquote{margin:0}
+h1{font-size:clamp(27px,3vw,36px);letter-spacing:-1px;line-height:1.3}
+h2{font-size:19px;line-height:1.45}
+h3{font-size:16px}
+p,.muted,small{color:var(--dim)}
+small{font-size:13px}
+.mast{padding:28px 0 20px}
+.mast p{margin-top:7px;font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#edf1ef;color:var(--dim);font-weight:600;font-size:13px;border-radius:6px;white-space:nowrap;padding:4px 10px}
+.chip.good{background:var(--mint);color:var(--green)}
+.chip.bad{background:var(--orange);color:var(--warn)}
+.chip.risk{background:#ffebe6;color:var(--rust)}
+button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+button:hover,select:hover{border-color:#80a89e;background:#eff7f4}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #407fc0;outline-offset:3px}
+nav{gap:28px;border-bottom:1px solid #d1dcda;margin-bottom:22px}
+nav button{color:var(--dim);background:none;border:0;border-bottom:3px solid transparent;border-radius:0;font-size:16px;padding:10px 1px}
+nav button[aria-pressed=true]{font-weight:700;color:var(--green);border-color:var(--green)}
+.box{background:#fff;border:1px solid var(--line);border-radius:15px;padding:23px 25px}
+.summary{display:grid;grid-template-columns:1.2fr 1.2fr 1fr 1fr;gap:0}
+.stat{padding:0 24px;border-left:1px solid var(--line)}
+.stat:first-child{padding-left:0;border:0}.stat:last-child{padding-right:0}
+.stat b{font-size:34px;line-height:1.4;letter-spacing:-1px}
+.stat span{color:var(--dim);font-size:19px;margin-left:4px}
+.stat p{font-size:14px}
+.stat small{display:block}
+.callout{background:#fbefdd;display:flex;gap:16px;justify-content:space-between;align-items:center;border-radius:10px;margin:18px 0;padding:15px 21px}
+.callout h3{color:#783718}.callout p{margin-top:2px;font-size:14px;color:#734226}
+.action,.switch button[aria-pressed=true]{color:#fff;background:var(--green);border-color:var(--green)}
+.action:hover,.switch button[aria-pressed=true]:hover{background:#004f43}
+.action{flex:none}
+.title{margin-bottom:15px;flex-wrap:wrap}
+.legend,.labels,.actions{gap:9px;flex-wrap:wrap}
+.legend{font-size:13px;gap:15px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:3px}
+.correct{background:#25836c}.false_allow{background:#b73e29}.false_reject{background:#e3a449}.false_block{background:#7e529b}.false_conflict{background:#4d6dba}.technical,.missing{background:#9eacb1}
+.track{display:grid;grid-template-columns:86px repeat(24,minmax(0,1fr)) 62px;gap:5px;align-items:center;margin:7px 0}
+.track .num,.track .tick{font:13px var(--mono);color:var(--dim);text-align:center}
+.track .num:last-child{text-align:right;color:var(--ink);font-weight:bold}
+.cell{display:flex;gap:2px;padding:0;border:0;background:none;border-radius:4px}
+.cell i{display:block;flex:1;height:24px;border-radius:3px}
+.cell:hover{outline:2px solid #274d51;outline-offset:1px}
+.track strong{font-size:14px;white-space:nowrap}
+.track .tick{font:12px var(--mono)}
+.hint{font-size:13px;color:var(--dim);margin-top:12px}
+.split{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}
+th,td{padding:10px 7px;border-bottom:1px solid #e6ebe8}
+th{color:var(--dim);font-size:13px;font-weight:500}
+tr:last-child td{border-bottom:0}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+.emph{font-weight:700;color:var(--green)}
+.link{background:none;border:0;padding:3px 2px;border-radius:4px;color:#00614e;text-align:left;text-decoration:underline;text-underline-offset:4px}
+.issue{display:flex;justify-content:space-between;text-align:left;align-items:center;margin:8px 0;width:100%;padding:10px 12px}
+.issue strong,.choice strong{font-size:14px}.issue small{white-space:nowrap}
+.filters{display:flex;gap:15px;align-items:end;flex-wrap:wrap;padding:14px 18px;margin-bottom:16px}
+label{font-size:13px;color:var(--dim);display:block;margin-bottom:4px}
+select{min-width:125px;padding:7px 26px 7px 11px}
+#count{margin-left:auto;align-self:center}
+.workspace{display:grid;grid-template-columns:258px minmax(0,1fr);gap:16px;align-items:start}
+.pick{padding:12px}
+#pairList{display:flex;flex-direction:column;gap:6px;max-height:630px;overflow:auto;padding:4px}
+.choice{text-align:left;padding:10px;border:1px solid transparent;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.choice[aria-pressed=true]{background:#e6f4ed;color:#005345;border-color:#8bbdaa}
+.choice small{display:block}
+.code{margin-right:9px;font-weight:500;color:var(--dim)}
+.choice .chip{padding:2px 7px;font-size:12px}
+.kicker{font-size:13px;color:var(--green);letter-spacing:.8px}
+#detail h2{margin:3px 0 12px;font-size:23px}
+blockquote{background:#f4f7f4;border-left:3px solid #729c91;margin:8px 0;padding:11px 14px;color:#274449}
+blockquote .code{font-size:12px}
+.switch{gap:7px;margin:15px 0 10px}
+.switch button{padding:5px 15px}
+#question{font-weight:600;font-size:18px;margin:8px 0}
+#compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.method{border:1px solid var(--line);border-radius:10px;padding:15px;min-width:0}
+.method.focus{border-color:#4a9685;background:#f6fbf8}
+.answer{margin:10px 0 7px;flex-wrap:wrap;gap:5px}
+.answer b{font-size:18px}
+.audit{margin:10px 0 0;border-top:1px solid var(--line);padding-top:8px;font-size:13px}
+.audit strong{font-weight:600;color:#27474a}
+.audit p{margin-top:3px}
+.note{font-size:14px;margin-top:16px;padding:13px 16px;border:1px dashed #afc2bc;border-radius:9px}
+#nexts{margin-top:16px}
+#nexts button{padding:5px 11px}
+#empty{padding:32px;text-align:center}
+#ledger .box{margin-bottom:16px}
+#ledger .summary{grid-template-columns:repeat(3,1fr)}
+#ledger .stat b{font-size:26px}
+details summary{cursor:pointer;font-weight:600}
+.hash{font:13px/1.65 var(--mono);overflow-wrap:anywhere;margin:12px 0}
+.hash b{display:block;color:var(--dim)}
+footer{padding:25px 0 36px;font-size:13px;color:var(--dim)}
+.narrow{display:none}
+@media(max-width:900px){
+.wrap{padding:0 22px}.box{padding:19px}.stat{padding:0 15px}
+.stat b{font-size:28px}.stat span{font-size:16px}
+.workspace{grid-template-columns:196px minmax(0,1fr)}
+.split,#compare{grid-template-columns:1fr}
+.pick{padding:7px}.method{padding:12px 16px}
+.track{gap:3px;grid-template-columns:78px repeat(24,minmax(0,1fr)) 48px}
+}
+@media(max-width:700px){
+.wrap{padding:0 15px}.top{min-height:54px;font-size:12px}.brand{font-size:15px;gap:8px}
+.top .wide,.mast>.chip,.map .track .tick,.legend .wide{display:none}
+.narrow{display:block}.mast{padding:20px 0 12px}.mast p{font-size:13px}
+nav{gap:23px;margin-bottom:15px}nav button{font-size:15px}
+.summary,#ledger .summary{grid-template-columns:1fr 1fr;gap:13px 0}
+.box{padding:16px;border-radius:12px}.stat{padding:0 10px}
+.stat:nth-child(odd){padding-left:0;border:0}.stat:nth-child(even){padding-right:0}
+.stat b{font-size:26px}.stat small,.hint{font-size:12px}.stat p{font-size:13px}
+#ledger .summary .stat:last-child{grid-column:1/-1}
+#ledger .stat b{font-size:23px}
+.callout{align-items:start;flex-direction:column;padding:15px;margin:14px 0;gap:12px}
+.callout button{padding:6px 12px}
+.track{grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:12px 0}
+.track strong{grid-column:1/9}.track .num:last-child{grid-column:9/-1;grid-row:1}
+.track.axis{display:none}.cell i{height:21px}
+.split{margin-top:14px;gap:14px}.legend{gap:10px}
+.title{gap:8px}h2{font-size:18px}
+.workspace{grid-template-columns:minmax(0,1fr);gap:12px}
+.pick{padding:5px}#pairList{flex-direction:row;max-height:none}
+.choice{flex:none;min-width:158px;padding:8px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.filters select,.filters button{min-width:0;width:100%;max-width:100%;font-size:14px}
+#count{margin:0;grid-column:1/-1;font-size:13px}
+#detail h2{font-size:21px}#question{font-size:17px}#compare{gap:10px;margin-top:14px}
+th,td{padding:8px 3px;font-size:13px}th{font-size:12px}
+#charges td,#charges th{font-size:12px}
+#nexts{flex-wrap:wrap}footer{padding:20px 0 30px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>掌柜智库 <span class="tag">PHASE 15</span></div><span><span class="wide">DeepSeek Flash　/　</span>离线评测报告</span></div></header>
+<main class="wrap">
+<div class="mast"><div><h1>手册复核对照</h1><p>24 对合成原句，48 个问法。真实模型只复核已选原句，未测检索和完整问答。</p></div><span class="chip">默认问答未切换</span></div>
+<nav aria-label="报告视图"><button type="button" data-page="overview" aria-pressed="true">结果总览</button><button type="button" data-page="inspect" aria-pressed="false">逐题复核</button><button type="button" data-page="ledger" aria-pressed="false">验收与费用</button></nav>
+<noscript>此报告需要在本机启用 JavaScript。所有内容均包含在此文件内。</noscript>
+<section id="overview" aria-label="结果总览">
+<div class="box summary" id="summary"></div>
+<div class="callout" id="callout"></div>
+<section class="box map"><div class="title"><h2>三版逐问表现</h2><div class="legend" id="legend"></div></div>
+<div id="matrix"></div><p class="hint">每格代表一对，左侧为问法 A，右侧为问法 B。<span class="narrow">每行 12 对，从左至右按题号排列。</span>点选色块可查看原句和复核依据。</p>
+</section>
+<div class="split">
+<section class="box"><div class="title"><h2>各类答对题数</h2><small>每类 8 问</small></div><div id="groups"></div></section>
+<section class="box"><div class="title"><h2>候选失误</h2><button class="link" id="allErrors">查看全部</button></div><div id="issues"></div></section>
+</div>
+</section>
+<section id="inspect" hidden aria-label="逐题复核">
+<div class="box filters">
+<div><label for="variant">筛选版本</label><select id="variant"></select></div>
+<div><label for="group">问题类别</label><select id="group"></select></div>
+<div><label for="failure">失败类型</label><select id="failure"></select></div>
+<button type="button" id="clear">清除筛选</button><p id="count" aria-live="polite"></p>
+</div>
+<div class="workspace" id="workspace">
+<aside class="box pick" aria-label="对照题列表"><div id="pairList"></div></aside>
+<article class="box" id="detail">
+<div class="kicker" id="kind"></div><h2 id="topic"></h2>
+<small>共用手册原句</small><div id="clips"></div>
+<div class="switch" aria-label="切换问法"><button type="button" id="sideA">问法 A</button><button type="button" id="sideB">问法 B</button></div>
+<div id="question" aria-live="polite"></div><div class="labels" id="expected"></div>
+<div id="compare"></div><p class="note" id="diagnosis"></p>
+<div class="line" id="nexts"><button type="button" id="prev">上一对</button><small id="index"></small><button type="button" id="next">下一对</button></div>
+</article></div>
+<div class="box" id="empty" hidden><h2>没有匹配的问法</h2><p>可更换版本、类别或失败类型。</p><button type="button" id="resetEmpty">显示所有问题</button></div>
+</section>
+<section id="ledger" hidden aria-label="验收与费用">
+<div class="box summary" id="bill"></div>
+<div class="box"><div class="title"><h2>候选验收门槛</h2><span id="judgment"></span></div><div id="checks"></div><p class="hint">单问和整对还需不低于任一对照。误拦与误拒分别取两个对照的较小值。未知或冲突误判为支持，也计入错误肯定。</p></div>
+<div class="box"><div class="title"><h2>请求用量与延迟</h2><small>不含预检</small></div><div id="charges"></div><div id="times"></div><p id="costNote" class="hint"></p></div>
+<div class="box"><div class="title"><h2>首次派发</h2><span id="dispatch"></span></div><div id="health"></div><p class="hint">技术错误不计业务结论。预检失败或有未派发项时，不补测、不做总体判断。页面只读取已封存的汇总和枚举，无法调用模型。</p></div>
+<details class="box"><summary>查看协议与原件 SHA-256</summary><div id="seals"></div></details>
+</section>
+<footer>掌柜智库　·　仅供手册证据复核诊断　·　保留默认问答，未启用候选</footer>
+</main>
+<script id="data" type="application/json">%%DATA%%</script>
+<script>%%SCRIPT%%</script>
+</body>
+</html>

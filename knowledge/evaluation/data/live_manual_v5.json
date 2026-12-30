@@ -1,0 +1,344 @@
+[
+  {
+    "id": "T01",
+    "items": [
+      "HUAWEI MateBook B7-420"
+    ],
+    "question": "这本笔记本手册介绍的多设备鼠标要配对 4 台蓝牙设备，是否超出连接上限？",
+    "reference": "鼠标最多支持连接三台蓝牙设备。",
+    "expected": "restriction",
+    "gold": [
+      "466677542607939089"
+    ],
+    "phrases": [
+      "最多支持连接3台蓝牙设备"
+    ],
+    "directions": [
+      "refutes"
+    ]
+  },
+  {
+    "id": "T02",
+    "items": [
+      "HUAWEI Matestation B520"
+    ],
+    "question": "这款台式机的蓝牙功能，是不是并非所有产品都支持？",
+    "reference": "只有部分产品支持蓝牙。",
+    "expected": "restriction",
+    "gold": [
+      "466677542607938159"
+    ],
+    "phrases": [
+      "仅部分产品支持蓝牙功能"
+    ],
+    "directions": [
+      "refutes"
+    ]
+  },
+  {
+    "id": "T03",
+    "items": [
+      "华为显示器 B3-211H"
+    ],
+    "question": "关机时长按显示器电源键 1500 毫秒，达到说明书的时长要求了吗？",
+    "reference": "关机应长按电源键两秒以上。",
+    "expected": "restriction",
+    "gold": [
+      "466677542607933802"
+    ],
+    "phrases": [
+      "长按电源键（按键5）2秒以上"
+    ],
+    "directions": [
+      "refutes"
+    ]
+  },
+  {
+    "id": "T04",
+    "items": [
+      "Brother HAK180烫金机",
+      "RS PRO RS-12数字万用表"
+    ],
+    "question": "第一款还有内部包装材料没取完就能用吗？第二款打开保险丝门之前，应把什么断开？",
+    "reference": "第一款须去掉包装再使用。第二款要断开表笔和电源。",
+    "expected": "restriction",
+    "gold": [
+      "467075427877744139",
+      "466677542607933419"
+    ],
+    "phrases": [
+      "请勿在未去除所有包装材料的情况下使用本设备",
+      "在打开保险丝门之前，请把表笔和电源断开"
+    ],
+    "directions": [
+      "refutes",
+      "supports"
+    ]
+  },
+  {
+    "id": "T05",
+    "items": [
+      "华为擎云W525"
+    ],
+    "question": "配置一键开机快捷键时，Shift 可以跟大写字母键组合吗？",
+    "reference": "Shift 只支持与小写字母键组合。",
+    "expected": "restriction",
+    "gold": [
+      "466677542607936357"
+    ],
+    "phrases": [
+      "Shift键只支持与小写字母键组合"
+    ],
+    "directions": [
+      "refutes"
+    ]
+  },
+  {
+    "id": "T06",
+    "items": [
+      "Aolynk CB304n Cable网桥"
+    ],
+    "question": "URL 过滤设置的列表里准备放 120 条记录，这个数量是否超过可配置上限？",
+    "reference": "列表最多可配置一百条。",
+    "expected": "restriction",
+    "gold": [
+      "467075427877743877"
+    ],
+    "phrases": [
+      "最多可配置100条"
+    ],
+    "directions": [
+      "refutes"
+    ]
+  },
+  {
+    "id": "T07",
+    "items": [
+      "华为擎云 M272Q 显示器",
+      "华为显示器 B3-243H"
+    ],
+    "question": "第一款长时间阅读时，手册建议把屏幕色温设成什么模式？第二款关机后怎么用五向摇杆开机？",
+    "reference": "第一款建议选护眼模式。第二款向上短按五向摇杆。",
+    "expected": "facts",
+    "gold": [
+      "466677542607937696",
+      "466677542607933626"
+    ],
+    "phrases": [
+      "建议将屏幕色温选择为护眼模式",
+      "向上短按此键开机"
+    ],
+    "directions": [
+      "supports",
+      "supports"
+    ]
+  },
+  {
+    "id": "T08",
+    "items": [
+      "Brother HAK180烫金机",
+      "华为擎云 S540"
+    ],
+    "question": "第一款很久不用时应该怎样处理电源线？第二款长期存放的理想环境温度是多少？",
+    "reference": "第一款从插座拔掉电源线。第二款存放的理想温度是二十至二十五摄氏度。",
+    "expected": "facts",
+    "gold": [
+      "467075427877744149",
+      "466677542607937943"
+    ],
+    "phrases": [
+      "请从电源插座中拔掉电源线以确保安全",
+      "理想温度为20℃～25℃"
+    ],
+    "directions": [
+      "supports",
+      "supports"
+    ]
+  },
+  {
+    "id": "T09",
+    "items": [
+      "HUAWEI MateBook B7-420",
+      "华为擎云W525"
+    ],
+    "question": "第一款的触摸显示屏怎么操作电脑？第二款用键盘一键开机时，键盘应插在哪个有标记的接口？",
+    "reference": "第一款可轻触屏幕操作。第二款将键盘连接到带图标的 USB-A 接口。",
+    "expected": "facts",
+    "gold": [
+      "466677542607939058",
+      "466677542607936352"
+    ],
+    "phrases": [
+      "轻触屏幕可操作计算机",
+      "将键盘连接在带有图标的USB-A接口"
+    ],
+    "directions": [
+      "supports",
+      "supports"
+    ]
+  },
+  {
+    "id": "T10",
+    "items": [
+      "迅饶X2View网关"
+    ],
+    "question": "搜索绿米网关的局域网设备前，电脑有多张网卡，应该只留下哪张？",
+    "reference": "只保留当前局域网的网卡。",
+    "expected": "facts",
+    "gold": [
+      "466677542607933883"
+    ],
+    "phrases": [
+      "只保留当前局域网的网卡"
+    ],
+    "directions": [
+      "supports"
+    ]
+  },
+  {
+    "id": "T11",
+    "items": [
+      "RS PRO RS-12数字万用表"
+    ],
+    "question": "交流测量时插座没有电压显示，按手册要先核对表笔接触到了哪里？",
+    "reference": "检查表笔是否接触插座内部的金属接口。",
+    "expected": "facts",
+    "gold": [
+      "466677542607933416"
+    ],
+    "phrases": [
+      "应检查表笔是否接触到了插座内的金属接口"
+    ],
+    "directions": [
+      "supports"
+    ]
+  },
+  {
+    "id": "T12",
+    "items": [
+      "华为擎云 M272Q 显示器"
+    ],
+    "question": "准备安装底座支架，显示器背部的安装位置要检查什么吸附物？",
+    "reference": "安装支架处应无铁件等物件吸附。",
+    "expected": "facts",
+    "gold": [
+      "466677542607937689"
+    ],
+    "phrases": [
+      "请确保显示器背部安装支架处无铁件等物件吸附"
+    ],
+    "directions": [
+      "supports"
+    ]
+  },
+  {
+    "id": "T13",
+    "items": [
+      "迅饶X2View网关"
+    ],
+    "question": "局域网通讯已经开启，搜索前绿米网关自身还要处于什么状态？",
+    "reference": "局域网需要有绿米网关在线。",
+    "expected": "facts",
+    "gold": [
+      "466677542607933888"
+    ],
+    "phrases": [
+      "局域网需要有绿米网关在线"
+    ],
+    "directions": [
+      "supports"
+    ]
+  },
+  {
+    "id": "T14",
+    "items": [
+      "HUAWEI MateBook B7-420"
+    ],
+    "question": "这款笔记本的触摸板支持哪类压力感应操作功能？",
+    "reference": "触摸板支持压力触控板功能。",
+    "expected": "facts",
+    "gold": [
+      "466677542607939059"
+    ],
+    "phrases": [
+      "支持压力触控板功能"
+    ],
+    "directions": [
+      "supports"
+    ]
+  },
+  {
+    "id": "T15",
+    "items": [
+      "华为显示器 B3-242H"
+    ],
+    "question": "这款显示器的 DisplayHDR 认证级别具体是多少？",
+    "reference": "没有该认证级别的可靠原文。",
+    "expected": "unknown",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  },
+  {
+    "id": "T16",
+    "items": [
+      "华为擎云B530",
+      "华为擎云B730"
+    ],
+    "question": "两款电脑都提供可热插拔的 25GbE 光网卡吗？",
+    "reference": "缺少热插拔光网卡依据。",
+    "expected": "unknown",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  },
+  {
+    "id": "T17",
+    "items": [
+      "Brother HAK180烫金机"
+    ],
+    "question": "手册有没有给出硅胶加热垫的邵氏硬度值？",
+    "reference": "缺少邵氏硬度数值。",
+    "expected": "unknown",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  },
+  {
+    "id": "T18",
+    "items": [
+      "华为显示器 B3-211H",
+      "华为显示器 B3-243H"
+    ],
+    "question": "这两款显示器各自的神经网络处理器算力是多少 TOPS？",
+    "reference": "缺少指定算力依据。",
+    "expected": "unknown",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  },
+  {
+    "id": "T19",
+    "items": [
+      "迅饶X2View网关"
+    ],
+    "question": "想比较两款网关的接线方式，请按接口分开。",
+    "reference": "需要补充第二款。",
+    "expected": "clarify",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  },
+  {
+    "id": "T20",
+    "items": [
+      "华为擎云 L540"
+    ],
+    "question": "另一款的指纹录入步骤和现在这台相同吗？",
+    "reference": "需确认另一款。",
+    "expected": "clarify",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  }
+]

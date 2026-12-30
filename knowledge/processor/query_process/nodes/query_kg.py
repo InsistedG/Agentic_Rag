@@ -6,6 +6,7 @@
 
 import os
 import json
+import math
 from typing import List, Dict, Any, Set, Tuple, Optional
 
 from langchain_core.messages import SystemMessage, HumanMessage
@@ -26,13 +27,15 @@ class QueryKgNode(BaseNode):
     """
 
     name = "query_kg"
+    candidate_graph = False  # 只有 ToolRun 创建的独立实例启用候选校验。
 
     # 权重
     W_SEED = 2.0
     W_NEIGHBOR = 1.0
 
     def process(self, state: QueryGraphState) -> QueryGraphState:
-        from knowledge.tools.llm_utils import get_llm_client
+        if self.candidate_graph and self.config.kg_max_total_chunks > 16383:
+            raise ValueError("invalid_chunk_window")
 
         # 1. 预处理
         question = state.get("rewritten_query") or state.get("original_query", "")
@@ -46,14 +49,15 @@ class QueryKgNode(BaseNode):
 
         # 2. LLM 实体抽取
         self.log_step("step_1", "LLM 抽取实体")
-        entities = self._extract_entities(question, get_llm_client(json_mode=True))
-        self.logger.info(f"抽取到 {len(entities)} 个实体: {entities}")
+        self.check_client()
+        entities = self._extract_entities(question, self.tool_llm(json_mode=True))
+        self.logger.info("抽取实体数=%d", len(entities))
 
         # 3. Milvus 实体对齐
         self.log_step("step_2", "Milvus 对齐实体")
         align_result = self._align_entities(entities, item_names) if entities else {}
         aligned = align_result.get("aligned_entities", entities)
-        self.logger.info(f"对齐后实体: {aligned}")
+        self.logger.info("对齐实体数=%d", len(aligned))
 
         # 4. Neo4j 种子节点查找
         self.log_step("step_3", "Neo4j 种子节点 + 扩展一跳")
@@ -102,28 +106,83 @@ class QueryKgNode(BaseNode):
     #                     2. LLM 实体抽取                                  #
     # ================================================================== #
 
+    @staticmethod
+    def _valid_entity_text(value) -> bool:
+        import unicodedata
+
+        return (type(value) is str and bool(value.strip())
+                and all(unicodedata.category(c) not in {"Cc", "Cf", "Cs", "Zl", "Zp"} for c in value))
+
     def _extract_entities(self, question: str, llm_client) -> List[str]:
         """LLM 抽取实体并解析 JSON。"""
-        try:
-            resp = llm_client.invoke(
-                [SystemMessage(content=ENTITY_EXTRACT_SYSTEM_PROMPT),
-                 HumanMessage(content=f"用户问题：{question}")],
-            )
+        resp = self.invoke_tool_model(
+            llm_client,
+            [SystemMessage(content=ENTITY_EXTRACT_SYSTEM_PROMPT),
+             HumanMessage(content=f"用户问题：{question}")],
+        )
 
-            data = json.loads((resp.content or "").strip())
+        if self.candidate_graph:
+            # 在转换为字典之前核对键数，否则重复 entities 会被最后一项覆盖。
+            def only_entities(pairs):
+                if len(pairs) != 1 or pairs[0][0] != "entities":
+                    raise ValueError("invalid_response")
+                return dict(pairs)
 
-            entities = list({
-                e.strip() for e in data.get("entities", []) if e.strip()
-            })
-            return entities
+            body = getattr(resp, "content", None)
+            if not isinstance(body, str):
+                raise ValueError("invalid_response")
+            try:
+                data = json.loads(body, object_pairs_hook=only_entities)
+            except RecursionError:
+                raise ValueError("invalid_response") from None
+            if (not isinstance(data, dict) or not isinstance(data["entities"], list)
+                    or not all(self._valid_entity_text(e) for e in data["entities"])):
+                raise ValueError("invalid_response")
+            names = list(dict.fromkeys(e.strip() for e in data["entities"]))
+            if len(names) > 8:
+                raise ValueError("invalid_response")
+            return names
 
-        except Exception as e:
-            self.logger.error(f"实体抽取失败: {e}")
-            return []
+        data = json.loads((resp.content or "").strip())
+        if hasattr(self, "diagnostics"):
+            if (not isinstance(data, dict) or not isinstance(data.get("entities"), list)
+                    or any(not isinstance(e, str) for e in data["entities"])):
+                raise ValueError("invalid_response")
+            return list(dict.fromkeys(e.strip() for e in data["entities"] if e.strip()))
+
+        entities = list({
+            e.strip() for e in data.get("entities", []) if e.strip()
+        })
+        return entities
+
 
     # ================================================================== #
     #                     3. Milvus 实体对齐                              #
     # ================================================================== #
+
+    def _alignment_hits(self, groups, item_names, top_k):
+        # PyMilvus 的 SearchResult、HybridHits 和 Hits 都是 list 的子类。
+        self._check_batch(groups, 1)
+        hits = groups[0] if groups else []
+        self._check_batch(hits, top_k)
+        valid = []
+        for hit in hits:
+            try:
+                if not isinstance(hit, dict):
+                    raise ValueError
+                # Hit.get 在顶层缺字段时会回查 entity，不能借用内层的排序分。
+                score, doc = dict.get(hit, "distance"), dict.get(hit, "entity")
+                if (type(score) not in (int, float) or not math.isfinite(score)
+                        or not isinstance(doc, dict)
+                        or not self._valid_entity_text(doc.get("entity_name"))
+                        or ("item_name" in doc and (type(doc["item_name"]) is not str
+                                                    or doc["item_name"] not in item_names))):
+                    raise ValueError
+            except (ValueError, OverflowError):
+                self._invalid_row()
+                continue
+            valid.append({"distance": score, "entity": {"entity_name": doc["entity_name"]}})
+        return valid
 
     def _align_entities(
         self, entities: List[str], item_names: List[str], top_k: int = 5,
@@ -137,25 +196,32 @@ class QueryKgNode(BaseNode):
         collection_name = self.config.entity_name_collection or os.getenv(
             "ENTITY_NAME_COLLECTION", "kb_graph_entity_names_v2"
         )
+        self.check_client()
         client = get_milvus_client()
         if not client:
-            return {"aligned_entities": entities, "alignments": []}
+            raise RuntimeError("实体存储不可用")
 
-        min_score = (
-            self.config.kg_entity_align_min_score
-            or float(os.getenv("KG_ENTITY_ALIGN_MIN_SCORE", "0.6"))
-        )
+        min_score = self.config.kg_entity_align_min_score
+        if min_score is None or (not hasattr(self, "diagnostics") and not min_score):
+            min_score = float(os.getenv("KG_ENTITY_ALIGN_MIN_SCORE", "0.6"))
         expr = self._build_filter_expr(item_names)
 
-        try:
-            emb = generate_hybrid_embeddings(entities)
-        except Exception as e:
-            self.logger.error(f"Embedding 生成失败: {e}")
-            return {"aligned_entities": entities, "alignments": []}
+        self.check_client()
+        emb = getattr(self, "encode", generate_hybrid_embeddings)(entities)
 
         alignments: List[Dict] = []
         aligned: List[str] = []
         seen: Set[str] = set()
+        candidate = self.candidate_graph
+
+        def failed(entity, exc):
+            # 单项对齐错误可以降级，已中止的任务不能借此继续派发。
+            self.check_client()
+            if hasattr(self, "diagnostics") and isinstance(exc, TimeoutError):
+                raise exc
+            if candidate:
+                self._invalid_row()
+            alignments.append({"original": entity, "aligned": None, "reason": "alignment_error"})
 
         for idx, entity in enumerate(entities):
             dense = emb["dense"][idx]
@@ -171,6 +237,7 @@ class QueryKgNode(BaseNode):
                     top_k=top_k,
                 )
 
+                self.check_client()
                 res = execute_hybrid_search(
                     client=client,
                     collection_name=collection_name,
@@ -179,7 +246,31 @@ class QueryKgNode(BaseNode):
                     output_fields=["entity_name", "item_name"],
                 )
 
-                best = self._pick_best_hit(res[0] if res else [], min_score)
+            except Exception as exc:
+                failed(entity, exc)
+                continue
+
+            # 返回批次超限是整批协议错误，不能被单实体降级逻辑吞掉。
+            if candidate:
+                hits = self._alignment_hits(res, item_names, top_k)
+            try:
+                if not candidate:
+                    hits = res[0] if res else []
+                if not candidate and hasattr(self, "diagnostics"):
+                    valid = []
+                    for hit in hits:
+                        score = hit.get("distance") if isinstance(hit, dict) else None
+                        entity_doc = hit.get("entity") if isinstance(hit, dict) else None
+                        if (type(score) not in (int, float) or not math.isfinite(score)
+                                or not isinstance(entity_doc, dict)
+                                or not isinstance(entity_doc.get("entity_name"), str)
+                                or not entity_doc["entity_name"].strip()
+                                or (entity_doc.get("item_name") and entity_doc["item_name"] not in item_names)):
+                            self.diagnostics["invalid"] = self.diagnostics.get("invalid", 0) + 1
+                            continue
+                        valid.append(hit)
+                    hits = valid
+                best = self._pick_best_hit(hits, min_score)
 
                 if best:
                     name = best["entity"]["entity_name"]
@@ -194,11 +285,11 @@ class QueryKgNode(BaseNode):
                         "original": entity, "aligned": None, "reason": "no_hit"
                     })
 
-            except Exception as e:
-                alignments.append({
-                    "original": entity, "aligned": None, "reason": f"error:{e}"
-                })
+            except Exception as exc:
+                failed(entity, exc)
 
+        if not aligned and any(a.get("reason") == "alignment_error" for a in alignments):
+            raise RuntimeError("实体对齐失败")
         return {"aligned_entities": aligned, "alignments": alignments}
 
     @staticmethod
@@ -222,11 +313,31 @@ class QueryKgNode(BaseNode):
 
         @contextmanager
         def _session():
+            self.check_client()
             driver = get_neo4j_driver()
+            self.check_client()
             with driver.session(database=self.config.neo4j_database) as s:
                 yield s
 
         return _session()
+
+    def _read_rows(self, client, statement, **params):
+        """事务回调可能重入，提交查询与拉取结果分别核对。"""
+        self.check_client()
+        result = client.run(statement, **params)
+        self.check_client()
+        rows = result.data()
+        if self.candidate_graph:
+            self._check_batch(rows, params["limit"])
+        return rows
+
+    def _invalid_row(self):
+        self.diagnostics["invalid"] = self.diagnostics.get("invalid", 0) + 1
+
+    def _check_batch(self, rows, limit):
+        if not isinstance(rows, list) or len(rows) > limit:
+            self._invalid_row()
+            raise ValueError("invalid_response")
 
     # ================================================================== #
     #                     4. Neo4j 种子节点查找                            #
@@ -243,55 +354,69 @@ class QueryKgNode(BaseNode):
         per_entity = per_entity or self.config.kg_max_seed_candidates
         max_total = max_total or self.config.kg_max_total_seeds
 
-        try:
-            with self._neo4j_session() as session:
-                seeds: List[NodeRef] = []
-                seen: Set[Tuple[str, str]] = set()
+        with self._neo4j_session() as session:
+            seeds: List[NodeRef] = []
+            seen: Set[Tuple[str, str]] = set()
 
-                for name in entities:
-                    rows = session.execute_read(
-                        self._tx_find_seeds, name, item_names, per_entity
-                    )
+            for name in entities:
+                self.check_client()
+                rows = session.execute_read(
+                    self._tx_find_seeds, name, item_names,
+                    min(per_entity, max_total - len(seeds)) if self.candidate_graph else per_entity
+                )
 
-                    for s in rows:
-                        key = (s["item_name"], s["name"])
-                        if key not in seen:
-                            seen.add(key)
-                            seeds.append(s)
+                for s in rows:
+                    key = (s["item_name"], s["name"])
+                    if key not in seen:
+                        seen.add(key)
+                        seeds.append(s)
 
-                        if len(seeds) >= max_total:
-                            return seeds
-
-                    if len(seeds) >= max_total:
+                    if self.candidate_graph and len(seeds) > max_total:
+                        raise ValueError("invalid_response")
+                    if not self.candidate_graph and len(seeds) >= max_total:
                         return seeds
 
-                return seeds
+                if len(seeds) >= max_total:
+                    return seeds
 
-        except Exception as e:
-            self.logger.error(f"Neo4j 种子查询异常: {e}")
-            return []
+            return seeds
 
-    @staticmethod
-    def _tx_find_seeds(tx, name: str, item_names: List[str], limit: int):
+
+    def _tx_find_seeds(self, tx, name: str, item_names: List[str], limit: int):
         """事务: 精确匹配 → 模糊匹配。"""
-        seeds = tx.run("""
+        seeds = self._read_rows(tx, """
             MATCH (n:Entity)
             WHERE n.name = $name AND n.item_name IN $item_names
             RETURN n.name AS name, n.item_name AS item_name
             LIMIT $limit
-        """, name=name, item_names=item_names, limit=limit).data()
+        """, name=name, item_names=item_names, limit=limit)
 
         if seeds:
-            return seeds
+            return self._seed_rows(seeds, name, item_names, exact=True)
 
-        return tx.run("""
+        rows = self._read_rows(tx, """
             MATCH (n:Entity)
             WHERE n.name IS NOT NULL
               AND toLower(n.name) CONTAINS toLower($name)
               AND n.item_name IN $item_names
             RETURN n.name AS name, n.item_name AS item_name
             LIMIT $limit
-        """, name=name, item_names=item_names, limit=limit).data()
+        """, name=name, item_names=item_names, limit=limit)
+        return self._seed_rows(rows, name, item_names, exact=False)
+
+    def _seed_rows(self, rows, name, items, *, exact):
+        if not self.candidate_graph:
+            return rows
+        # 与事务匹配条件一致，只投影后续查询和回执需要的字段。
+        seeds = []
+        for row in rows:
+            key = row.get("name") if isinstance(row, dict) else None
+            if (not self._valid_entity_text(key) or row.get("item_name") not in items
+                    or (key != name if exact else name.lower() not in key.lower())):
+                self._invalid_row()
+                continue
+            seeds.append({"item_name": row["item_name"], "name": key})
+        return seeds
 
     # ================================================================== #
     #                     5. 一跳扩展                                      #
@@ -308,39 +433,38 @@ class QueryKgNode(BaseNode):
         per_seed = per_seed or self.config.kg_max_triples_per_seed
         max_total = max_total or self.config.kg_max_total_triples
 
-        try:
-            with self._neo4j_session() as session:
-                triples: List[Triple] = []
-                seen: Set[Tuple[str, ...]] = set()
+        with self._neo4j_session() as session:
+            triples: List[Triple] = []
+            seen: Set[Tuple[str, ...]] = set()
 
-                for s in seed_nodes:
-                    rows = session.execute_read(
-                        self._tx_expand_triples,
-                        s["name"], s["item_name"], per_seed
-                    )
+            for s in seed_nodes:
+                self.check_client()
+                rows = session.execute_read(
+                    self._tx_expand_triples,
+                    s["name"], s["item_name"],
+                    min(per_seed, max_total - len(triples)) if self.candidate_graph else per_seed
+                )
 
-                    for tr in rows:
-                        key = (tr["item_name"], tr["head"], tr["rel"], tr["tail"])
-                        if key not in seen:
-                            seen.add(key)
-                            triples.append(tr)
+                for tr in rows:
+                    key = (tr["item_name"], tr["head"], tr["rel"], tr["tail"])
+                    if key not in seen:
+                        seen.add(key)
+                        triples.append(tr)
 
-                        if len(triples) >= max_total:
-                            return triples
-
-                    if len(triples) >= max_total:
+                    if self.candidate_graph and len(triples) > max_total:
+                        raise ValueError("invalid_response")
+                    if not self.candidate_graph and len(triples) >= max_total:
                         return triples
 
-                return triples
+                if len(triples) >= max_total:
+                    return triples
 
-        except Exception as e:
-            self.logger.error(f"Neo4j 扩展异常: {e}")
-            return []
+            return triples
 
-    @staticmethod
-    def _tx_expand_triples(tx, seed_name: str, item_name: str, limit: int):
+
+    def _tx_expand_triples(self, tx, seed_name: str, item_name: str, limit: int):
         """事务: 双向一跳扩展。"""
-        rows = tx.run("""
+        rows = self._read_rows(tx, """
             MATCH (seed:Entity {name: $seed, item_name: $item_name})
             CALL (seed) {
               MATCH (seed)-[r]->(nbr:Entity)
@@ -356,7 +480,20 @@ class QueryKgNode(BaseNode):
               RETURN nbr.name AS head, type(r) AS rel, seed.name AS tail
             }
             RETURN head, rel, tail LIMIT $limit
-        """, seed=seed_name, item_name=item_name, limit=limit).data()
+        """, seed=seed_name, item_name=item_name, limit=limit)
+
+        if self.candidate_graph:
+            valid = []
+            for row in rows:
+                if (not isinstance(row, dict) or row.get("item_name", item_name) != item_name
+                        or not all(self._valid_entity_text(row.get(k)) for k in ("head", "rel", "tail"))
+                        or seed_name not in (row["head"], row["tail"]) or row["rel"] == "MENTIONED_IN"):
+                    self._invalid_row()
+                    continue
+                valid.append(row)
+            if rows and not valid:
+                raise ValueError("invalid_response")
+            rows = valid
 
         return [
             {"head": r["head"], "rel": r["rel"],
@@ -379,34 +516,51 @@ class QueryKgNode(BaseNode):
 
         max_chunks = max_chunks or self.config.kg_max_total_chunks
 
-        try:
-            with self._neo4j_session() as session:
-                rows = session.run("""
-                    UNWIND $nodes AS n
-                    MATCH (e:Entity {name: n.name, item_name: n.item_name})
-                          -[:MENTIONED_IN]->(c:Chunk {item_name: n.item_name})
-                    WITH c, sum(n.w) AS score, count(DISTINCT e) AS cnt
-                    RETURN c.id AS chunk_id, c.item_name AS item_name,
-                           score, cnt
-                    ORDER BY score DESC, cnt DESC, chunk_id ASC
-                    LIMIT $limit
-                """, nodes=nodes, limit=max_chunks).data()
+        with self._neo4j_session() as session:
+            rows = self._read_rows(session, """
+                UNWIND $nodes AS n
+                MATCH (e:Entity {name: n.name, item_name: n.item_name})
+                      -[:MENTIONED_IN]->(c:Chunk {item_name: n.item_name})
+                WITH c, sum(n.w) AS score, count(DISTINCT e) AS cnt
+                RETURN c.id AS chunk_id, c.item_name AS item_name,
+                       score, cnt
+                ORDER BY score DESC, cnt DESC, chunk_id ASC
+                LIMIT $limit
+            """, nodes=nodes, limit=max_chunks)
 
-            return [
-                {
-                    "id": None,
-                    "distance": float(r.get("score", 0)),
-                    "entity": {
-                        "chunk_id": str(r["chunk_id"]),
-                        "item_name": str(r["item_name"])
-                    }
+        if self.candidate_graph:
+            from ..retrieval.contracts import decimal_id
+
+            allowed = {node["item_name"] for node in nodes}
+            hits = []
+            for rank, row in enumerate(rows, 1):
+                try:
+                    if not isinstance(row, dict):
+                        raise ValueError
+                    item, score = row.get("item_name"), row.get("score")
+                    if (type(item) is not str or item not in allowed or type(score) not in (int, float)
+                            or not math.isfinite(score)):
+                        raise ValueError
+                    chunk_id = decimal_id(row.get("chunk_id"))
+                except (ValueError, OverflowError):
+                    self._invalid_row()
+                    continue
+                hits.append({"_rank": rank, "distance": float(score),
+                             "entity": {"chunk_id": chunk_id, "item_name": item}})
+            return hits
+
+        return [
+            {
+                "id": None,
+                "distance": float(r.get("score", 0)),
+                "entity": {
+                    "chunk_id": str(r["chunk_id"]),
+                    "item_name": str(r["item_name"])
                 }
-                for r in rows
-            ]
+            }
+            for r in rows
+        ]
 
-        except Exception as e:
-            self.logger.error(f"切片引用查询异常: {e}")
-            return []
 
     @staticmethod
     def _build_weighted_nodes(
@@ -435,6 +589,28 @@ class QueryKgNode(BaseNode):
     #                     7. Milvus 文本回填                              #
     # ================================================================== #
 
+    def _checked_documents(self, rows, valid):
+        """候选回填只信任平面正文和版本字段。商品、分数与原始位次由引用确定。"""
+        from ..retrieval.contracts import decimal_id
+
+        self._check_batch(rows, self.config.kg_max_total_chunks)
+        owners = {str(key): ent["item_name"] for key, ent, *_ in valid}
+        fields = ("content", "title", "snapshot", "version")
+        for row in rows:
+            try:
+                if not isinstance(row, dict):
+                    raise ValueError
+                ref = decimal_id(row.get("chunk_id"))
+                if (ref not in owners or row.get("item_name", owners[ref]) != owners[ref]
+                        or any(type(row.get(k, "")) is not str for k in fields)):
+                    raise ValueError
+            except ValueError:
+                self._invalid_row()
+                continue
+            if row.get("content", "").strip():
+                yield {"chunk_id": ref, "item_name": owners[ref],
+                       **{k: row[k] for k in fields if k in row}}
+
     def _fetch_chunk_texts(self, hits: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         """从 Milvus 回填切片文本。"""
         from knowledge.tools.milvus_utils import fetch_chunks_by_ids, get_milvus_client
@@ -446,43 +622,69 @@ class QueryKgNode(BaseNode):
             "CHUNKS_COLLECTION", "kb_chunks_v2"
         )
 
-        chunk_ids = list({
-            int(str(h["entity"]["chunk_id"]))
-            for h in hits
-            if h.get("entity", {}).get("chunk_id") is not None
-        })
-
-        if not chunk_ids:
-            return []
-
-        try:
+        valid = []
+        for rank, hit in enumerate(hits, 1):
+            ent = hit.get("entity") or {}
+            raw = ent.get("chunk_id")
+            digits = str(raw).removeprefix("-")
+            if (type(raw) in (str, int) and len(digits) <= 19 and digits.isascii()
+                    and digits.isdecimal() and -(2**63) <= int(raw) < 2**63):
+                position = hit["_rank"] if self.candidate_graph else rank
+                valid.append((int(raw), ent, position, hit.get("distance")))
+        ids = list(dict.fromkeys(key for key, *_ in valid))
+        rows = []
+        if ids:
+            self.check_client()
+            client = get_milvus_client()
+            self.check_client()
             rows = fetch_chunks_by_ids(
-                client=get_milvus_client(),
-                collection_name=collection_name,
-                chunk_ids=chunk_ids,
+                client=client, collection_name=collection_name, chunk_ids=ids,
                 output_fields=["chunk_id", "content", "title", "item_name"],
+                manual_fields=getattr(self, "manual_fields", None),
+                before_request=self.check_client,
+                row_limit=(self.config.kg_max_total_chunks + 1
+                           if self.candidate_graph else None),
             )
-        except Exception as e:
-            self.logger.error(f"Milvus 回填异常: {e}")
-            rows = []
-
-        row_map = {
-            str(r["chunk_id"]): r
-            for r in (rows or [])
-            if r.get("chunk_id") is not None
-        }
-
+        governed = hasattr(self, "diagnostics")
+        if self.candidate_graph:
+            rows = self._checked_documents(rows, valid)
+        by_id = {}
+        if governed:
+            from ..retrieval.contracts import decimal_id
+            for row in rows:
+                if not isinstance(row, dict) or not row.get("content"):
+                    continue
+                try:
+                    ref = decimal_id(row.get("chunk_id"))
+                except ValueError:
+                    continue
+                # 同号异文均交给证据池隔离，不能依赖数据库返回顺序。
+                if row not in by_id.setdefault(ref, []):
+                    by_id[ref].append(row)
+        else:
+            by_id = {str(r["chunk_id"]): [r] for r in rows if r.get("content")}
         result = []
-        for h in hits:
-            ent = h.get("entity", {})
-            row = row_map.get(str(ent.get("chunk_id")))
-            if row:
-                merged = dict(row)
+        missing = 0
+        for key, ent, rank, score in valid:
+            matched = by_id.get(str(key), [])
+            if (self.candidate_graph
+                    and len(result) + len(matched) > self.config.kg_max_total_chunks):
+                self._invalid_row()
+                raise ValueError("invalid_response")
+            if not matched:
+                missing += 1
+            for row in matched:
+                merged = {**row, "chunk_id": str(key)}
+                if governed:
+                    merged.update(_rank=rank, distance=score)
                 if ent.get("item_name") and not merged.get("item_name"):
                     merged["item_name"] = ent["item_name"]
                 result.append(merged)
-
-        self.logger.info(f"回填完成: {len(result)} 条切片")
+        if governed:
+            invalid = self.diagnostics.get("invalid", 0) + len(hits) - len(valid)
+            self.diagnostics.update(invalid=invalid, missing=missing, valid=len(result))
+        if missing or len(valid) != len(hits):
+            self.logger.warning("KG invalid=%d missing=%d", len(hits) - len(valid), missing)
         return result
 
     # ================================================================== #

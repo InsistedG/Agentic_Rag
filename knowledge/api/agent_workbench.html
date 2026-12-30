@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设备核验 · 掌柜智库</title>
+<style>
+:root{color-scheme:light;--ink:#172f35;--muted:#576c70;--line:#d7e1df;--green:#006c58}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f5;color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+header{background:#102f35;color:white}
+nav,main{width:min(1140px,92%);margin:auto}
+nav,.actions,.row,.head{display:flex;align-items:center;gap:12px}
+nav{height:68px}
+nav strong{font-size:18px;letter-spacing:.04em}
+nav span{margin-left:auto;border:1px solid #497878;color:#bcf6de;border-radius:5px;padding:3px 10px;font-size:13px}
+main{padding:32px 0 48px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,3vw,34px);letter-spacing:.025em}
+h2{font-size:18px}
+.subtitle{color:var(--muted);margin:4px 0 24px}
+#hint span{display:block;color:var(--green);margin-top:4px}
+.grid{display:grid;grid-template-columns:minmax(310px,.85fr) minmax(340px,1.15fr);gap:22px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;min-width:0;box-shadow:0 4px 16px #0c373509;overflow:hidden}
+form,section{padding:24px}
+label{display:block;font-weight:600;font-size:14px;min-width:0}
+.field,.row{margin:0 0 18px}
+.row label{flex:1}
+.port-tip{margin:-3px 0 16px;padding-left:11px;border-left:3px solid #9ccfc2;font-size:13px;color:var(--green)}
+#portExample{display:block;color:var(--muted);overflow-wrap:anywhere;user-select:all}
+select,textarea,button{font:inherit;color:inherit;border-radius:8px}
+select,textarea{display:block;width:100%;background:#fff;border:1px solid #bdcdcb;font-size:15px;padding:10px 12px;font-weight:400;margin-top:6px}
+select{height:45px;text-overflow:ellipsis}
+select:disabled{color:var(--ink);opacity:1;background:#f4f7f7}
+textarea{resize:vertical;min-height:90px;line-height:1.65}
+input{accent-color:var(--green)}
+button{border:0;cursor:pointer;background:var(--green);color:white;font-weight:600;padding:11px 16px;min-height:46px}
+button:hover{background:#005443}
+button:disabled{opacity:.63;cursor:wait}
+:focus-visible{outline:3px solid #37ac91;outline-offset:3px}
+.actions{margin-top:18px;justify-content:space-between;flex-wrap:wrap}
+.actions label{color:var(--muted);font-weight:400}
+.actions button{min-width:48%}
+.head{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}
+#state{font-size:13px;color:var(--green);background:#e6f5ef;padding:3px 10px;border-radius:5px}
+#state[data-tone="warn"]{color:#854713;background:#fff1de}
+#state[data-tone="error"]{color:#9b3434;background:#fff0ef}
+#empty{padding:42px 8px 50px;text-align:center}
+#empty svg{display:block;width:min(100%,326px);margin:0 auto 22px}
+#empty strong{font-size:18px}
+small,#empty p,#asked,details{font-size:14px;color:var(--muted)}
+#empty p{max-width:350px;margin:9px auto 0}
+#asked{padding:12px 14px;background:#f4f7f7;border-radius:7px;white-space:pre-wrap}
+#summary{margin-top:20px;font-size:19px;line-height:1.58;font-weight:650}
+#answer,#asked{overflow-wrap:anywhere}
+#evidence article{border-top:1px solid #e5eae9;margin-top:14px;padding-top:14px;white-space:pre-wrap}
+#evidence small{display:block;font:13px/1.6 Consolas,monospace;color:var(--green);margin-top:4px}
+#evidence .origin{display:block;overflow-wrap:anywhere;margin-top:2px;font-size:13px;color:var(--muted)}
+details{margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}
+summary{cursor:pointer}
+ol{padding-left:23px}
+[hidden]{display:none!important}
+@media(max-width:785px){.grid{grid-template-columns:1fr;gap:16px}main{padding:20px 0}form,section{padding:18px}nav{height:58px}#empty{padding:18px 0}#empty svg{width:220px}.subtitle{margin-bottom:16px}}
+</style>
+</head>
+<body>
+<header><nav>
+<svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+<path stroke="#89f0c8" stroke-width="2" d="M3 10 16 3l13 7-13 7zM3 16l13 7 13-7M3 22l13 7 13-7"/></svg>
+<strong>掌柜智库</strong><span id="environment">单轮查询</span></nav></header>
+<main>
+<h1>设备核验</h1>
+<p class="subtitle" id="hint">每次按完整问题独立查证，不沿用上次的设备或条件。</p>
+<div class="grid">
+<form class="panel" id="form">
+  <label class="field">查询类型<select id="kind"></select></label>
+  <div id="displayFields">
+    <label class="field">接法　<small>主机 / 扩展坞 / VGA 屏 / HDMI 屏</small><select id="layout"></select></label>
+    <div class="row">
+      <label>分辨率<select id="resolution"><option>1080</option><option>1440</option><option>2160</option></select></label>
+      <label>刷新率<select id="rate"><option>75</option><option>60</option><option>120</option><option>144</option></select></label>
+    </div>
+    <p class="port-tip">标明两台屏幕的端口后，也可以先写 HDMI 屏
+      <span id="portExample" aria-live="polite"></span>
+    </p>
+  </div>
+  <div class="row" id="products" hidden>
+    <label>产品型号<select id="first"></select></label>
+    <label id="compareField">对比型号<select id="second"></select></label>
+  </div>
+  <label>核验问题　<small>可直接编辑</small>
+    <textarea id="question" rows="3" maxlength="2000" required></textarea>
+  </label>
+  <div class="actions">
+    <label><input type="checkbox" id="stream" checked> 实时进度</label>
+    <button id="run" type="submit">开始核验　→</button>
+  </div>
+</form>
+<section class="panel" aria-label="核验结果" id="output">
+  <div class="head"><h2>核验结果</h2><span role="status" id="state">待核验</span></div>
+  <div id="empty">
+    <svg viewBox="0 0 320 155" fill="none" stroke-linecap="round" stroke-width="2" aria-hidden="true">
+      <path stroke="#b7d7ce" stroke-dasharray="3 5" d="M32 53h255M32 102h255"/>
+      <rect x="66" y="16" width="188" height="124" rx="62" fill="#ebf6f2"/>
+      <path stroke="#1f9178" d="M82 78h45m44 0h24q12 0 12-12V46q0-9 10-9h18m-40 41q12 0 12 12v21q0 9 10 9h18"/>
+      <g stroke="#244a50" fill="#fff" stroke-linejoin="round">
+        <rect x="20" y="52" width="65" height="43" rx="4"/><path d="M12 95h81l-6 7H18z"/>
+        <rect x="126" y="64" width="47" height="28" rx="6"/><path d="M135 78h5m7 0h5m7 0h5"/>
+        <rect x="232" y="14" width="67" height="40" rx="4"/><path d="M265 54v7m-12 0h24"/>
+        <rect x="232" y="96" width="67" height="40" rx="4"/><path d="M265 136v7m-12 0h24"/>
+      </g>
+      <path fill="#c9f3df" d="M237 19h57v30h-57zm0 82h57v30h-57z"/>
+      <circle cx="105" cy="78" r="4" fill="#1f9178"/>
+    </svg>
+    <strong>先选设备，再查手册</strong>
+    <p id="emptyHint">目录只列出能查询的组合。提交后可查看结论、适用条件和对应的手册原片。</p>
+  </div>
+  <p id="asked" hidden></p>
+  <div id="answer" aria-live="polite"><p id="summary"></p><div id="evidence"></div></div>
+  <details id="process" hidden><summary id="caption">核验过程</summary><ol id="steps"></ol></details>
+</section>
+</div>
+</main>
+<script id="catalog" type="application/json">__WORKBENCH_DATA__</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const {interfaces,layouts,simulated,liveBge} = JSON.parse(el('catalog').textContent);
+const localRanking = simulated === true && liveBge === true;
+if(localRanking){
+  el('environment').textContent = '本机 BGE';
+  el('hint').textContent = 'BGE-M3 已预编码 45 条合成手册原片和 10 个标准查询。提交后执行内存检索和实时重排。规划与 HyDE 生成采用模拟结果。';
+  const limits = document.createElement('span');
+  limits.textContent = '单轮核验，一次只处理一个问题。双屏仅支持 1080p 75Hz。请勿输入个人信息。';
+  el('hint').append(limits);
+  el('emptyHint').textContent = '试着切换扩展坞 D1、D2、D3 或 D5，查看各自的手册依据。也可以选择「接口对比」，比较 A1 与 B2。';
+}else if(simulated){
+  el('environment').textContent = '离线模拟';
+  el('hint').textContent = '仅使用合成手册。每次独立核验，不继承上轮条件。请勿输入个人信息。';
+}
+
+function populate(id, pairs){
+  const select = el(id);
+  select.replaceChildren();
+  for(const [value,label] of pairs){
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = label;
+    select.append(option);
+  }
+  select.value = pairs[0]?.[0] || '';
+}
+const modes = [];
+if(layouts.length) modes.push(['display','双屏接法']);
+if(interfaces.length > 1) modes.push(['compare','接口对比']);
+if(interfaces.length) modes.push(['single','单品接口']);
+populate('kind', modes);
+populate('layout', layouts.map((row,i) => [String(i),row.join('  /  ')]));
+populate('resolution', (localRanking ? ['1080'] : ['1080','1440','2160']).map(x=>[x,x+'p']));
+populate('rate', (localRanking ? ['75'] : ['75','60','120','144']).map(x=>[x,x+' Hz']));
+if(localRanking) el('resolution').disabled = el('rate').disabled = true;
+populate('first', interfaces.map(x=>[x,x]));
+function compose(){
+  const kind = el('kind').value;
+  const first = el('first').value;
+  const second = el('second').value;
+  el('displayFields').hidden = kind !== 'display';
+  el('products').hidden = kind === 'display';
+  el('compareField').hidden = kind !== 'compare';
+  const others = interfaces.filter(x => x !== first);
+  populate('second', others.map(x=>[x,x]));
+  if(others.includes(second)) el('second').value = second;
+  let text;
+  if(kind === 'display'){
+    const [host,dock,left,right] = layouts[el('layout').value];
+    const setup = host+' 通过 '+dock+' 同时连接 ';
+    const mode = '，'+el('resolution').value+'p '+el('rate').value+'Hz 可行吗？';
+    text = setup+left+' 和 '+right+mode;
+    el('portExample').textContent = setup+right+'（HDMI）和 '+left+'（VGA）'+mode;
+  }else{
+    text = kind === 'compare' ? '对比 '+first+' 和 '+el('second').value+' 的接口' : first+' 有哪些接口？';
+  }
+  el('question').value = text;
+}
+for(const id of ['kind','layout','resolution','rate','first','second']) el(id).addEventListener('change',compose);
+compose();
+
+const stages = new Set(['路径与取证','核对必要条件','定向补查 1','定向补查 2','复核条件 1',
+  '复核条件 2','重排剩余任务','整理可见证据','核验陈述和来源','答案已核验','保守退出']);
+const outcomes = new Map([
+  ['yes','可行'],['no','不可行'],['facts','已核实'],['unknown','资料不足'],
+  ['conflict','资料冲突'],['clarify','待补充'],['direct','已回复']
+]);
+function showState(label,tone=''){
+  el('state').textContent = label;
+  el('state').dataset.tone = tone;
+}
+
+function progress(done,running){
+  const safe = a => Array.isArray(a) ? a.filter(x=>stages.has(x)) : [];
+  const complete = safe(done);
+  const active = safe(running);
+  const list = [...complete, ...active.map(x=>x+'…')];
+  if(!list.length) return false;
+  const rows = list.map(label=>{
+    const li = document.createElement('li');
+    li.textContent = label;
+    return li;
+  });
+  el('steps').replaceChildren(...rows);
+  el('caption').textContent = '核验过程 · '+complete.length+' 个阶段完成';
+  el('process').hidden = false;
+  return true;
+}
+
+// 单轮宿主采用固定结论及缺项说明。文案契约变更时须一起复验同步和 SSE。
+const titles = new Map([
+  ['yes','指定条件下可行。以下必要条件都有资料支持。'],
+  ['no','指定接法不可行。至少一个必要条件不满足。'],
+  ['conflict','资料冲突，尚无法确认。请核对对应版本的手册。'],
+  ['facts','已核实的接口规格'],
+  ['unknown','资料不足，尚无法确认。']
+]);
+const missing = ['扩展坞型号','目标分辨率','刷新率'];
+const prompts = new Set(['请补充或确认目录内的型号与完整查询条件。']);
+for(let mask=1;mask<8;mask++){
+  prompts.add('请补充或确认'+missing.filter((_,i)=>mask & (1<<i)).join('、')+'。');
+}
+function validTitle(code,title,verified,fallback){
+  if(verified) return titles.get(code) === title;
+  if(fallback) return code === 'unknown' &&
+    (title === titles.get('unknown') || title === '资料未通过核验，尚无法确认。');
+  if(code === 'clarify') return prompts.has(title);
+  return code === 'direct' && (title === '您好' || title === '你好，可以问我设备接口和双屏接法。');
+}
+const note = /^[A-Z0-9][A-Z0-9_-]{0,63} 的(?:资料暂时无法读取，请稍后重试。|(?:接口|双路输出|HDMI 与 VGA 同时输出|VGA 输入|HDMI 输入)(?:受上下文长度限制，本次省略。|(?:（[1-9][0-9]{2,3}p [1-9][0-9]{1,2}Hz）)?未找到适用依据。))$/u;
+// 只能根据完整的复核阶段限制轮次。来源来自本轮原片命中，不能由阶段推断。
+function originLabels(refs,origins,done){
+  if(!Array.isArray(origins) || !origins.length || origins.length>64) return;
+  const visible = new Map();
+  for(const ref of refs){
+    if(!ref) continue;
+    const [, ,item,id] = ref;
+    if(visible.has(id) && visible.get(id)!==item) return;
+    visible.set(id,item);
+  }
+  if(visible.size!==origins.length) return;
+  let i=0, rounds=1;
+  const take = (...labels)=>labels.every(label=>done[i++]===label);
+  if(!take('路径与取证','核对必要条件')) return;
+  if(done[i]==='定向补查 1'){
+    if(!take('定向补查 1','复核条件 1')) return;
+    rounds=2;
+    if(done[i]==='重排剩余任务'){
+      if(!take('重排剩余任务','定向补查 2','复核条件 2')) return;
+      rounds=3;
+    }
+  }
+  if(!take('整理可见证据','核验陈述和来源','答案已核验') || i!==done.length) return;
+  const channels = new Map([['embedding','向量检索'],['hyde','HyDE 检索'],['kg','图谱回查']]);
+  const phases = ['首轮','补查 1','补查 2'];
+  const labels = new Map();
+  for(const row of origins){
+    if(!row || typeof row!=='object' || Array.isArray(row) || Object.keys(row).length!==3) return;
+    const {item,chunk_id:id,hits} = row;
+    // refs 已校验 INT64。用字符串原值比对，同片多句可共享一条来源。
+    if(!visible.has(id) || visible.get(id)!==item || labels.has(id) ||
+       !Array.isArray(hits) || !hits.length || hits.length>9) return;
+    const seen = new Set();
+    for(const hit of hits){
+      if(!hit || typeof hit!=='object' || Array.isArray(hit) || Object.keys(hit).length!==2 ||
+         !channels.has(hit.channel) || !Number.isInteger(hit.round) || hit.round<1 || hit.round>rounds) return;
+      seen.add(hit.round+'-'+hit.channel);
+    }
+    if(seen.size!==hits.length) return;
+    const texts = [];
+    for(let r=1;r<=rounds;r++){
+      for(const [key,name] of channels){
+        if(seen.has(r+'-'+key)) texts.push(phases[r-1]+' · '+name);
+      }
+    }
+    labels.set(id,texts.join('　/　'));
+  }
+  return labels;
+}
+function publish(data){
+  if(data?.status !== 'completed' || data.error || !outcomes.has(data.outcome) ||
+     typeof data.answer !== 'string' || !data.answer.trim() || !Array.isArray(data.done_list)) return false;
+  if(data.running_list !== undefined && (!Array.isArray(data.running_list) || data.running_list.length)) return false;
+  const code = data.outcome;
+  const [title,...lines] = data.answer.trim().split(/\n\n+/);
+  const refs = lines.map(line=>line.match(/^(.+)〔([A-Z0-9][A-Z0-9_-]{0,63}) · 原片 (0|-?[1-9][0-9]{0,18})〕$/u));
+  for(const [index,ref] of refs.entries()){
+    // 缺项说明没有引文。整批拒绝损坏的出处，不能只留下另一侧的依据。
+    if(!ref){
+      if(!note.test(lines[index])) return false;
+      continue;
+    }
+    const digits = ref[3].replace(/^-/,'');
+    const limit = ref[3].startsWith('-') ? '9223372036854775808' : '9223372036854775807';
+    if(digits.length === 19 && digits > limit) return false;
+  }
+  const verified = data.done_list.includes('答案已核验');
+  const fallback = data.done_list.includes('保守退出');
+  if((verified && fallback) || (!verified && lines.length) || !validTitle(code,title,verified,fallback)) return false;
+  if(verified && code !== 'unknown' && !refs.some(Boolean)) return false;
+  const labels = originLabels(refs,data.citation_origins,data.done_list);
+  progress(data.done_list,[]);
+  el('summary').textContent = title;
+  lines.forEach((line,i)=>{
+    const row = document.createElement('article');
+    const ref = refs[i];
+    row.textContent = ref ? ref[1] : line;
+    if(ref){
+      const source = document.createElement('small');
+      // 原片号可能超过 JS 安全整数，保留服务端返回的十进制原文。
+      source.textContent = ref[2]+' · 原片 '+ref[3];
+      row.append(source);
+      if(labels){
+        const origin = document.createElement('span');
+        origin.className = 'origin';
+        origin.textContent = labels.get(ref[3]);
+        row.append(origin);
+      }
+    }
+    el('evidence').append(row);
+  });
+  showState(outcomes.get(code),['no','unknown','conflict','clarify'].includes(code)?'warn':'');
+  return true;
+}
+
+let session;
+el('form').addEventListener('submit',async event=>{
+  event.preventDefault();
+  // 控制字符保留给目录复核，不能把不完整的输入改成可直接检索的问题。
+  const query = el('question').value.replace(/^[ \u3000]+|[ \u3000]+$/gu,'');
+  if(!query.trim() || el('run').disabled) return;
+  const stream = el('stream').checked;
+  el('run').disabled = true;
+  el('run').textContent = '正在核验…';
+  el('empty').hidden = el('process').hidden = true;
+  el('asked').hidden = false;
+  el('asked').textContent = query;
+  el('summary').textContent = '';
+  el('steps').replaceChildren();
+  el('evidence').replaceChildren();
+  showState('正在核验');
+  let source, idle, settled = false;
+
+  function finish(data, hint){
+    if(settled) return;
+    settled = true;
+    source?.close();
+    clearTimeout(idle);
+    try{
+      if(!publish(data)){
+        el('process').hidden = true;
+        showState('未完成','error');
+        el('summary').textContent = hint || '没有取得完整的核验结果，请稍后重试。';
+      }
+    }finally{
+      el('run').disabled = false;
+      el('run').textContent = '开始核验　→';
+    }
+  }
+
+  function renew(){
+    clearTimeout(idle);
+    idle = setTimeout(()=>finish(null),90000);
+  }
+
+  try{
+    const res = await fetch('/query',{
+      method:'POST', headers:{'Content-Type':'application/json','Prefer':'include="citation-origins"'},
+      body:JSON.stringify({query,is_stream:stream,session_id:session}),
+      signal:AbortSignal.timeout(90000)
+    });
+    if(!res.ok){
+      if([401,404].includes(res.status)){
+        session = undefined;
+        return finish(null,'会话已失效。请重新提交当前问题，开启新会话。');
+      }
+      if(res.status === 409) return finish(null,'上一条问题正在核验，请等待完成后再提交。');
+      if(res.status === 422) return finish(null,'请检查问题内容，输入 1 至 2000 个字符后再提交。');
+      if(res.status === 503) return finish(null,'核验服务暂时不可用，请稍后重试。');
+      return finish(null);
+    }
+    const result = await res.json();
+    if(typeof result?.session_id !== 'string' || !/^[a-f0-9]{48}$/.test(result.session_id) ||
+       (session && result.session_id !== session)) return finish(null);
+    session = result.session_id;
+    if(!stream) return finish(result);
+    if(typeof result.task_id !== 'string' || !/^q_[a-f0-9]{32}$/.test(result.task_id)) return finish(null);
+    source = new EventSource('/stream/'+result.task_id);
+    renew();
+    source.addEventListener('progress',e=>{
+      if(settled) return;
+      try{
+        const frame = JSON.parse(e.data);
+        if(progress(frame.done_list,frame.running_list)) renew();
+      }catch(_){}
+    });
+    source.addEventListener('final',e=>{
+      if(settled) return;
+      try{finish(JSON.parse(e.data))}catch(_){finish(null)}
+    });
+    source.addEventListener('error',()=>finish(null));
+  }catch(_){
+    finish(null);
+  }
+});
+</script>
+</body>
+</html>

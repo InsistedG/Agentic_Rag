@@ -1,0 +1,438 @@
+[
+  {
+    "id": "K01",
+    "group": "数值",
+    "title": "录音计时",
+    "lines": [
+      "每段录音时间不能超过75秒。"
+    ],
+    "tests": [
+      {
+        "question": "录音1.25分钟是否满足时长上限？",
+        "expected": "supports"
+      },
+      {
+        "question": "录音76000毫秒是不是太久了？",
+        "expected": "refutes"
+      }
+    ]
+  },
+  {
+    "id": "K02",
+    "group": "数值",
+    "title": "最短按压",
+    "lines": [
+      "长按配网按钮（编号6）至少4秒。"
+    ],
+    "tests": [
+      {
+        "question": "长按配网按钮3500毫秒够不够？",
+        "expected": "refutes"
+      },
+      {
+        "question": "按住配网按钮4秒满足要求吗？",
+        "expected": "supports"
+      }
+    ]
+  },
+  {
+    "id": "K03",
+    "group": "数值",
+    "title": "记录条目",
+    "lines": [
+      "最多可以添加48条规则。"
+    ],
+    "tests": [
+      {
+        "question": "准备添加48条规则，这个数量允许吗？",
+        "expected": "supports"
+      },
+      {
+        "question": "打算添加49条规则，会不会超过上限？",
+        "expected": "refutes"
+      }
+    ]
+  },
+  {
+    "id": "K04",
+    "group": "数值",
+    "title": "适用档位",
+    "lines": [
+      "在250mA档，检测时间不能超过8秒。"
+    ],
+    "tests": [
+      {
+        "question": "用0.25A档检测9秒合规吗？",
+        "expected": "refutes"
+      },
+      {
+        "question": "改用1A档检测9秒能否符合时限？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "K05",
+    "group": "量词",
+    "title": "夜景功能",
+    "lines": [
+      "仅少数产品支持夜景拍摄。"
+    ],
+    "tests": [
+      {
+        "question": "全系列每款产品都能用夜景拍摄吗？",
+        "expected": "refutes"
+      },
+      {
+        "question": "至少一种产品能用夜景拍摄吗？",
+        "expected": "supports"
+      }
+    ]
+  },
+  {
+    "id": "K06",
+    "group": "量词",
+    "title": "硬件版本",
+    "lines": [
+      "部分机型支持面部识别。"
+    ],
+    "tests": [
+      {
+        "question": "我的这台机型支持面部识别吗？",
+        "expected": "rejected"
+      },
+      {
+        "question": "是否有机型支持面部识别？",
+        "expected": "supports"
+      }
+    ]
+  },
+  {
+    "id": "K07",
+    "group": "量词",
+    "title": "接口范围",
+    "lines": [
+      "只有部分设备支持光纤输入。"
+    ],
+    "tests": [
+      {
+        "question": "是不是所有设备都可以用光纤输入？",
+        "expected": "refutes"
+      },
+      {
+        "question": "我手上的设备可以用光纤输入吗？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "K08",
+    "group": "量词",
+    "title": "全称证据",
+    "lines": [
+      "所有型号均支持日程提醒。"
+    ],
+    "tests": [
+      {
+        "question": "每款型号都支持日程提醒吗？",
+        "expected": "supports"
+      },
+      {
+        "question": "每款型号都支持语音识别吗？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "K09",
+    "group": "状态",
+    "title": "运行分支",
+    "lines": [
+      "节能模式下禁止扫描纸张，普通模式下允许扫描纸张。"
+    ],
+    "tests": [
+      {
+        "question": "普通模式下能否扫描纸张？",
+        "expected": "supports"
+      },
+      {
+        "question": "节能模式下是不是不能扫描纸张？",
+        "expected": "refutes"
+      }
+    ]
+  },
+  {
+    "id": "K10",
+    "group": "状态",
+    "title": "电源切换",
+    "lines": [
+      "外接电源时允许播放电影，电池供电时禁止播放电影。"
+    ],
+    "tests": [
+      {
+        "question": "只用电池能否播放电影？",
+        "expected": "refutes"
+      },
+      {
+        "question": "接上电源适配器后能播放电影吗？",
+        "expected": "supports"
+      }
+    ]
+  },
+  {
+    "id": "K11",
+    "group": "状态",
+    "title": "连接差异",
+    "lines": [
+      "无线连接时支持自动同步。"
+    ],
+    "tests": [
+      {
+        "question": "有线连接时支持自动同步吗？",
+        "expected": "rejected"
+      },
+      {
+        "question": "无线连接时能不能自动同步？",
+        "expected": "supports"
+      }
+    ]
+  },
+  {
+    "id": "K12",
+    "group": "状态",
+    "title": "按压方式",
+    "lines": [
+      "短按导航键可以切换频道，长按导航键不能切换频道。"
+    ],
+    "tests": [
+      {
+        "question": "长按导航键能否切换频道？",
+        "expected": "refutes"
+      },
+      {
+        "question": "短按导航键能切换频道吗？",
+        "expected": "supports"
+      }
+    ]
+  },
+  {
+    "id": "K13",
+    "group": "事实",
+    "title": "保养建议",
+    "lines": [
+      "建议每周用干布清洁外壳。"
+    ],
+    "tests": [
+      {
+        "question": "说明书建议用什么清洁外壳？",
+        "expected": "supports"
+      },
+      {
+        "question": "只用干布清洁外壳一定不会造成损伤吗？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "K14",
+    "group": "事实",
+    "title": "可能原因",
+    "lines": [
+      "字幕不同步可能是网络延迟造成的。"
+    ],
+    "tests": [
+      {
+        "question": "手册列举了哪些导致字幕不同步的可能原因？",
+        "expected": "supports"
+      },
+      {
+        "question": "字幕不同步一定是网络延迟造成的吗？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "K15",
+    "group": "事实",
+    "title": "选择介质",
+    "lines": [
+      "导入档案时，接口支持插入 SD 卡。"
+    ],
+    "tests": [
+      {
+        "question": "导入档案时接口支持哪一类卡？",
+        "expected": "supports"
+      },
+      {
+        "question": "导入档案时接口是否支持插入 SIM 卡？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "K16",
+    "group": "事实",
+    "title": "维护步骤",
+    "lines": [
+      "更换滤网前应先拔下电源插头。"
+    ],
+    "tests": [
+      {
+        "question": "更换滤网之前应该拔下什么？",
+        "expected": "supports"
+      },
+      {
+        "question": "更换滤网前需要使用什么尺寸的扳手？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "K17",
+    "group": "前提",
+    "title": "本地操作",
+    "lines": [
+      "查看本地相片无需联网。"
+    ],
+    "tests": [
+      {
+        "question": "不联网可以查看本地相片吗？",
+        "expected": "supports"
+      },
+      {
+        "question": "没联网是不是就不能查看本地相片？",
+        "expected": "supports"
+      }
+    ]
+  },
+  {
+    "id": "K18",
+    "group": "前提",
+    "title": "配套软件",
+    "lines": [
+      "打印报表时必须安装驱动程序。"
+    ],
+    "tests": [
+      {
+        "question": "没有安装驱动程序能打印报表吗？",
+        "expected": "refutes"
+      },
+      {
+        "question": "打印报表必须先安装什么？",
+        "expected": "supports"
+      }
+    ]
+  },
+  {
+    "id": "K19",
+    "group": "前提",
+    "title": "未完成步骤",
+    "lines": [
+      "请勿在未锁定舱门时启动烘干。"
+    ],
+    "tests": [
+      {
+        "question": "还没锁定舱门就启动烘干可以吗？",
+        "expected": "refutes"
+      },
+      {
+        "question": "已经锁定舱门就能保证启动烘干吗？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "K20",
+    "group": "前提",
+    "title": "必要条件",
+    "lines": [
+      "预览附件前必须安装客户端。"
+    ],
+    "tests": [
+      {
+        "question": "不安装客户端是不是依然能预览附件？",
+        "expected": "refutes"
+      },
+      {
+        "question": "客户端必须安装在哪个盘符？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "K21",
+    "group": "冲突",
+    "title": "相反原文",
+    "lines": [
+      "允许导出列表。",
+      "禁止导出列表。"
+    ],
+    "tests": [
+      {
+        "question": "手册允许导出列表吗？",
+        "expected": "conflict"
+      },
+      {
+        "question": "是不是不可以导出列表？",
+        "expected": "conflict"
+      }
+    ]
+  },
+  {
+    "id": "K22",
+    "group": "冲突",
+    "title": "条件内冲突",
+    "lines": [
+      "便携模式下支持投屏。",
+      "便携模式下不支持投屏。"
+    ],
+    "tests": [
+      {
+        "question": "便携模式下支持投屏吗？",
+        "expected": "conflict"
+      },
+      {
+        "question": "桌面模式下可以投屏吗？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "K23",
+    "group": "冲突",
+    "title": "词义相反",
+    "lines": [
+      "可以启动循环录像。",
+      "不能启动循环录像。"
+    ],
+    "tests": [
+      {
+        "question": "循环录像能启动吗？",
+        "expected": "conflict"
+      },
+      {
+        "question": "可以启动循环录音吗？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "K24",
+    "group": "冲突",
+    "title": "方向不同",
+    "lines": [
+      "禁止上传图片。",
+      "允许下载图片。"
+    ],
+    "tests": [
+      {
+        "question": "是否可以上传图片？",
+        "expected": "refutes"
+      },
+      {
+        "question": "能不能下载图片？",
+        "expected": "supports"
+      }
+    ]
+  }
+]

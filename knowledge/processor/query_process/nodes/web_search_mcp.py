@@ -8,7 +8,7 @@ import json
 import asyncio
 from typing import Any
 
-from knowledge.processor.query_process.base import BaseNode, setup_logging
+from knowledge.processor.query_process.base import BaseNode, DispatchFailure, setup_logging
 from knowledge.processor.query_process.state import QueryGraphState
 
 
@@ -22,38 +22,46 @@ class WebSearchMcpNode(BaseNode):
     name = "web_search_mcp"
 
     def process(self, state: QueryGraphState) -> QueryGraphState:
-        self.log_step("step_1", "获取查询内容")
-        query = state.get("rewritten_query", "")
-        docs: list = []
+        query = state.get("original_query", "").strip()
+        if (not query or query != state.get("rewritten_query", "").strip()
+                or query not in self.config.web_public_queries):
+            return {"web_search_docs": [], "_status": "skipped", "_reason": "web_not_allowed"}
 
-        if not query:
-            self.logger.warning("查询内容为空，跳过网络搜索")
-            return {}
+        async def search():
+            from knowledge.tools.milvus_utils import query_deadline
+            import time
+            deadline = query_deadline.get()
+            remaining = deadline - time.monotonic() if deadline is not None else self.config.web_timeout_s
+            if remaining <= 0:
+                raise TimeoutError
+            async with asyncio.timeout(remaining):
+                if hasattr(self, "diagnostics"):
+                    self._remaining = remaining
+                return await self._mcp_call(query)
 
-        self.log_step("step_2", f"执行 MCP 搜索: {query}")
-        try:
-            result = asyncio.run(self._mcp_call(query))
-            if result:
-                pages = result.get("pages") or []
-                for item in pages:
-                    snippet = (item.get("snippet") or "").strip()
-                    url = (item.get("url") or "").strip()
-                    title = (item.get("title") or "").strip()
-                    if not snippet:
-                        continue
-                    docs.append({
-                        "title": title,
-                        "url": url,
-                        "snippet": snippet,
-                    })
-
-                self.log_step("step_3", f"搜索完成，返回 {len(docs)} 条结果")
-        except Exception as e:
-            self.logger.error(f"MCP 搜索失败: {e}")
-
-        if docs:
-            return {"web_search_docs": docs}
-        return {}
+        result = asyncio.run(search())
+        docs = []
+        governed = hasattr(self, "diagnostics")
+        if governed and (not isinstance(result, dict) or not isinstance(result.get("pages"), list)):
+            raise ValueError("invalid_response")
+        invalid = blank = 0
+        for rank, item in enumerate((result or {}).get("pages") or [], 1):
+            if governed and (not isinstance(item, dict) or "snippet" not in item
+                             or any(item.get(k) is not None and not isinstance(item[k], str)
+                                    for k in ("snippet", "title", "url"))):
+                invalid += 1
+                continue
+            snippet = (item.get("snippet") or "").strip()
+            if snippet:
+                docs.append({"snippet": snippet, "url": (item.get("url") or "").strip(),
+                             "title": (item.get("title") or "").strip()})
+                if governed:
+                    docs[-1]["_rank"] = rank
+            else:
+                blank += 1
+        if governed:
+            self.diagnostics.update(invalid=invalid, blank=blank, valid=len(docs))
+        return {"web_search_docs": docs}
 
     async def _mcp_call(self, query: str) -> Any:
         """调用 MCP 搜索服务。
@@ -63,29 +71,40 @@ class WebSearchMcpNode(BaseNode):
         """
         from agents.mcp import MCPServerStreamableHttp
 
+        timeout = getattr(self, "_remaining", self.config.web_timeout_s)
         mcp_client = MCPServerStreamableHttp(
             name="通用搜索",
             params={
                 "url": self.config.mcp_dashscope_base_url,
                 "headers": {"Authorization": f"Bearer {self.config.openai_api_key}"},
-                "timeout": 300,
-                "sse_read_timeout": 300,
+                "timeout": timeout,
+                "sse_read_timeout": timeout,
             },
             cache_tools_list=True,
-            client_session_timeout_seconds=30,
+            client_session_timeout_seconds=timeout,
         )
+        failed = True
         try:
             await mcp_client.connect()
             execute_result = await mcp_client.call_tool(
                 tool_name="bailian_web_search",
                 arguments={"query": query, "count": 5},
             )
-            if not execute_result or not execute_result.content:
-                return None
-            raw_text = execute_result.content[0].text
-            return json.loads(raw_text)
+            if hasattr(self, "diagnostics") and getattr(execute_result, "isError", False):
+                raise ValueError("invalid_response")
+            response = (json.loads(execute_result.content[0].text)
+                        if execute_result and execute_result.content else None)
+            failed = False
+            return response
         finally:
-            await mcp_client.cleanup()
+            try:
+                await mcp_client.cleanup()
+            except Exception:
+                if not hasattr(self, "diagnostics"):
+                    raise
+                self.diagnostics["cleanup_failed"] = 1
+                if not failed:
+                    raise DispatchFailure("cleanup_failed") from None
 
 
 # ================================================================== #

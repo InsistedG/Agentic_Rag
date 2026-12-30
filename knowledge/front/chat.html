@@ -99,6 +99,11 @@
       cursor:pointer;
     }
     .btn:disabled{opacity:.6;cursor:not-allowed}
+    #historyBanner:not([hidden]){
+      display:flex;align-items:center;justify-content:space-between;gap:10px;
+      padding:10px 18px;color:var(--text);background:var(--bubble-bot);font-size:14px;
+    }
+    #historyRetry{flex-shrink:0}
 
     .chat{
       flex:1;
@@ -321,6 +326,10 @@
       </div>
     </div>
 
+    <div id="historyBanner" role="status" hidden>
+      <span id="historyNotice"></span>
+      <button class="btn" id="historyRetry" hidden>重新加载</button>
+    </div>
     <div class="chat" id="chat">
       <div class="dayline">今天</div>
       <div class="msg bot">
@@ -340,8 +349,7 @@
   </div>
 
   <script>
-    // 默认同源；如你把页面单独打开（file://），可改成 http://127.0.0.1:8001
-    const API_BASE = `${location.protocol}//${location.host}`.includes('http') ? `${location.protocol}//${location.host}` : 'http://127.0.0.1:8001';
+    const API_BASE = location.origin;
     const chatEl = document.getElementById('chat');
     const inputEl = document.getElementById('input');
     const sendBtn = document.getElementById('send');
@@ -350,9 +358,20 @@
 
     // Session ID Logic
     let sessionId = localStorage.getItem('kb_session_id');
-    if (!sessionId) {
-      sessionId = 'sess-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
-      localStorage.setItem('kb_session_id', sessionId);
+    let generation = null;
+    class PageNotice extends Error {}
+    function checkAccess(res){
+      if(res.status === 401 || res.status === 404){
+        if(confirm('会话已失效或无法验证归属。是否新建会话？')){
+          if(localStorage.getItem('kb_session_id') === sessionId) localStorage.removeItem('kb_session_id');
+          sessionId = null;
+          location.reload();
+        }
+        throw new PageNotice('会话不可用，请确认后新建会话。');
+      }
+      if(res.status === 403) throw new PageNotice('请从本站打开聊天页面。');
+      if(res.status === 409) throw new PageNotice('当前会话正在处理其他请求，请稍后再试。');
+      if(!res.ok) throw new PageNotice('请求失败，请稍后重试。');
     }
 
     function scrollToBottom(){
@@ -369,10 +388,20 @@
       return d.toLocaleTimeString('zh-CN', {hour:'2-digit', minute:'2-digit'});
     }
     function formatTime(ts){
-      if(!ts) return nowTime();
-      const d = new Date(Number(ts) * 1000);
-      if(Number.isNaN(d.getTime())) return nowTime();
-      return d.toLocaleTimeString('zh-CN', {hour:'2-digit', minute:'2-digit'});
+      let d;
+      if(typeof ts === 'number' || (typeof ts === 'string' && /^-?\d+(?:\.\d+)?$/.test(ts))){
+        d = new Date(Number(ts) * 1000);
+      }else{
+        // Mongo 中的 UTC 时间经驱动读取后可能没有偏移标记。只接受接口的 ISO 格式。
+        const iso = /^(\d{4}-\d{2}-\d{2})T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,6})?(Z|[+-]\d{2}:\d{2})?$/;
+        const match = typeof ts === 'string' && ts.match(iso);
+        if(!match) return '';
+        const day = new Date(match[1] + 'T00:00:00Z');
+        if(Number.isNaN(day.getTime()) || day.toISOString().slice(0,10) !== match[1]) return '';
+        d = new Date(match[2] ? ts : ts + 'Z');
+      }
+      if(Number.isNaN(d.getTime())) return '';
+      return d.toLocaleTimeString('zh-CN', {hour:'2-digit', minute:'2-digit', hourCycle:'h23'});
     }
     function escapeHtml(str){
       return String(str)
@@ -637,7 +666,7 @@
           <div class="avatar bot">问器</div>
           <div style="min-width: 180px;">
             <div class="bubble">
-              <span class="typing"><span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
+              <span class="typing">生成中<span class="dot"></span><span class="dot"></span><span class="dot"></span></span>
               <details class="progress" open>
                 <summary>阶段进度（等待中）</summary>
                 <ul></ul>
@@ -688,7 +717,7 @@
     function finalizeBotAnswer(botMsgEl, answer, error, imageUrls){
       const bubble = botMsgEl.querySelector('.bubble');
       const progress = botMsgEl.querySelector('details.progress');
-      const err = (error || '').trim();
+      const err = error === 'query_failed' ? '请稍后重试，或重新发送问题。' : (error || '').trim();
 
       if(err){
         const progressEl = progress ? progress : null;
@@ -699,7 +728,7 @@
         bubble.textContent = '';
         const errEl = document.createElement('div');
         errEl.className = 'answer';
-        errEl.textContent = `抱歉，本次处理失败：\n${err}`;
+        errEl.textContent = `本次回答未完成：\n${err}`;
         bubble.appendChild(errEl);
         if(progressEl) bubble.appendChild(progressEl);
         return;
@@ -718,221 +747,181 @@
       if(progressEl) bubble.appendChild(progressEl);
     }
 
+    const historyBanner = document.getElementById('historyBanner');
+    const historyNotice = document.getElementById('historyNotice');
+    const historyRetry = document.getElementById('historyRetry');
+    let historyState = 'initial';
+
+    function historyUnavailable(){
+      historyState = 'failed';
+      const changed = localStorage.getItem('kb_session_id') !== sessionId;
+      historyNotice.textContent = changed ? '会话已在其他页面切换，请刷新后核对记录。'
+        : '未能确认会话版本，请重新加载后核对记录。';
+      if(inputEl.value) historyNotice.textContent += changed ? '刷新前请保存草稿。' : '草稿已保留。';
+      historyBanner.hidden = false;
+      historyRetry.hidden = changed;
+      btnClear.disabled = true;
+    }
+
     async function loadHistory(){
+      if(!sessionId || !['initial','failed'].includes(historyState)) return;
+      const sid = sessionId;
+      historyState = 'loading';
+      sendBtn.disabled = btnClear.disabled = true;
+      historyBanner.hidden = false;
+      historyRetry.hidden = true;
+      historyNotice.textContent = '正在加载会话记录…';
       try{
-        const res = await fetch(`${API_BASE}/history/${sessionId}`);
-        if(!res.ok) return;
+        const res = await fetch(API_BASE + '/history/' + encodeURIComponent(sid), {
+          signal: AbortSignal.timeout(15000)
+        });
+        if(localStorage.getItem('kb_session_id') !== sid) throw new Error();
+        checkAccess(res);
         const data = await res.json();
-        const items = Array.isArray(data.items) ? data.items : [];
-        if(items.length === 0) return;
-        // 保留首条欢迎消息，其余先清空再渲染历史
+        if(sid !== sessionId || localStorage.getItem('kb_session_id') !== sid ||
+           data.session_id !== sid || !Number.isSafeInteger(data.generation) || data.generation < 1 ||
+           !Array.isArray(data.items) || !data.items.every(item =>
+             item && ['user','assistant'].includes(item.role) && typeof item.text === 'string')){
+          throw new Error();
+        }
         const nodes = Array.from(chatEl.querySelectorAll('.msg'));
-        for(let i=1;i<nodes.length;i++) nodes[i].remove();
-        for(const item of items){
-          if(item.role === 'user'){
-            addUserMsgWithTime(item.text || '', item.ts);
-          }else{
-            addBotMsgWithTime(item.text || '', item.ts, item.image_urls || []);
-          }
+        for(const node of nodes.slice(1)) node.remove();
+        for(const item of data.items){
+          if(item.role === 'user') addUserMsgWithTime(item.text, item.ts);
+          else addBotMsgWithTime(item.text, item.ts, item.image_urls || []);
         }
         scrollToBottom();
-      }catch(_){}
-    }
-
-    async function submitQuery(text){
-      const isStream = streamToggle.checked;
-      const res = await fetch(`${API_BASE}/query`, {
-        method: 'POST',
-        headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({
-          query: text,
-          session_id: sessionId,
-          is_stream: isStream
-        })
-      });
-      if(!res.ok){
-        const msg = await res.text();
-        throw new Error(msg || '请求失败');
+        generation = data.generation;
+        historyState = 'ready';
+        historyBanner.hidden = true;
+        sendBtn.disabled = btnClear.disabled = false;
+      }catch(_){
+        historyUnavailable();
       }
-      return await res.json();
     }
+    historyRetry.addEventListener('click', loadHistory);
 
-    async function poll(taskId, botMsgEl){
-      const typing = botMsgEl.querySelector('.typing');
-      const interval = setInterval(async () => {
-        try{
-          const res = await fetch(`${API_BASE}/status/${taskId}`);
-          const data = await res.json();
-          renderProgress(botMsgEl, data.done_list, data.running_list, data.status);
-
-          if(data.status === 'completed'){
-            if(typing) typing.remove();
-            finalizeBotAnswer(botMsgEl, data.answer, data.error, data.image_urls || []);
-            clearInterval(interval);
-            sendBtn.disabled = false;
-          }else if(data.status === 'failed'){
-            if(typing) typing.remove();
-            finalizeBotAnswer(botMsgEl, data.answer, data.error || 'failed', data.image_urls || []);
-            clearInterval(interval);
-            sendBtn.disabled = false;
-          }
-        }catch(e){
-          // 轮询错误不立刻终止，让用户稍后重试
-        }
-      }, 1200);
+    async function submitQuery(text, isStream){
+      const res = await fetch(API_BASE + '/query', {
+        method: 'POST',
+        signal: AbortSignal.timeout(90000),
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({query:text, session_id:sessionId || undefined, is_stream:isStream})
+      });
+      checkAccess(res);
+      const data = await res.json();
+      if(localStorage.getItem('kb_session_id') !== sessionId ||
+         (sessionId && data?.generation !== generation)){
+        historyUnavailable();
+        throw new PageNotice('会话已更新，请重新加载并核对记录。');
+      }
+      if(!data || typeof data.session_id !== 'string' || !/^[a-f0-9]{48}$/.test(data.session_id) ||
+         !Number.isSafeInteger(data.generation) || data.generation < 1 ||
+         (sessionId && data.session_id !== sessionId) ||
+         (isStream && (typeof data.task_id !== 'string' || !/^q_[a-f0-9]{32}$/.test(data.task_id)))){
+        throw new Error();
+      }
+      sessionId = data.session_id;
+      generation = data.generation;
+      localStorage.setItem('kb_session_id', sessionId);
+      return data;
     }
 
     async function onSend(){
-      console.log('[perf] A onSend start', performance.now());
       const text = (inputEl.value || '').trim();
-      if(!text) return;
+      if(!text || sendBtn.disabled || btnClear.disabled) return;
+      if(localStorage.getItem('kb_session_id') !== sessionId){
+        historyUnavailable();
+        sendBtn.disabled = true;
+        return;
+      }
+      const isStream = streamToggle.checked;
       inputEl.value = '';
       addUserMsg(text);
-      // 折叠之前所有消息的进度条
       document.querySelectorAll('details.progress').forEach(d => d.removeAttribute('open'));
       const botMsgEl = addBotMsgSkeleton();
       sendBtn.disabled = true;
+      let stream, timer, settled = false;
+
+      // 所有回调只拥有本次消息。关闭连接后，已排队的事件仍然可能到达。
+      function finish(data, notice){
+        if(settled) return;
+        settled = true;
+        clearTimeout(timer);
+        stream?.close();
+        const success = data?.status === 'completed' && !data.error && data.outcome !== 'failed'
+          && typeof data.answer === 'string' && data.answer.trim().length > 0;
+        try{
+          renderProgress(botMsgEl, data?.done_list, [], success ? 'completed' : 'failed');
+          if(success){
+            const images = Array.isArray(data.image_urls) ? data.image_urls : [];
+            finalizeBotAnswer(botMsgEl, data.answer, '', images);
+          }else{
+            const reason = data?.error === 'query_failed' ? 'query_failed' :
+              notice || '请稍后重试，或重新发送问题。';
+            finalizeBotAnswer(botMsgEl, '', reason, []);
+          }
+        }catch(_){
+          finalizeBotAnswer(botMsgEl, '', '回答显示失败，请稍后重试。', []);
+        }finally{
+          sendBtn.disabled = historyState === 'failed';
+        }
+      }
+
+      function renew(){
+        clearTimeout(timer);
+        timer = setTimeout(() => finish(null, '等待超时，未能确认最终结果。'), 90000);
+      }
 
       try{
-        const isStream = streamToggle.checked;
-        console.log('[perf] B submitQuery start', performance.now(), { isStream });
-        const data = await submitQuery(text);
-        console.log('[perf] B submitQuery end', performance.now(), data);
-        
-        // 渲染初始状态
         renderProgress(botMsgEl, [], [], 'pending');
-
-        if (!isStream) {
-          // 非流式：直接拿到结果
-          // data: { session_id, answer, done_list, error, message }
-          renderProgress(botMsgEl, data.done_list || [], [], 'completed');
-          finalizeBotAnswer(botMsgEl, data.answer, data.error, data.image_urls || []);
-          sendBtn.disabled = false;
-          return;
-        }
-
-        // 流式：SSE
-        const { task_id } = data;
-        
+        const data = await submitQuery(text, isStream);
+        if(!isStream) return finish(data);
         const bubble = botMsgEl.querySelector('.bubble');
-        let answerEl = bubble.querySelector('.answer');
-        if(!answerEl){
-          answerEl = document.createElement('div');
-          answerEl.className = 'answer';
-          bubble.insertBefore(answerEl, bubble.firstChild);
-        }
-
-        const es = new EventSource(`${API_BASE}/stream/${task_id}`);
-        console.log('[perf] C EventSource created', performance.now(), { task_id });
+        const answerEl = document.createElement('div');
+        answerEl.className = 'answer';
+        bubble.insertBefore(answerEl, bubble.firstChild);
         let rawAnswerText = '';
+        stream = new EventSource(API_BASE + '/stream/' + data.task_id);
+        renew();
 
-        es.addEventListener('node_log', (e) => {
-          try{
-            const d = JSON.parse(e.data || '{}');
-            if(d.msg){
-              const ul = botMsgEl.querySelector('details.progress ul');
-              if(ul){
-                const li = document.createElement('li');
-                li.textContent = '📋 ' + d.msg;
-                li.style.color = '#81e6d9';
-                ul.appendChild(li);
-                scrollIfAtBottom();
-              }
+        function listen(event, consume){
+          stream.addEventListener(event, e => {
+            if(settled) return;
+            try{
+              if(consume(JSON.parse(e.data)) && !settled) renew();
+            }catch(_){
+              if(event === 'final') finish(null);
             }
-          }catch(_){}
+          });
+        }
+        listen('node_log', d => {
+          if(typeof d?.msg !== 'string' || !d.msg) return;
+          const ul = botMsgEl.querySelector('details.progress ul');
+          if(!ul) return;
+          const li = document.createElement('li');
+          li.textContent = '📋 ' + d.msg;
+          li.style.color = '#81e6d9';
+          ul.appendChild(li);
+          scrollIfAtBottom();
+          return true;
         });
-
-        es.addEventListener('progress', (e) => {
-          try{
-            const d = JSON.parse(e.data || '{}');
-            renderProgress(botMsgEl, d.done_list, d.running_list, d.status);
-            // 当进度状态已完成时，提前结束“...”等待态
-            if(d && d.status === 'completed'){
-              const typing = botMsgEl.querySelector('.typing');
-              if(typing) typing.remove();
-              // 防止后端未发送 final 导致按钮一直禁用
-              sendBtn.disabled = false;
-            }
-          }catch(_){}
+        listen('progress', d => {
+          if(!Array.isArray(d?.done_list) && !Array.isArray(d?.running_list)) return;
+          renderProgress(botMsgEl, d.done_list, d.running_list, 'processing');
+          return true;
         });
-
-        es.addEventListener('delta', (e) => {
-          try{
-            const d = JSON.parse(e.data || '{}');
-            const delta = d.delta || '';
-            if(delta){
-              rawAnswerText += delta;
-              // 即使后端未发送 final，也尽可能在流式过程中渲染图片
-              renderAnswerWithImages(answerEl, rawAnswerText, []);
-              scrollIfAtBottom();
-            }
-          }catch(_){}
+        listen('delta', d => {
+          if(typeof d?.delta !== 'string' || !d.delta) return;
+          rawAnswerText += d.delta;
+          renderAnswerWithImages(answerEl, rawAnswerText, []);
+          scrollIfAtBottom();
+          return true;
         });
-
-        es.addEventListener('final', (e) => {
-          const typing = botMsgEl.querySelector('.typing');
-          if(typing) typing.remove();
-
-          let d = {};
-          try{ d = JSON.parse(e.data || '{}'); }catch(_){ d = {}; }
-          renderProgress(botMsgEl, d.done_list || [], [], d.status || 'completed');
-
-          // 收起进度条
-          const progress = botMsgEl.querySelector('details.progress');
-          if(progress) progress.removeAttribute('open');
-
-          const err = (d && (d.error || (d.status === 'failed' ? (d.answer || 'failed') : ''))) || '';
-          if(err){
-            finalizeBotAnswer(botMsgEl, d.answer || rawAnswerText || '', err, d.image_urls || []);
-          }else{
-            const finalText = (d && typeof d.answer === 'string' && d.answer.trim().length > 0) ? d.answer : (rawAnswerText || answerEl.textContent || '');
-            renderAnswerWithImages(answerEl, finalText, d.image_urls || []);
-          }
-          es.close();
-          sendBtn.disabled = false;
-        });
-
-        es.addEventListener('final_answer', (e) => {
-           // 响应用户的 final_answer 信号，确保图片渲染
-          const typing = botMsgEl.querySelector('.typing');
-          if(typing) typing.remove();
-          const progress = botMsgEl.querySelector('details.progress');
-          if(progress) progress.removeAttribute('open');
-          
-          try{
-            const d = JSON.parse(e.data || '{}');
-            const finalText = (d && typeof d.answer === 'string' && d.answer.trim().length > 0) ? d.answer : (rawAnswerText || answerEl.textContent || '');
-            renderAnswerWithImages(answerEl, finalText, d.image_urls || []);
-          }catch(_){}
-          es.close();
-          sendBtn.disabled = false;
-        });
-
-        es.addEventListener('error', (e) => {
-          const typing = botMsgEl.querySelector('.typing');
-          if(typing) typing.remove();
-          // 收起进度条
-          const progress = botMsgEl.querySelector('details.progress');
-          if(progress) progress.removeAttribute('open');
-
-          try{
-            const msg = e && e.data ? (JSON.parse(e.data).error || 'SSE 连接中断/失败') : 'SSE 连接中断/失败';
-            rawAnswerText += `\n\n（错误：${msg}）`;
-            renderAnswerWithImages(answerEl, rawAnswerText, []);
-          }catch(_){
-            rawAnswerText += `\n\n（错误：SSE 连接中断/失败）`;
-            renderAnswerWithImages(answerEl, rawAnswerText, []);
-          }
-          es.close();
-          sendBtn.disabled = false;
-        });
+        listen('final', finish);
+        stream.addEventListener('error', () => finish(null, '连接已断开，未能确认最终结果。'));
       }catch(e){
-        const bubble = botMsgEl.querySelector('.bubble');
-        const progress = botMsgEl.querySelector('details.progress');
-        const typing = botMsgEl.querySelector('.typing');
-        if(typing) typing.remove();
-        bubble.innerHTML = `请求失败：${escapeHtml(e.message || e)}\n\n` + progress.outerHTML;
-        sendBtn.disabled = false;
+        finish(null, e instanceof PageNotice ? e.message : '请求未完成，请稍后重试。');
       }
     }
 
@@ -944,23 +933,54 @@
       }
     });
     btnClear.addEventListener('click', async () => {
-      if(!confirm('确定要清空当前会话的历史记录吗？这将无法恢复。')) return;
-
-      try {
-        const res = await fetch(`${API_BASE}/history/${sessionId}`, { method: 'DELETE' });
-        if(!res.ok) {
-           console.error("Failed to clear history backend, status:", res.status);
-           alert('服务端清空失败，仅清空本地显示');
-        }
-      } catch(e) {
-        console.error("Failed to clear history backend", e);
-        alert('服务端清空失败，仅清空本地显示');
+      if(!sessionId || sendBtn.disabled || btnClear.disabled) return;
+      const sid = sessionId;
+      const slot = 'kb_clear_' + sid;
+      if(!Number.isSafeInteger(generation) || generation < 1 || localStorage.getItem('kb_session_id') !== sid){
+        alert('会话已变更，请刷新并核对记录。');
+        return;
       }
-
-      // 清空除首条欢迎消息外的内容
-      const nodes = Array.from(chatEl.querySelectorAll('.msg'));
-      for(let i=1;i<nodes.length;i++) nodes[i].remove();
-      scrollToBottom();
+      const saved = localStorage.getItem(slot);
+      if(!confirm(saved ? '重试上次清理？只会重试原会话版本。' : '确定清空当前会话吗？')) return;
+      btnClear.disabled = true;
+      try {
+        if(localStorage.getItem(slot) !== saved || localStorage.getItem('kb_session_id') !== sid){
+          alert('会话已变更，请刷新并核对记录。');
+          return;
+        }
+        const op = saved ? JSON.parse(saved) : {key: crypto.randomUUID(), generation};
+        if(!Number.isSafeInteger(op.generation) || op.generation < 1 || op.generation > generation ||
+           typeof op.key !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(op.key)) throw new Error();
+        const record = JSON.stringify(op);
+        localStorage.setItem(slot, record);
+        function releaseRecord(){
+          if(localStorage.getItem(slot) === record) localStorage.removeItem(slot);
+        }
+        const res = await fetch(API_BASE + '/history/' + encodeURIComponent(sid), {
+          method: 'DELETE', signal: AbortSignal.timeout(30000),
+          headers: {'Idempotency-Key': op.key, 'If-Match': String(op.generation)}
+        });
+        if(res.status === 409){
+          releaseRecord();
+          alert('会话已更新，本次未清空。请刷新后重新确认。');
+          return;
+        }
+        checkAccess(res);
+        const data = await res.json();
+        if(!Number.isSafeInteger(data.generation) || data.generation <= op.generation) throw new Error();
+        if(res.status === 202 && data.status === 'pending'){
+          alert('旧记录已隔离，清理待重试。再次点击清空可重试原请求。');
+        }else if(res.status === 200 && data.status === 'completed'){
+          releaseRecord();
+        }else{
+          throw new Error();
+        }
+        location.reload();
+      } catch(_){
+        alert('未确认清理结果。请重试原请求。');
+      } finally {
+        btnClear.disabled = false;
+      }
     });
 
     loadHistory();
@@ -968,5 +988,3 @@
   </script>
 </body>
 </html>
-
-

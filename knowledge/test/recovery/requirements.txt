@@ -1,0 +1,7 @@
+# coding: utf-8
+# 仅限隔离恢复实验。在独立环境保留现有 LangGraph 版本。
+langgraph==1.2.2
+langgraph-checkpoint==4.1.1
+langgraph-checkpoint-sqlite==3.1.1
+aiosqlite==0.22.1
+sqlite-vec==0.1.9

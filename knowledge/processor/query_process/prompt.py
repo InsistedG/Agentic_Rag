@@ -15,9 +15,13 @@ ITEM_NAME_EXTRACT_TEMPLATE = """
 3. 如果无法确定商品名称，item_names 返回空列表。
 4. 请重新改写用户的问题（rewritten_query），使其成为包含商品名称的独立完整问题。
 
+5. 保留每个待比较或必须核实的型号，即使不完整也不能忽略。仅作为背景的配件放入 accessories，约束保留在改写里。
+6. 仅当本轮直接补充紧邻上一轮的型号追问时，将 resolves_previous 设为 true。保留此前已确认的比较对象。
 请直接返回JSON格式结果，格式如下：
 {{
     "item_names": ["商品A", "商品B"],
+    "accessories": [],
+    "resolves_previous": false,
     "rewritten_query": "关于商品A和商品B，..."
 }}"""
 

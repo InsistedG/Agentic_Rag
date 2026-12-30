@@ -1,0 +1,564 @@
+{
+  "methods": {
+    "agent": {
+      "n": 40,
+      "expected": 40,
+      "missing": 0,
+      "incomplete": 0,
+      "correct": 34,
+      "groups": {
+        "dual": 10,
+        "single": 12,
+        "unknown": 8,
+        "clarify": 4
+      },
+      "errors": 0,
+      "tool_errors": 0,
+      "source_errors": 0,
+      "unsupported": 0,
+      "zero_calls": 4,
+      "first": {
+        "n": 40,
+        "p50": 0.057,
+        "p95": 0.108
+      },
+      "terminal": {
+        "n": 40,
+        "p50": 3317.715,
+        "p95": 6437.554
+      },
+      "success": {
+        "n": 40,
+        "p50": 3317.715,
+        "p95": 6437.554
+      },
+      "failure": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "calls": 138,
+      "input": 154886,
+      "output": 5154,
+      "hit": 63209,
+      "usd": 0.017033577,
+      "repeats": {
+        "1": {
+          "n": 20,
+          "expected": 20,
+          "missing": 0,
+          "incomplete": 0,
+          "correct": 17,
+          "groups": {
+            "dual": 5,
+            "single": 6,
+            "unknown": 4,
+            "clarify": 2
+          },
+          "errors": 0,
+          "tool_errors": 0,
+          "source_errors": 0,
+          "unsupported": 0,
+          "zero_calls": 2,
+          "first": {
+            "n": 20,
+            "p50": 0.056,
+            "p95": 0.133
+          },
+          "terminal": {
+            "n": 20,
+            "p50": 3317.715,
+            "p95": 6282.536
+          },
+          "success": {
+            "n": 20,
+            "p50": 3317.715,
+            "p95": 6282.536
+          },
+          "failure": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "calls": 69,
+          "input": 77742,
+          "output": 2511,
+          "hit": 7033,
+          "usd": 0.012134049
+        },
+        "2": {
+          "n": 20,
+          "expected": 20,
+          "missing": 0,
+          "incomplete": 0,
+          "correct": 17,
+          "groups": {
+            "dual": 5,
+            "single": 6,
+            "unknown": 4,
+            "clarify": 2
+          },
+          "errors": 0,
+          "tool_errors": 0,
+          "source_errors": 0,
+          "unsupported": 0,
+          "zero_calls": 2,
+          "first": {
+            "n": 20,
+            "p50": 0.064,
+            "p95": 0.094
+          },
+          "terminal": {
+            "n": 20,
+            "p50": 3215.978,
+            "p95": 6437.554
+          },
+          "success": {
+            "n": 20,
+            "p50": 3215.978,
+            "p95": 6437.554
+          },
+          "failure": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "calls": 69,
+          "input": 77144,
+          "output": 2643,
+          "hit": 56176,
+          "usd": 0.004899528
+        }
+      }
+    },
+    "candidate": {
+      "n": 40,
+      "expected": 40,
+      "missing": 0,
+      "incomplete": 0,
+      "correct": 34,
+      "groups": {
+        "dual": 12,
+        "single": 10,
+        "unknown": 8,
+        "clarify": 4
+      },
+      "errors": 0,
+      "tool_errors": 0,
+      "source_errors": 0,
+      "unsupported": 0,
+      "zero_calls": 4,
+      "first": {
+        "n": 40,
+        "p50": 0.055,
+        "p95": 0.081
+      },
+      "terminal": {
+        "n": 40,
+        "p50": 3151.784,
+        "p95": 5349.108
+      },
+      "success": {
+        "n": 40,
+        "p50": 3151.784,
+        "p95": 5349.108
+      },
+      "failure": {
+        "n": 0,
+        "p50": null,
+        "p95": null
+      },
+      "calls": 116,
+      "input": 136343,
+      "output": 4935,
+      "hit": 52729,
+      "usd": 0.015661287,
+      "repeats": {
+        "1": {
+          "n": 20,
+          "expected": 20,
+          "missing": 0,
+          "incomplete": 0,
+          "correct": 17,
+          "groups": {
+            "dual": 6,
+            "single": 5,
+            "unknown": 4,
+            "clarify": 2
+          },
+          "errors": 0,
+          "tool_errors": 0,
+          "source_errors": 0,
+          "unsupported": 0,
+          "zero_calls": 2,
+          "first": {
+            "n": 20,
+            "p50": 0.049,
+            "p95": 0.074
+          },
+          "terminal": {
+            "n": 20,
+            "p50": 3011.41,
+            "p95": 5202.824
+          },
+          "success": {
+            "n": 20,
+            "p50": 3011.41,
+            "p95": 5202.824
+          },
+          "failure": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "calls": 58,
+          "input": 68164,
+          "output": 2442,
+          "hit": 7040,
+          "usd": 0.01065492
+        },
+        "2": {
+          "n": 20,
+          "expected": 20,
+          "missing": 0,
+          "incomplete": 0,
+          "correct": 17,
+          "groups": {
+            "dual": 6,
+            "single": 5,
+            "unknown": 4,
+            "clarify": 2
+          },
+          "errors": 0,
+          "tool_errors": 0,
+          "source_errors": 0,
+          "unsupported": 0,
+          "zero_calls": 2,
+          "first": {
+            "n": 20,
+            "p50": 0.06,
+            "p95": 0.082
+          },
+          "terminal": {
+            "n": 20,
+            "p50": 3238.182,
+            "p95": 5349.108
+          },
+          "success": {
+            "n": 20,
+            "p50": 3238.182,
+            "p95": 5349.108
+          },
+          "failure": {
+            "n": 0,
+            "p50": null,
+            "p95": null
+          },
+          "calls": 58,
+          "input": 68179,
+          "output": 2493,
+          "hit": 45689,
+          "usd": 0.005006367
+        }
+      }
+    }
+  },
+  "paired": {
+    "rows": [
+      {
+        "id": "N01",
+        "repeat": 1,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N02",
+        "repeat": 1,
+        "agent": false,
+        "candidate": true
+      },
+      {
+        "id": "N03",
+        "repeat": 1,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N04",
+        "repeat": 1,
+        "agent": false,
+        "candidate": false
+      },
+      {
+        "id": "N05",
+        "repeat": 1,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N06",
+        "repeat": 1,
+        "agent": false,
+        "candidate": false
+      },
+      {
+        "id": "N07",
+        "repeat": 1,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N08",
+        "repeat": 1,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N09",
+        "repeat": 1,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N10",
+        "repeat": 1,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N11",
+        "repeat": 1,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N12",
+        "repeat": 1,
+        "agent": true,
+        "candidate": false
+      },
+      {
+        "id": "N13",
+        "repeat": 1,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N14",
+        "repeat": 1,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N15",
+        "repeat": 1,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N16",
+        "repeat": 1,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N17",
+        "repeat": 1,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N18",
+        "repeat": 1,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N19",
+        "repeat": 1,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N20",
+        "repeat": 1,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N01",
+        "repeat": 2,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N02",
+        "repeat": 2,
+        "agent": false,
+        "candidate": true
+      },
+      {
+        "id": "N03",
+        "repeat": 2,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N04",
+        "repeat": 2,
+        "agent": false,
+        "candidate": false
+      },
+      {
+        "id": "N05",
+        "repeat": 2,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N06",
+        "repeat": 2,
+        "agent": false,
+        "candidate": false
+      },
+      {
+        "id": "N07",
+        "repeat": 2,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N08",
+        "repeat": 2,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N09",
+        "repeat": 2,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N10",
+        "repeat": 2,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N11",
+        "repeat": 2,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N12",
+        "repeat": 2,
+        "agent": true,
+        "candidate": false
+      },
+      {
+        "id": "N13",
+        "repeat": 2,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N14",
+        "repeat": 2,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N15",
+        "repeat": 2,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N16",
+        "repeat": 2,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N17",
+        "repeat": 2,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N18",
+        "repeat": 2,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N19",
+        "repeat": 2,
+        "agent": true,
+        "candidate": true
+      },
+      {
+        "id": "N20",
+        "repeat": 2,
+        "agent": true,
+        "candidate": true
+      }
+    ],
+    "lost": [
+      {
+        "id": "N12",
+        "repeat": 1
+      },
+      {
+        "id": "N12",
+        "repeat": 2
+      }
+    ],
+    "gained": [
+      {
+        "id": "N02",
+        "repeat": 1
+      },
+      {
+        "id": "N02",
+        "repeat": 2
+      }
+    ]
+  },
+  "semantic": {
+    "calibrated": false,
+    "controls": {
+      "expected": 12,
+      "valid": 12,
+      "correct": 11
+    },
+    "methods": {
+      "agent": {
+        "expected": 8,
+        "valid": 8,
+        "supported": 8
+      },
+      "candidate": {
+        "expected": 8,
+        "valid": 8,
+        "supported": 8
+      }
+    },
+    "billing": {
+      "calls": 28,
+      "input": 25542,
+      "output": 2090,
+      "hit": 19191,
+      "usd": 0.002264223
+    },
+    "passed": false
+  },
+  "blockers": [
+    "regression",
+    "judge_incomplete"
+  ],
+  "recommend": false,
+  "release": false
+}

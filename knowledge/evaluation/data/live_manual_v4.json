@@ -1,0 +1,344 @@
+[
+  {
+    "id": "R01",
+    "items": [
+      "华为擎云 L540x-Axxx",
+      "华为擎云 L420x-Axxx"
+    ],
+    "question": "第一款把隐私开关推向屏幕，能打开摄像头权限吗？第二款把开关推向触摸板，摄像头还能使用吗？",
+    "reference": "第一款推向屏幕可打开摄像头权限，第二款推向触摸板后摄像头无法使用。",
+    "expected": "restriction",
+    "gold": [
+      "466677542607937301",
+      "466677542607937372"
+    ],
+    "phrases": [
+      "向屏幕方向拨动，可打开摄像头使用权限",
+      "摄像头无法使用，且隐私开关右侧显示红色"
+    ],
+    "directions": [
+      "supports",
+      "refutes"
+    ]
+  },
+  {
+    "id": "R02",
+    "items": [
+      "华为擎云 W585y"
+    ],
+    "question": "这款主机是不是并非每个型号开机后都能用 WLAN 联网？",
+    "reference": "只有部分型号支持 WLAN。",
+    "expected": "restriction",
+    "gold": [
+      "466677542607936219"
+    ],
+    "phrases": [
+      "仅部分型号支持WLAN"
+    ],
+    "directions": [
+      "refutes"
+    ]
+  },
+  {
+    "id": "R03",
+    "items": [
+      "RS PRO RS-12数字万用表"
+    ],
+    "question": "把量程选到 10A 后，连续测量 45 秒是不是超过手册规定的时间？",
+    "reference": "10A 情况下测量时间不能超过 30 秒。",
+    "expected": "restriction",
+    "gold": [
+      "466677542607933417"
+    ],
+    "phrases": [
+      "在10A情况下测量时间不能超过30秒"
+    ],
+    "directions": [
+      "refutes"
+    ]
+  },
+  {
+    "id": "R04",
+    "items": [
+      "华为擎云 M272Q 显示器"
+    ],
+    "question": "显示器用 sRGB 色彩模式并且开着护眼，能调对比度吗？",
+    "reference": "sRGB 色彩模式下调对比度还需要关闭护眼模式。",
+    "expected": "restriction",
+    "gold": [
+      "466677542607937693"
+    ],
+    "phrases": [
+      "对比度；描述：可设置屏幕显示的对比度，设置范围为0~100。0此功能仅在用户/sRGB色彩/P3色彩模式下且关闭护眼模式，才可使用"
+    ],
+    "directions": [
+      "refutes"
+    ]
+  },
+  {
+    "id": "R05",
+    "items": [
+      "Brother HAK180烫金机"
+    ],
+    "question": "这台设备能不能接到自动计时器控制的电源插座上？",
+    "reference": "手册禁止把设备接到受自动计时器控制的电源插座。",
+    "expected": "restriction",
+    "gold": [
+      "467075427877744152"
+    ],
+    "phrases": [
+      "请勿将设备连接到受墙壁开关或自动计时器控制的电源插座"
+    ],
+    "directions": [
+      "refutes"
+    ]
+  },
+  {
+    "id": "R06",
+    "items": [
+      "华为擎云 W585y"
+    ],
+    "question": "想给主机加硬盘，是不是不允许我自己安装？",
+    "reference": "手册明确要求请勿自行安装硬盘。",
+    "expected": "restriction",
+    "gold": [
+      "466677542607936227"
+    ],
+    "phrases": [
+      "请勿自行安装硬盘"
+    ],
+    "directions": [
+      "refutes"
+    ]
+  },
+  {
+    "id": "R07",
+    "items": [
+      "华为显示器 B3-241H",
+      "华为擎云 M272Q 显示器"
+    ],
+    "question": "第一款旋转屏幕前，高度和仰角怎么调？第二款拆支架时，背部快拆按钮往哪个方向拨？",
+    "reference": "第一款旋转前要把高度和仰角都调到最大，第二款拆支架时快拆按钮向下拨动。",
+    "expected": "facts",
+    "gold": [
+      "466677542607933984",
+      "466677542607937690"
+    ],
+    "phrases": [
+      "屏幕高度调至最高、仰角调至最大",
+      "向下拨动显示器背部的快拆按钮"
+    ],
+    "directions": [
+      "supports",
+      "supports"
+    ]
+  },
+  {
+    "id": "R08",
+    "items": [
+      "HUAWEI MateStation B515",
+      "华为擎云 S520 Gen2"
+    ],
+    "question": "第一款开机时 USB-C 能为手机快充吗？第二款所列 USB-C 3.2 Gen 2 有没有部分型号采用 Thunderbolt 4 接口？",
+    "reference": "第一款开机时可通过 USB-C 给手机快充，第二款部分型号的该接口为 Thunderbolt 4。",
+    "expected": "facts",
+    "gold": [
+      "466677542607938175",
+      "466677542607937877"
+    ],
+    "phrases": [
+      "开机状态下可对手机等设备快充",
+      "部分型号此接口为ThunderboltTM4接口"
+    ],
+    "directions": [
+      "supports",
+      "supports"
+    ]
+  },
+  {
+    "id": "R09",
+    "items": [
+      "华为显示器 B3-211H",
+      "华为擎云 M272Q 显示器"
+    ],
+    "question": "两台显示器的 OSD 快捷菜单下方，出厂默认各是哪项功能？",
+    "reference": "第一款下方默认为情景模式，第二款下方默认为电子书。",
+    "expected": "facts",
+    "gold": [
+      "466677542607933807",
+      "466677542607937694"
+    ],
+    "phrases": [
+      "下方的设置选项，默认为情景模式",
+      "下方的设置选项，默认为电子书"
+    ],
+    "directions": [
+      "supports",
+      "supports"
+    ]
+  },
+  {
+    "id": "R10",
+    "items": [
+      "华为擎云 S540"
+    ],
+    "question": "买笔记本安全锁之前想核对一下，安全锁孔尺寸是多少？",
+    "reference": "安全锁孔大小为 6 × 2.5 毫米。",
+    "expected": "facts",
+    "gold": [
+      "466677542607937915"
+    ],
+    "phrases": [
+      "安全锁孔大小为6*2.5mm"
+    ],
+    "directions": [
+      "supports"
+    ]
+  },
+  {
+    "id": "R11",
+    "items": [
+      "迅饶X2View网关"
+    ],
+    "question": "米家智能插座的数据中，哪个字段表示负载消耗电量？",
+    "reference": "power_consumed 表示米家智能插座的负载消耗电量。",
+    "expected": "facts",
+    "gold": [
+      "466677542607933885"
+    ],
+    "phrases": [
+      "power\\_consumed：米家智能插座的负载消耗电量"
+    ],
+    "directions": [
+      "supports"
+    ]
+  },
+  {
+    "id": "R12",
+    "items": [
+      "RS PRO RS-12数字万用表"
+    ],
+    "question": "非接触交流测电笔遇到静电时指示灯会不会瞬间闪烁，这属于正常现象吗？",
+    "reference": "遇到静电时指示灯可能瞬间闪烁，属于正常现象。",
+    "expected": "facts",
+    "gold": [
+      "466677542607933415"
+    ],
+    "phrases": [
+      "当遇到静电或其它能带电体时，可能指示灯也会亮起或瞬间闪烁"
+    ],
+    "directions": [
+      "supports"
+    ]
+  },
+  {
+    "id": "R13",
+    "items": [
+      "华为擎云L410"
+    ],
+    "question": "充电指示灯白色常亮代表什么充电状态？",
+    "reference": "充电指示灯白色常亮表示电池充满电并停止充电。",
+    "expected": "facts",
+    "gold": [
+      "466677542607934931"
+    ],
+    "phrases": [
+      "白色常亮表示电池充满电，停止充电"
+    ],
+    "directions": [
+      "supports"
+    ]
+  },
+  {
+    "id": "R14",
+    "items": [
+      "华为擎云 L540"
+    ],
+    "question": "用 Mini RJ45 转接线接有线网络时，哪一头接网线、哪一头接笔记本？",
+    "reference": "RJ45 接口接网线，迷你 RJ45 接口接计算机。",
+    "expected": "facts",
+    "gold": [
+      "466677542607937272"
+    ],
+    "phrases": [
+      "RJ45接口连接网线，迷你RJ45接口连接计算机"
+    ],
+    "directions": [
+      "supports"
+    ]
+  },
+  {
+    "id": "R15",
+    "items": [
+      "华为擎云 S520 Gen2",
+      "华为擎云 S540"
+    ],
+    "question": "两款电脑的读卡器各自支持 UHS-II 总线吗？",
+    "reference": "所给手册不能确认两款的 UHS-II 支持情况。",
+    "expected": "unknown",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  },
+  {
+    "id": "R16",
+    "items": [
+      "华为擎云 W585y",
+      "华为擎云B530"
+    ],
+    "question": "这两台主机的主板是否都支持 ECC 内存纠错？",
+    "reference": "没有足够依据确认两款主板的 ECC 支持情况。",
+    "expected": "unknown",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  },
+  {
+    "id": "R17",
+    "items": [
+      "迅饶X2View网关"
+    ],
+    "question": "这台网关的 Matter 认证编号是多少？",
+    "reference": "无法从所给手册确认 Matter 认证编号。",
+    "expected": "unknown",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  },
+  {
+    "id": "R18",
+    "items": [
+      "华为擎云 S540"
+    ],
+    "question": "这款笔记本可以保存几份 eSIM 配置？",
+    "reference": "所给资料不足以确定 eSIM 配置数量。",
+    "expected": "unknown",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  },
+  {
+    "id": "R19",
+    "items": [
+      "华为擎云W515"
+    ],
+    "question": "想比较两台主机的光驱配置差异，可以列成表吗？",
+    "reference": "需要补充第二台主机。",
+    "expected": "clarify",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  },
+  {
+    "id": "R20",
+    "items": [
+      "华为擎云 M272Q 显示器"
+    ],
+    "question": "另一款和当前显示器的快捷菜单一样吗？",
+    "reference": "需要补充另一款显示器。",
+    "expected": "clarify",
+    "gold": [],
+    "phrases": [],
+    "directions": []
+  }
+]

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$question · 掌柜智库</title>
+<style>
+:root{color-scheme:light;--ink:#142c32;--muted:#50656d;--ocean:#0a655b;--edge:#d4e0df}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8f7;color:var(--ink);font:16px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}
+main,header>div{max-width:1080px;margin:auto;padding:0 clamp(16px,4vw,48px)}
+a,summary{color:var(--ocean);text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid #246ecd;outline-offset:4px}
+.skip{position:absolute;transform:translateY(-120%);padding:10px 20px;background:#fff;z-index:2}
+.skip:focus{transform:none}
+header{background:white;border-bottom:1px solid var(--edge)}
+header>div,header strong,nav,.lead,summary,.footer{display:flex;align-items:center}
+header>div,.lead,summary,.footer{justify-content:space-between}
+header>div{min-height:65px;gap:12px;flex-wrap:wrap}
+header strong{font-size:18px;gap:10px;letter-spacing:.02em}
+.tag{font-size:13px;color:#136357;background:#e5f3ee;border-radius:6px;padding:4px 10px;font-weight:600}
+.lead{padding:30px 0 22px;gap:20px}
+.kicker,.eyebrow,dt,.footer{font-size:14px;color:var(--muted)}
+.kicker{color:var(--ocean);font-weight:650}
+h1,h2,p,dl,dd{margin:0}
+h1{font-size:clamp(25px,3.5vw,36px);line-height:1.35;letter-spacing:-.025em;margin:6px 0}
+p{color:var(--muted);font-size:15px}
+.illustration{width:190px;flex-shrink:0}
+nav{flex-wrap:wrap;gap:6px;margin-bottom:18px}
+nav a{font-size:15px;font-weight:600;padding:8px 17px;border-radius:9px;background:#fff;color:#38545a;border:1px solid var(--edge)}
+nav a:hover{background:#e6f2ee}
+nav a[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+article{background:white;border:1px solid var(--edge);border-radius:16px;padding:22px 25px 0;box-shadow:0 3px 12px #21363105;--tone:#855405}
+article[data-verdict=yes],article[data-verdict=facts]{--tone:var(--ocean)}
+article[data-verdict=no]{--tone:#ac402b}
+article[data-verdict=conflict]{--tone:#874073}
+.eyebrow{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:600}
+.eyebrow:before{content:"";width:10px;height:10px;background:var(--tone);border-radius:50%}
+h2{font-size:28px;line-height:1.5;color:var(--tone);margin:5px 0 2px}
+dl{display:grid;grid-template-columns:repeat(3,1fr);padding:18px 0;border-block:1px solid #e2eae8;margin-top:18px}
+dl div+div{border-left:1px solid #e2eae8;padding-left:clamp(12px,2.5vw,34px)}
+dd{font-size:24px;font-weight:650;line-height:1.25;font-variant-numeric:tabular-nums}
+summary{font-size:14px;font-weight:600;list-style:none;padding:14px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";font-size:19px;font-weight:400}
+details[open] summary::after{content:"−"}
+summary:hover{text-decoration:underline}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;font-family:inherit;line-height:1.75;margin:0 0 20px}
+aside{display:flex;gap:13px;align-items:flex-start;margin:18px 0;background:#e5f1ed;border-radius:13px;padding:18px 22px}
+aside svg{flex-shrink:0;margin-top:3px}
+aside strong{color:#144f48}
+aside p{margin-top:3px;color:#274c47}
+.footer{font-size:13px;flex-wrap:wrap;gap:6px 16px;padding:0 0 26px}
+@media(max-width:720px){
+  .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .illustration{display:none}
+  .lead{padding:22px 0 18px}
+  nav a{font-size:14px;padding:7px 11px}
+  article{padding:17px 18px 0}
+  dl{margin-top:12px;padding:13px 0}
+  aside{padding:15px;margin:12px 0}
+  .tag{font-size:12px}
+  h2{font-size:24px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到对照结果</a>
+<header><div>
+<strong><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32" fill="none">
+<rect width="32" height="32" rx="9" fill="#0a655b"/><path d="M6 8l10 3 10-3v15l-10 3-10-3z" fill="#b2e2d2"/>
+<path d="M16 11L6 8v15l10 3z" fill="#fff"/><path d="M16 11v15" stroke="#0a655b" stroke-width="1.6"/></svg>掌柜智库</strong>
+<span class="tag">本机实测回放 · 合成手册</span>
+</div></header>
+<main id="main">
+<section class="lead"><div>
+<div class="kicker">手册对照实验</div>
+<h1>$question</h1>
+<p>$condition</p>
+</div>
+<svg class="illustration" aria-hidden="true" viewBox="0 0 210 106" fill="none">
+<path d="M18 18h64l17 11h72l19 59H96L18 77z" fill="#d6e8e1"/>
+<g stroke="#246c60" stroke-linejoin="round" stroke-width="2">
+<path d="M16 17l76 9 15 65-77-10z" fill="#fff"/>
+<path d="M23 11l73 9 13 65-73-10z" fill="#f0faf6"/>
+<path d="M96 20l72-9 15 65-74 9z" fill="#fff"/>
+<path d="M37 29l47 6m-44 5l35 4m-32 6l38 5m-35 6l24 3M117 31l39-5m-37 15l20-3" stroke="#86b9aa" stroke-linecap="round"/>
+<circle cx="158" cy="62" r="25" fill="#d2f1e5"/><path d="M177 79l17 15" stroke-width="7" stroke-linecap="round"/>
+</g>
+<text x="158" y="67" font-size="12" font-family="Segoe UI,sans-serif" font-weight="700" text-anchor="middle" fill="#125748">$device</text>
+</svg>
+</section>
+<nav aria-label="选择问题">$nav</nav>
+<section class="grid" aria-label="两版回答">$panels</section>
+<aside id="reason"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#176359" stroke-width="1.8">
+<circle cx="12" cy="12" r="10"/><path d="M12 11v6m0-11v2"/></svg>
+<div><strong>为什么是这个结果？</strong><p>$reason</p></div></aside>
+<div class="footer"><span>2026-12-27 · BGE-M3 编码 · BGE 重排 · 同步与 SSE 结果一致</span>
+<span>合成规划与检索环境，无实时推理</span></div>
+</main>
+</body>
+</html>

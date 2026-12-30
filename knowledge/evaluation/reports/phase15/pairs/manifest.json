@@ -1,0 +1,21 @@
+{
+  "stage": "pairs",
+  "model": "deepseek-flash",
+  "start": "2026-12-29T17:40:58.668649+00:00",
+  "end": "2026-12-29T17:41:53.656282+00:00",
+  "identity": {
+    "protocol": "6767037f2ee5738e80c26ddac53776dc154bda61b1fc249a63d823e7fdfe12bc",
+    "previous": "c66b5346839f8de8c451b616fa97c230dc7f9274b3098d0aa9131abe2a4db76a",
+    "original": "3ca27c6a5c008370531e5da2331a17a4cb5f0f9c6265a293e772898e6ca4d8c8",
+    "cases": "d8bf311dd28d4865e47680d2a4ebcccc074951c4e557adf0072a981c16b4d52f"
+  },
+  "positions": 144,
+  "expected": 144,
+  "stop": null,
+  "postcheck": "verified",
+  "complete": true,
+  "preflight": "001.json",
+  "limit": 144,
+  "sent": 144,
+  "sha256": "6b62f32f163e3f356f88f0cc8407ad89d9a4c631b8dd2f012fea7916c649ad85"
+}

@@ -6,7 +6,7 @@
 from langgraph.graph import StateGraph, END
 from langgraph.graph.state import CompiledStateGraph
 from dotenv import load_dotenv
-from knowledge.processor.query_process.state import QueryGraphState
+from knowledge.processor.query_process.state import GovernedState, QueryGraphState
 
 from knowledge.processor.query_process.nodes.answer_output import AnswerOutputNode
 from knowledge.processor.query_process.nodes.item_name_confirm import ItemNameConfirmNode
@@ -37,7 +37,7 @@ def route_after_item_confirm(state: QueryGraphState) -> bool:
     return False
 
 
-def create_query_graph() -> CompiledStateGraph:
+def create_query_graph(*, retrieval=None) -> CompiledStateGraph:
     """创建查询流程图。
 
     Returns:
@@ -75,7 +75,7 @@ def create_query_graph() -> CompiledStateGraph:
     """
 
     # 1. 定义LangGraph工作流
-    workflow = StateGraph(QueryGraphState) # type:ignore
+    workflow = StateGraph(QueryGraphState if retrieval is None else GovernedState)
 
     # 2. 实例化节点
     nodes = {
@@ -91,6 +91,10 @@ def create_query_graph() -> CompiledStateGraph:
         "answer_output": AnswerOutputNode()
 
     }
+
+    if retrieval is not None:
+        from .retrieval.projection import Projection
+        Projection(retrieval).wire(nodes)
 
     # 3. 添加节点
     for name, node in nodes.items():

@@ -4,12 +4,14 @@
 """
 
 import os
+import time
 import json
 from typing import List, Dict, Any
 
 from langchain_core.messages import SystemMessage, HumanMessage
 
-from knowledge.processor.query_process.base import BaseNode, setup_logging
+from knowledge.utils.task_utils import session_guard
+from knowledge.processor.query_process.base import BaseNode, query_llm, setup_logging
 from knowledge.processor.query_process.state import QueryGraphState
 from knowledge.processor.query_process.prompt import ITEM_NAME_EXTRACT_TEMPLATE
 
@@ -25,43 +27,55 @@ class ItemNameConfirmNode(BaseNode):
     def process(self, state: QueryGraphState) -> QueryGraphState:
         session_id = state.get("session_id", "")
         query = state.get("original_query", "")
-        self._dump_state(state, "输入")
 
         # 1. 获取历史记录
-        history = self._get_history(session_id)
-        memory = self._load_long_term_memory(session_id, query)
-
-        # 1.1 保存用户问题（获取 message_id）
-        message_id = self._save_message(
-            session_id, "user", query,
-            item_names=state.get("item_names", [])
-        )
-
-        # 2. LLM 提取商品名称
-        extract_res = self._extract_item_names(
-            query,
-            history,
-            memory_context=memory.get("context", ""),
-        )
-        item_names = extract_res.get("item_names", [])
-        rewritten_query = extract_res.get("rewritten_query", query)
-        self.logger.info(f"LLM提取结果: item_names={item_names}, rewritten={rewritten_query}")
-
-        # 3. 向量匹配 + 评分对齐
-        align_result = self._match_and_align(item_names) if item_names else {}
-        self.logger.info(f"对齐结果: {align_result}")
-
-        # 4. 更新状态
-        state = self._update_state(state, align_result, rewritten_query, history)
+        offline = state.get("evaluation", False)
+        with session_guard(state):
+            history = [] if offline else self._get_history(session_id)
+            memory = {} if offline else self._load_long_term_memory(session_id, query)
+        try:
+            extracted = self._extract_item_names(query, history, memory_context=memory.get("context", ""))
+            names = extracted.get("item_names", [])
+            rewritten_query = extracted.get("rewritten_query") or query
+            accessories = extracted.get("accessories", [])
+            if (not isinstance(accessories, list) or not isinstance(rewritten_query, str)
+                    or any(not isinstance(x, str) or not x.strip() for x in names + accessories)):
+                raise ValueError("商品解析结构无效")
+            related = self._related_question(history) if extracted.get("resolves_previous") is True else None
+            state["accessories"] = accessories
+            result = self._match_and_align(names) if names else {}
+            if related and names:
+                # 补充型号时，原有已确认条件来自本会话紧邻的追问。
+                previous = related.get("item_names", [])
+                confirmed = list(dict.fromkeys(previous + result["confirmed_item_names"]))
+                result["confirmed_item_names"] = confirmed
+                mentions = {e.get("name") for e in result["entities"]}
+                result["entities"] = [
+                    {"mention": x, "name": x, "status": "confirmed", "options": []}
+                    for x in previous if x not in mentions] + result["entities"]
+                state["accessories"] = list(dict.fromkeys(related.get("accessories", []) + accessories))
+                missing = [x for x in confirmed + state["accessories"] if x not in rewritten_query]
+                if missing:
+                    rewritten_query += "（相关条件：" + "、".join(missing) + "）"
+            self._update_state(state, result, rewritten_query)
+        except Exception:
+            self.logger.warning("商品解析依赖失败")
+            return {**state, "outcome": "failed", "error_code": "resolution_failed",
+                    "answer": "商品识别服务暂不可用，请稍后重试。"}
+        if not state.get("answer") and related:
+            with session_guard(state):
+                self._backfill_history_item_names(related, state["item_names"], session_id)
         state["memory_summary"] = memory.get("summary", "")
         state["memory_profile"] = memory.get("profile", {})
         state["memory_snippets"] = memory.get("snippets", [])
 
         # 5. 写入历史
-        self._write_history(state, session_id, rewritten_query, message_id)
+        if not offline:
+            with session_guard(state):
+                self._write_history(state, session_id, rewritten_query)
         state["history"] = history
+        state["retrieval_deadline"] = time.monotonic() + self.config.retrieval_timeout_s
 
-        self._dump_state(state, "输出")
         return state
 
     # ================================================================== #
@@ -73,14 +87,14 @@ class ItemNameConfirmNode(BaseNode):
         from knowledge.tools.mongo_history_utils import get_recent_messages
         try:
             return get_recent_messages(session_id, limit=limit)
-        except Exception as e:
-            self.logger.warning(f"获取历史记录失败: {e}")
+        except Exception:
+            self.logger.warning("获取历史记录失败")
             return []
 
     def _save_message(
             self, session_id: str, role: str, text: str,
             rewritten_query: str = "", item_names: List[str] = None,
-            message_id: str = "",
+            message_id: str = "", clarifies_message: str = "", accessories=None,
     ) -> str:
         """保存单条消息到历史记录。"""
         from knowledge.tools.mongo_history_utils import save_chat_message
@@ -91,10 +105,10 @@ class ItemNameConfirmNode(BaseNode):
                 text=text,
                 rewritten_query=rewritten_query,
                 item_names=item_names or [],
-                message_id=message_id,
+                message_id=message_id, clarifies_message=clarifies_message, accessories=accessories,
             )
-        except Exception as e:
-            self.logger.warning(f"保存消息失败: {e}")
+        except Exception:
+            self.logger.warning("保存消息失败")
             return ""
 
     def _load_long_term_memory(self, session_id: str, query: str) -> Dict[str, Any]:
@@ -127,8 +141,8 @@ class ItemNameConfirmNode(BaseNode):
                 "snippets": snippets,
                 "context": context,
             }
-        except Exception as e:
-            self.logger.warning(f"读取长期记忆失败: {e}")
+        except Exception:
+            self.logger.warning("读取长期记忆失败")
             return {"summary": "", "profile": {}, "snippets": [], "context": ""}
 
     # ================================================================== #
@@ -146,14 +160,14 @@ class ItemNameConfirmNode(BaseNode):
         Returns:
             {"item_names": [...], "rewritten_query": "..."}
         """
-        from knowledge.tools.llm_utils import get_llm_client
 
         model = self.config.item_model or os.getenv("ITEM_MODEL", "")
-        client = get_llm_client(model, json_mode=True)
+        client = query_llm(model, json_mode=True)
 
+        from knowledge.tools.mongo_history_utils import dialog_rows
         history_text = "".join(
             f"{msg.get('role', 'unknown')}: {msg.get('text', '')}\n"
-            for msg in history
+            for msg in dialog_rows(history)
         )
 
         prompt = ITEM_NAME_EXTRACT_TEMPLATE.format(
@@ -173,14 +187,15 @@ class ItemNameConfirmNode(BaseNode):
                 content = content.split("```")[1].removeprefix("json").strip()
 
             result = json.loads(content)
-            result.setdefault("item_names", [])
+            if not isinstance(result.get("item_names"), list):
+                raise ValueError("商品列表无效")
             result.setdefault("rewritten_query", query)
             result["item_names"] = [n.strip() for n in result["item_names"]]
             return result
 
-        except Exception as e:
-            self.logger.error(f"LLM 提取商品名称失败: {e}")
-            return {"item_names": [], "rewritten_query": query}
+        except Exception:
+            self.logger.error("LLM 提取商品名称失败")
+            raise
 
     # ================================================================== #
     #                  向量匹配 + 评分对齐                                 #
@@ -193,6 +208,8 @@ class ItemNameConfirmNode(BaseNode):
             {"confirmed_item_names": [...], "options": [...]}
         """
         query_results = self._vector_search(item_names)
+        if len(query_results) != len(item_names):
+            raise RuntimeError("商品匹配未完成")
         return self._align_by_score(query_results)
 
     def _vector_search(self, item_names: List[str]) -> List[Dict[str, Any]]:
@@ -245,8 +262,8 @@ class ItemNameConfirmNode(BaseNode):
 
                 results.append({"extracted_name": name, "matches": matches})
 
-            except Exception as e:
-                self.logger.error(f"查询商品名称 {name} 失败: {e}")
+            except Exception:
+                self.logger.error("查询商品名称失败")
 
         return results
 
@@ -265,6 +282,7 @@ class ItemNameConfirmNode(BaseNode):
 
         confirmed: List[str] = []
         options: List[str] = []
+        entities = []
 
         for res in query_results:
             extracted = (res.get("extracted_name") or "").strip()
@@ -275,8 +293,8 @@ class ItemNameConfirmNode(BaseNode):
                 reverse=True,
             )
 
-            if not matches:
-                continue
+            entity = {"mention": extracted, "status": "missing", "options": []}
+            entities.append(entity)
 
             high = [m for m in matches if m["score"] > high_threshold]
             mid = [m for m in matches if m["score"] >= mid_threshold]
@@ -286,11 +304,14 @@ class ItemNameConfirmNode(BaseNode):
                     (m for m in high if m["item_name"].strip() == extracted),
                     None
                 )
-                confirmed.append((exact or high[0])["item_name"])
+                entity.update(status="confirmed", name=(exact or high[0])["item_name"])
+                confirmed.append(entity["name"])
             elif mid:
-                options.extend(m["item_name"] for m in mid[:max_options])
+                entity.update(status="ambiguous", options=[m["item_name"] for m in mid[:max_options]])
+                options.extend(entity["options"])
 
         return {
+            "entities": entities,
             "confirmed_item_names": confirmed,
             "options": options[:max_options],
         }
@@ -299,57 +320,43 @@ class ItemNameConfirmNode(BaseNode):
     #                      状态更新 & 历史写入                             #
     # ================================================================== #
 
-    def _update_state(
-            self, state: QueryGraphState, align_result: Dict,
-            rewritten_query: str, history: List[Dict],
-    ) -> QueryGraphState:
-        """根据对齐结果更新 state。"""
-        confirmed = align_result.get("confirmed_item_names", [])
-        options = align_result.get("options", [])
-
-        if confirmed:
-            self._backfill_history_item_names(history, confirmed)
-            state["item_names"] = confirmed
-            state["rewritten_query"] = rewritten_query
-
-        elif options:
-            state["answer"] = (
-                f"我不确定您指的是哪款产品。"
-                f"您是在询问以下产品吗：{'、'.join(options)}？"
-            )
-
-        else:
-            state["answer"] = (
-                "抱歉，我无法识别您询问的具体产品名称，"
-                "请提供更准确的产品名称或型号。"
-            )
-
+    def _update_state(self, state, result, rewritten_query):
+        state["entities"] = result.get("entities", [])
+        state["item_names"] = result.get("confirmed_item_names", [])
+        state["rewritten_query"] = rewritten_query
+        missing = [item for item in state["entities"] if item["status"] != "confirmed"]
+        if not state["item_names"] or missing:
+            prompts = []
+            for item in missing:
+                choices = "、".join(item["options"])
+                prompts.append(item["mention"] + (f"（{choices}）" if choices else ""))
+            subject = "、".join(prompts) or "商品"
+            state.update(answer=f"请确认{subject}的具体型号。", outcome="clarification")
         return state
 
-    def _backfill_history_item_names(
-            self, history: List[Dict], item_names: List[str]
-    ):
-        """将确认的商品名称回填到没有商品名的历史记录。"""
-        from knowledge.tools.mongo_history_utils import update_message_item_names
-
-        ids_to_update = [
-            msg["_id"] for msg in history if not msg.get("item_names")
-        ]
-        if not ids_to_update:
+    @staticmethod
+    def _related_question(history):
+        if len(history) < 2:
             return
+        question, reply = history[-2:]
+        ref = reply.get("clarifies_message")
+        if (not ref or reply.get("role") != "assistant" or question.get("role") != "user"
+                or ref != question.get("_id")):
+            return None
+        return question
 
-        for msg in history:
-            if not msg.get("item_names"):
-                msg["item_names"] = item_names
-
+    def _backfill_history_item_names(self, question, item_names, session_id):
+        from knowledge.tools.mongo_history_utils import update_message_item_names
+        ref = question["_id"]
         try:
-            update_message_item_names(ids_to_update, item_names)
-        except Exception as e:
-            self.logger.warning(f"回填历史商品名称失败: {e}")
+            update_message_item_names([ref], item_names, session_id=session_id)
+            question["item_names"] = item_names
+        except Exception:
+            self.logger.warning("历史回填失败")
 
     def _write_history(
             self, state: QueryGraphState, session_id: str,
-            rewritten_query: str, message_id: str,
+            rewritten_query: str,
     ):
         """将本轮对话写入历史（用户问题 + 助手回复）。"""
         query = (state.get("original_query") or "").strip()
@@ -357,41 +364,25 @@ class ItemNameConfirmNode(BaseNode):
         item_names = state.get("item_names") or []
 
         if query:
-            self._save_message(
+            state["message_id"] = self._save_message(
                 session_id,
                 "user",
                 query,
                 rewritten_query=rewritten_query,
-                item_names=item_names,
-                message_id=message_id,
+                item_names=item_names, accessories=state.get("accessories"),
             )
 
         if answer:
             self._save_message(
                 session_id,
                 "assistant",
-                answer,
+                answer, clarifies_message=state.get("message_id", ""),
                 item_names=item_names,
             )
 
     # ================================================================== #
     #                        调试工具                                       #
     # ================================================================== #
-
-    @staticmethod
-    def _dump_state(state: dict, title: str = ""):
-        """打印 state 关键字段，方便调试。"""
-        label = f" [{title}]" if title else ""
-        print(f"\n{'='*50}")
-        print(f"State{label}:")
-        print(f"  session_id:    {state.get('session_id', '')}")
-        print(f"  original_query:{state.get('original_query', '')}")
-        print(f"  item_names:    {state.get('item_names', [])}")
-        print(f"  rewritten_query:{state.get('rewritten_query', '')}")
-        print(f"  answer:        {(state.get('answer', '') or '')[:80]}")
-        print(f"  history 条数:   {len(state.get('history', []))}")
-        print(f"{'='*50}\n")
-
 
 # ================================================================== #
 #                        兼容入口                                      #

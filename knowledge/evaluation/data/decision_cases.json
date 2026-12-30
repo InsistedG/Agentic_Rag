@@ -1,0 +1,74 @@
+[
+  {
+    "id": "I01",
+    "question": "A1 有哪些接口？",
+    "once": "facts",
+    "expected": "facts"
+  },
+  {
+    "id": "I02",
+    "question": "对比 A1 和 B2 的接口",
+    "once": "facts",
+    "expected": "facts"
+  },
+  {
+    "id": "D01",
+    "question": "H1 通过 D1 同时连接 S1 和 S2，1080p 75Hz 可行吗？",
+    "once": "no",
+    "expected": "no"
+  },
+  {
+    "id": "D02",
+    "question": "H1 通过 D2 同时连接 S1 和 S2，1080p 75Hz 可行吗？",
+    "once": "yes",
+    "expected": "yes"
+  },
+  {
+    "id": "D03",
+    "question": "H1 通过 D3 同时连接 S1 和 S2，1080p 75Hz 可行吗？",
+    "once": "unknown",
+    "expected": "unknown"
+  },
+  {
+    "id": "D04",
+    "question": "H1 通过 D4 同时连接 S1 和 S2，1080p 75Hz 可行吗？",
+    "once": "unknown",
+    "expected": "no"
+  },
+  {
+    "id": "D05",
+    "question": "H1 通过 D5 同时连接 S1 和 S2，1080p 75Hz 可行吗？",
+    "once": "conflict",
+    "expected": "conflict"
+  },
+  {
+    "id": "D06",
+    "question": "H1 通过扩展坞同时连接 S1 和 S2，1080p 75Hz 可行吗？",
+    "once": "clarify",
+    "expected": "clarify"
+  },
+  {
+    "id": "E01",
+    "question": "T1 有哪些接口？",
+    "once": "failed",
+    "expected": "failed"
+  },
+  {
+    "id": "E02",
+    "question": "C1 有哪些接口？",
+    "once": "unknown",
+    "expected": "unknown"
+  },
+  {
+    "id": "S01",
+    "question": "你好",
+    "once": "direct",
+    "expected": "direct"
+  },
+  {
+    "id": "V01",
+    "question": "H1 通过 D2 同时连接 S1 和 S2，1080p 120Hz 可行吗？",
+    "once": "unknown",
+    "expected": "unknown"
+  }
+]

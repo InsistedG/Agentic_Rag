@@ -1,0 +1,5 @@
+# coding: utf-8
+# 仅用于隔离进程的 OpenTelemetry 插件。
+opentelemetry-api==1.46.2
+opentelemetry-sdk==1.46.2
+opentelemetry-semantic-conventions==0.67b2

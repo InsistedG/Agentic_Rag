@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>扩展坞对比 · 掌柜智库</title>
+<style>
+:root{color-scheme:light;--ink:#172d48;--muted:#53667f;--line:#dae4ef;--blue:#2154c7;--bg:#f4f7fb}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+main,nav{width:min(1100px,93%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+nav,.brand,.tag,.bar,.head,.links,.top,footer,.title,.controls{display:flex;align-items:center;gap:12px}
+nav,footer,.head,.top,.title{justify-content:space-between}
+nav{height:64px}
+.brand{font-weight:750;font-size:19px;letter-spacing:.03em}.brand svg{width:33px}
+.tag,footer,small,#status,.sub{font-size:13px;color:var(--muted)}
+.tag:before{content:"";width:8px;height:8px;border-radius:50%;background:#188669}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,30px);letter-spacing:.02em}
+.title{margin:24px 0 19px;flex-wrap:wrap}
+.title p{margin-top:4px;color:var(--muted);font-size:14px}
+.links{font-size:14px;gap:16px}
+.links span{white-space:nowrap}
+.links span+span:before{content:"";border-left:1px solid #c5d4e8;margin-right:16px}
+.bar,article{border:1px solid var(--line);border-radius:16px;background:white;box-shadow:0 3px 14px #26496b06}
+.bar{padding:15px 20px;align-items:flex-end;gap:22px}
+.controls{flex:2;align-items:flex-end}
+label{display:block;font-weight:600;font-size:14px;flex:1;min-width:0}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #c4d3e6;border-radius:9px;background:white;height:44px;padding:0 12px;transition:background .15s}
+select{display:block;width:100%;font-size:16px;margin-top:5px;color:#173862}
+button{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:600}
+button:hover:not(:disabled),select:hover{background:#f1f6ff;border-color:#739adc}
+#swap{color:#234fa8;background:#f2f6ff;border-color:#d6e4fb;padding:0;width:44px}
+#swap:hover{background:#dce9ff}
+:focus-visible{outline:3px solid #1561b8;outline-offset:3px}
+#compare{color:white;background:var(--blue);border-color:transparent;min-width:164px}
+#compare:hover:not(:disabled){background:#123c99}#compare:disabled{opacity:.58;cursor:wait}
+#status{margin:11px 3px;min-height:21px}#status[data-error=yes]{color:#9d331e}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+article{overflow:hidden;overflow-wrap:anywhere}
+.head{padding:14px 22px 12px;background:linear-gradient(116deg,#132d56,#205495);color:white;min-height:110px}
+article+article .head{background:linear-gradient(116deg,#12314f,#156275)}
+.head h2{font-size:27px;line-height:1.25}
+.head small{color:#d1eaff;display:block;margin-top:5px}
+.head svg{width:45%;max-width:185px}
+.result{padding:17px 21px 4px}
+h3{font-size:19px}h3[data-state=yes]{color:#056648}h3[data-state=no]{color:#a03426}
+h3[data-state=unknown],h3[data-state=conflict]{color:#86500d}
+.top{flex-wrap:wrap;gap:5px}
+.sub{margin:5px 0 12px}
+.line{border-top:1px solid #e2e9f2;display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:12px 0}
+.line strong{background:#eef3fa;border-radius:6px;color:#334e76;text-align:center;font:600 14px/27px Consolas,monospace;align-self:start}
+.quote{font-size:14px;line-height:1.7}
+.quote+.quote{margin-top:9px}
+.quote small{font-variant-numeric:tabular-nums;display:block;margin-top:2px}
+.quote[data-sign=refutes]{color:#922e23}
+footer{padding:17px 0 32px;gap:10px;flex-wrap:wrap}
+@media(max-width:890px){
+ .bar{flex-wrap:wrap;gap:14px;padding:15px}.controls{flex-basis:100%}
+ .bar>label{flex:1}.grid{gap:12px}.head{padding:13px 15px}.result{padding:14px 15px 3px}
+}
+@media(max-width:680px){
+ .grid{grid-template-columns:1fr}.brand{font-size:17px;gap:6px}.tag{font-size:12px;gap:5px}
+ .title{margin:16px 0}.title p,.links{font-size:13px}.head{min-height:95px}
+ #compare{min-width:0;padding:0 14px}.controls{gap:8px}.links{gap:9px}.links span+span:before{margin-right:9px}
+ .line{grid-template-columns:36px minmax(0,1fr);gap:9px}
+ nav{height:57px}select{padding:0 6px}#swap{width:39px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#2055ce"/><path d="M7 9q6-1 11 3 5-4 11-3v17q-6-1-11 2-5-3-11-2zM18 12v16" stroke="white" stroke-width="2" stroke-linejoin="round" fill="none"/><path d="m11 15 4 1m-4 4 4 1m6-5 4-1m-4 6 4-1" stroke="#bde9ff" stroke-width="1.6"/></svg>掌柜智库</div>
+<span class="tag">本机预览 · 模拟资料</span></nav></header>
+<main>
+<div class="title">
+<div><h1>扩展坞对比</h1><p>同一套双屏设备，换一款扩展坞，能否同时输出？</p></div>
+<div class="links"><span>H1 主机</span><span>S1 · VGA</span><span>S2 · HDMI</span></div>
+</div>
+<form id="pair" class="bar">
+<div class="controls">
+<label for="left">方案 A<select id="left"><option>D1</option><option>D2</option><option>D3</option><option>D5</option></select></label>
+<button type="button" id="swap" aria-label="交换两款扩展坞" title="交换两款扩展坞"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg></button>
+<label for="right">方案 B<select id="right"><option>D1</option><option selected>D2</option><option>D3</option><option>D5</option></select></label>
+</div>
+<label for="hz">双屏刷新率<select id="hz"><option value="75">75 Hz</option><option value="60">60 Hz</option></select></label>
+<button type="submit" id="compare">开始对比<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+ <linearGradient id="lid" x2=".8" y2="1"><stop stop-color="#f6fdff"/><stop offset="1" stop-color="#a2bed6"/></linearGradient>
+ <linearGradient id="face" x2=".15" y2="1"><stop stop-color="#7599b8"/><stop offset="1" stop-color="#304d70"/></linearGradient>
+ <symbol id="dock" viewBox="0 0 206 94">
+  <ellipse cx="113" cy="78" rx="80" ry="9" fill="#001127" opacity=".28"/>
+  <path d="M6 40h16q14 0 14-14t14-14h29q13 0 13 13" stroke="#93b4d0" stroke-width="6" fill="none"/>
+  <rect x="1" y="35" width="19" height="10" rx="3" fill="#d1e7f6"/>
+  <path d="M38 48 77 22l117 7-36 29Z" fill="url(#lid)" stroke="#e1f3fc" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M37 48 158 56v23L37 70Z" fill="url(#face)" stroke="#5b7fa4" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M157 55 196 28v23l-39 29Z" fill="#2a4563"/>
+  <g fill="#071e39" stroke="#93b0c7" stroke-width="1.5">
+   <path d="m47 55 27 2-3 10-21-2z"/><path d="m84 57 24 2-3 10-18-2z"/>
+   <path d="m120 61 20 2v7l-20-2z"/>
+  </g>
+  <path d="m124 64 12 1" stroke="#4aced7" stroke-width="2"/>
+  <path d="m166 57 19-13m-19 19 19-13m-19 19 19-13" stroke="#7192b1" stroke-width="2"/>
+  <ellipse cx="112" cy="38" rx="5" ry="2" fill="#3684af"/>
+ </symbol>
+</defs>
+</svg>
+<div class="grid" aria-live="polite">
+<article><div class="head"><div><h2 id="dockA">D1</h2><small>方案 A · 扩展坞</small></div><svg viewBox="0 0 206 94" aria-hidden="true"><use href="#dock"/></svg></div><div id="a" class="result"></div></article>
+<article><div class="head"><div><h2 id="dockB">D2</h2><small>方案 B · 扩展坞</small></div><svg viewBox="0 0 206 94" aria-hidden="true"><use href="#dock"/></svg></div><div id="b" class="result"></div></article>
+</div>
+<footer><span>依据来自 35 个合成手册片段 · 规划、检索和重排为模拟</span><span>两套接法独立取证，结果不写入设备记忆。</span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const labels={yes:'可行',no:'不可行',unknown:'依据不足',conflict:'手册有冲突'};
+const mode=hz=>'1080p '+hz+'Hz';
+function input(){return {left:$('left').value,right:$('right').value,hz:Number($('hz').value)}}
+function element(tag,text,cls){
+  const node=document.createElement(tag);
+  if(text!==undefined)node.textContent=text;
+  if(cls)node.className=cls;
+  return node;
+}
+function message(text,error=false){
+  $('status').textContent=text;
+  $('status').dataset.error=error?'yes':'no';
+}
+const items=dock=>[dock,'H1','S1','S2'];
+function project(dock,hz,row){
+  const answer=element('div',undefined,'top');
+  const verdict=element('h3',row?labels[row.outcome]:'待核验');
+  verdict.dataset.state=row?.outcome||'ready';
+  answer.append(verdict,element('small',mode(hz)));
+  const count=row?row.attempts+' 次检索 · '+row.rounds+' 轮补查':'提交后逐项核对以下条件';
+  const parts=[answer,element('p',count,'sub')];
+  const questions=['HDMI 与 VGA 同时输出','主机双路输出','显示器 VGA 输入','显示器 HDMI 输入'];
+  for(const [i,item] of items(dock).entries()){
+    const line=element('div',undefined,'line'), body=element('div');
+    line.append(element('strong',item),body);
+    const quotes=row?.evidence[item];
+    if(!quotes?.length){
+      body.append(element('p',questions[i]+(row?' · 未找到适用依据':''),'quote'));
+    }else for(const clip of quotes){
+      const p=element('p',clip.text,'quote');
+      p.dataset.sign=clip.polarity;
+      const sign=clip.polarity==='refutes'?'反证':'支持';
+      p.append(element('small',sign+' · 原片 '+clip.chunk_id));
+      body.append(p);
+    }
+    parts.push(line);
+  }
+  return parts;
+}
+function valid(row,dock,hz){
+  if(row?.dock!==dock||!Object.hasOwn(labels,row.outcome)||!row.evidence
+      ||Object.keys(row.evidence).length!==4||!Number.isInteger(row.attempts)
+      ||row.attempts<4||row.attempts>6||![0,1].includes(row.rounds))return false;
+  return items(dock).every(name=>{
+    const quotes=row.evidence[name];
+    return Array.isArray(quotes)&&(quotes.length>0||row.outcome==='unknown')&&quotes.every(c=>
+      typeof c.text==='string'&&c.text.startsWith(name+' 在 '+mode(hz)+' 下')&&
+      typeof c.chunk_id==='string'&&/^[0-9]{1,19}$/.test(c.chunk_id)&&
+      ['supports','refutes'].includes(c.polarity));
+  });
+}
+let active=null;
+function stop(){
+  if(active){
+    clearTimeout(active.timer);
+    active.controller.abort();
+    active=null;
+  }
+  $('compare').disabled=false;
+}
+function reset(){
+  stop();
+  const {left,right,hz}=input();
+  $('dockA').textContent=left;
+  $('dockB').textContent=right;
+  $('a').replaceChildren(...project(left,hz));
+  $('b').replaceChildren(...project(right,hz));
+  if(left===right)message('请选择两款不同的扩展坞。',true);
+  else message('已选 '+left+' 和 '+right+'，双屏均为 '+mode(hz)+'。点击「开始对比」分别查证。');
+}
+for(const id of ['left','right','hz'])$(id).onchange=reset;
+$('swap').onclick=()=>{
+  const {left,right}=input();
+  $('left').value=right;
+  $('right').value=left;
+  reset();
+};
+function fail(run){
+  if(active!==run)return;
+  reset();
+  message('未取得两套完整的核验结果，请重试。',true);
+}
+$('pair').onsubmit=async event=>{
+  event.preventDefault();
+  if(active)return;
+  reset();
+  const data=input();
+  if(data.left===data.right)return;
+  const run={controller:new AbortController()};
+  active=run;
+  run.timer=setTimeout(()=>fail(run),35000);
+  $('compare').disabled=true;
+  message('正在分别查阅两套设备的手册并核验原句…');
+  try{
+    const res=await fetch('/query',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(data),signal:run.controller.signal});
+    if(active!==run)return;
+    if(!res.ok)return fail(run);
+    const group=await res.json();
+    if(active!==run)return;
+    if(JSON.stringify(input())!==JSON.stringify(data))return reset();
+    if(group.mode!==mode(data.hz)||!Array.isArray(group.rows)||group.rows.length!==2||
+        !valid(group.rows[0],data.left,data.hz)||!valid(group.rows[1],data.right,data.hz))return fail(run);
+    const [a,b]=group.rows.map(row=>project(row.dock,data.hz,row));
+    $('a').replaceChildren(...a);
+    $('b').replaceChildren(...b);
+    stop();
+    message('核验完成 · '+data.left+' '+labels[group.rows[0].outcome]+'  /  '+
+      data.right+' '+labels[group.rows[1].outcome]+'。');
+  }catch{fail(run)}
+};
+reset();
+</script>
+</body></html>

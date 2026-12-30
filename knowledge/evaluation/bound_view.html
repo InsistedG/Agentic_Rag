@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; script-src 'sha256-%%TOKEN%%'; style-src 'sha256-%%STYLE%%'">
+<meta name="referrer" content="no-referrer">
+<title>约束推理实验室 · 掌柜智库</title>
+<style>
+:root{--ink:#152d32;--muted:#55696c;--paper:#f5f5ef;--line:#dce0d9;--green:#066756;--warm:#963d15;--gold:#f5c572;--blue:#235986;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}
+button,select{border:1px solid var(--line);background:white;border-radius:9px;padding:8px 15px;cursor:pointer;transition:background .16s}
+button:hover,select:hover{background:#e4ede7}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #3587c1;outline-offset:3px}
+button[aria-pressed=true],.primary{background:var(--green);color:white;border-color:var(--green)}
+button[disabled]{cursor:default;opacity:.45}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,3vw,43px);letter-spacing:-.04em;line-height:1.3}
+h2{font-size:22px;letter-spacing:-.02em;line-height:1.42}
+h3{font-size:16px}
+p{overflow-wrap:anywhere}
+small,.hint{color:var(--muted);font-size:13px}
+.wrap{max-width:1200px;margin:auto;padding:0 36px}
+header{border-bottom:1px solid var(--line);background:#fcfcf8}
+.flex,.line,.brand,.tag,.nav,.switch,.stathead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.line,.stathead{justify-content:space-between}
+.mast{min-height:68px}
+.brand{font-size:17px;font-weight:700;letter-spacing:.03em}
+.mark{display:grid;place-items:center;width:30px;height:30px;background:var(--green);color:#fff;border-radius:9px}
+.mark svg{width:22px;height:22px}
+.phase,.mono,.metric,.n{font-family:var(--mono)}
+.phase{letter-spacing:.08em;color:var(--green);font-size:12px;font-weight:bold}
+.brand .phase{margin-left:9px;padding-left:18px;border-left:1px solid var(--line)}
+.tag,.badge{font-size:12px;border-radius:6px;display:inline-flex;align-items:center;gap:6px;line-height:1.5;font-weight:600;padding:4px 9px;max-width:100%;overflow-wrap:anywhere}
+.tag{background:#e8eee8;color:#3c5d4b}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green)}
+.intro{padding:34px 0 22px;align-items:end}
+.intro p{margin-top:8px;color:var(--muted)}
+.nav{border-bottom:1px solid #cdd6cf;gap:28px;margin-bottom:24px;flex-wrap:nowrap}
+.nav button{padding:12px 1px;border:0;border-radius:0;font-weight:600;background:transparent;color:var(--muted);border-bottom:3px solid transparent}
+.nav button[aria-pressed=true]{border-color:var(--green);background:transparent;color:var(--green)}
+.nav button:hover{color:var(--green)}
+.lab,.review,.plots{display:grid;grid-template-columns:1.18fr 1fr;gap:18px}
+.lab>*{min-width:0}
+.card,.verdict{border:1px solid var(--line);background:#fff;border-radius:18px;padding:26px;min-width:0}
+.card>*+*,.verdict>*+*{margin-top:17px}
+.titleline{margin-bottom:20px}
+blockquote{background:#f3f6f3;border-left:3px solid #67a795;border-radius:0 9px 9px 0;padding:14px 16px;margin:0;line-height:1.75}
+blockquote small{display:block;margin-bottom:3px}
+.switch{gap:6px}
+.switch button{font-size:14px;font-weight:500;flex:1 1 auto;padding:8px 12px}
+.param{padding:3px 0}
+.param label{font-weight:600}
+.param .switch{margin-top:9px}
+#dialOut{font-size:25px;color:var(--green);font-weight:bold}
+input[type=range]{width:100%;margin:14px 0 6px;accent-color:var(--green);cursor:pointer}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.quick{font-size:13px;margin-top:8px}
+.quick button{padding:4px 11px;font-family:var(--mono)}
+.verdict{display:flex;flex-direction:column;background:#102f32;color:white;position:relative;border-color:#102f32;padding:30px;isolation:isolate;overflow:hidden}
+.verdict:before{content:"";width:230px;height:230px;position:absolute;right:-54px;top:-75px;border-radius:50%;background:repeating-radial-gradient(transparent 0 12px,#92cdb719 13px 14px);z-index:-1}
+.verdict .phase,.verdict .hint{color:#b6d3cc}
+#liveQ{font-size:18px;min-height:54px;max-width:95%}
+#result{font-size:clamp(34px,4vw,52px);font-weight:650;letter-spacing:-.05em;line-height:1.25}
+.verdict .okText{color:#a1eacb}
+.verdict .warnText{color:var(--gold)}
+.verdict .quietText{color:#c7dbeb}
+#explain{line-height:1.8;color:#e7eeeb;min-height:58px}
+#formula{font:500 19px/1.6 var(--mono);background:#ffffff10;border-radius:12px;padding:14px 16px;overflow-wrap:anywhere}
+#note{border-top:1px solid #ffffff29;padding-top:14px;margin-top:auto}
+#tags{padding-bottom:16px}
+#tags .badge{background:#ffffff1a;color:#e6f3ec}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.metrics .card{padding:18px 21px;border-radius:14px}
+.metrics .card>*+*{margin-top:5px}
+.metric{font-size:29px;font-weight:600;letter-spacing:-.04em;line-height:1.35}
+.focus{border-color:#8bbcae;background:#f5fcf9}
+.badge{background:#edf0f0;color:#4a6265}
+.good{background:#e2f4e9;color:#146246}
+.bad{background:#fcecdc;color:var(--warm)}
+.cool{background:#e7f0f7;color:var(--blue)}
+.review{grid-template-columns:280px minmax(0,1fr);align-items:start}
+.list{padding:13px 10px}
+.list select{display:block;width:100%;margin:0 0 9px}
+.scroll{max-height:590px;overflow-y:auto;padding:3px;margin:0;scrollbar-width:thin}
+.scroll button{font-size:14px;display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-radius:8px;padding:10px;background:transparent}
+.scroll button:hover{background:#eef4f0}
+.scroll button[aria-pressed=true]{color:var(--green);background:#e1f1ea;font-weight:600}
+.scroll .n{font-size:12px}
+.scroll .short{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1}
+.scroll .badge{font-size:11px;padding:3px 6px;flex-shrink:0}
+.ledger{width:100%;overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;white-space:nowrap}
+td,th{padding:11px 12px;border-bottom:1px solid #e7ece6}
+th{font-weight:500;color:var(--muted);background:#f5f7f4}
+td:first-child{font-weight:600}
+details{border-top:1px solid var(--line);padding-top:12px}
+summary{font-weight:600;cursor:pointer}
+details>*+*{margin-top:12px}
+.evidence{border-radius:10px;padding:12px 15px;background:#f4f6f4;overflow-wrap:anywhere}
+.evidence p+p{margin-top:8px}
+.refs{border-left:2px solid var(--line);padding-left:15px;display:grid;gap:8px}
+.refs .mono,.code,.mono{font-size:12px;overflow-wrap:anywhere;white-space:normal}
+.analysis{margin-top:16px}
+.stack{display:grid;gap:16px}
+.plots{grid-template-columns:1fr 1fr}
+.gate{display:flex;align-items:start;gap:12px}
+.gate .badge{flex-shrink:0}
+.bar{display:block;width:100%;height:7px;accent-color:var(--green);border:0;border-radius:4px;overflow:hidden}
+.bar::-webkit-progress-bar{background:#dbe6df}
+.bar::-webkit-progress-value{background:var(--green)}
+footer{color:var(--muted);font-size:13px;margin:28px 0;padding:18px 0;border-top:1px solid var(--line)}
+[hidden]{display:none!important}
+@media(max-width:930px){.wrap{padding:0 22px}.lab,.plots{grid-template-columns:1fr}.review{grid-template-columns:220px minmax(0,1fr)}.verdict{min-height:360px}}
+@media(max-width:740px){.review{grid-template-columns:minmax(0,1fr)}.scroll{max-height:172px}.wrap{padding:0 15px}.mast{min-height:56px}.brand{font-size:15px}.brand .phase{font-size:11px;margin:0;padding-left:9px}.mast .tag{font-size:11px}.intro{padding:22px 0 11px}.intro p{font-size:14px}.nav{justify-content:space-between;gap:5px;margin-bottom:15px}.nav button{font-size:14px;padding:12px 0}.card,.verdict{border-radius:14px;padding:17px}.list{padding:10px}.lab,.review{gap:12px}.switch button{font-size:13px}.metrics{gap:6px}.metrics .card{padding:10px 8px;border-radius:10px}.metrics .card h3{font-size:13px}.metric{font-size:22px}.metrics .card small{font-size:11px}.stathead .badge{display:none}h2{font-size:19px}#liveQ,#explain{min-height:0}.verdict{min-height:300px}#formula{font-size:16px}.lab .line{gap:6px}.titleline{margin-bottom:14px}.titleline .switch{width:100%}.verdict>*+*{margin-top:12px}.plots{gap:12px}.metrics .card .hint{font-size:11px}}
+@media(max-width:380px){.mast .tag{display:none}.nav button{font-size:13px}.metric{font-size:19px}.metrics .card{padding:8px 5px}}
+</style>
+</head>
+<body>
+<header><div class="wrap line mast"><div class="brand"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1Z M12 6v14 M6 9h3 M6 12h3 M15 9h3"/></svg></span>掌柜智库<span class="phase">PHASE 14</span></div><span class="tag"><i class="dot"></i>离线可用</span></div></header>
+<main class="wrap">
+<div class="line intro"><div><h1>约束推理实验室</h1><p>调整手册条件，观察判断如何变化。也可以追踪每道实测题的原文依据。</p></div></div>
+<nav class="nav" aria-label="报告视图">
+<button data-panel="lab" aria-pressed="true">边界实验</button>
+<button data-panel="facts" aria-pressed="false">手册实测</button>
+<button data-panel="pairs" aria-pressed="false">条件对照</button>
+<button data-panel="gate" aria-pressed="false">验收与开销</button>
+</nav>
+<section id="lab">
+<div class="lab">
+<article class="card">
+<div class="line titleline"><h2>调整条件</h2><div id="kind" class="switch" role="group" aria-label="实验类型"></div></div>
+<blockquote><small>合成手册 · 原句</small><strong id="source"></strong></blockquote>
+<div id="timebox">
+<div class="param"><div class="line"><label for="seconds">连续测量时间</label><output id="dialOut" for="seconds"></output></div>
+<input type="range" min="1" max="60" value="31" id="seconds">
+<div class="scale"><span>1 秒</span><span>30 秒上限</span><span>60 秒</span></div>
+<div class="quick flex"><small>试试边界</small><button data-sec="29">29 s</button><button data-sec="30">30 s</button><button data-sec="31">31 s</button><button data-sec="45">45 s</button></div></div>
+<div class="param"><h3>电流档位</h3><div class="switch" id="dial" role="group" aria-label="电流档位"></div></div>
+<div class="param"><h3>提问方式</h3><div class="switch" id="tone" role="group" aria-label="提问方式"></div></div>
+</div>
+<div id="scopebox" hidden><h3>型号范围</h3><div class="switch" id="scope" role="group" aria-label="型号范围"></div></div>
+</article>
+<article class="verdict" aria-live="polite" aria-atomic="true">
+<div class="phase">规则判断 · 合成示例</div><p id="liveQ"></p><div id="result"></div><p id="explain"></p><div id="formula"></div><div id="tags" class="flex"></div>
+<p id="note" class="hint">规则只判断这条手册约束。是否可以实际操作，还要核对其他条件。示例由候选代码预先计算，调整时不会调用模型。</p>
+</article>
+</div>
+<div class="line card analysis"><div><h3>真实模型会作出同样的判断吗？</h3><p class="hint" id="labStat"></p></div><button class="primary" id="goPairs">查看条件对照 →</button></div>
+</section>
+<section id="facts" hidden></section>
+<section id="pairs" hidden></section>
+<section id="gate" hidden></section>
+<noscript>请允许本地脚本读取已封存的数据来显示对照内容。</noscript>
+<footer>掌柜智库 · B1 独立评测　/　默认 Agent 保持不变　/　未开放生产发布</footer>
+</main>
+<script id="data" type="application/json">%%DATA%%</script>
+<script>%%SCRIPT%%</script>
+</body></html>

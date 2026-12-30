@@ -9,7 +9,10 @@ import itertools
 import json
 import logging
 import random
+import re
 import time
+import uuid
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import List, Dict, Any
@@ -26,6 +29,61 @@ SEARCH_SPACE = {
     "embedding_search_limit": [10, 15, 20],
     "hyde_search_limit": [10, 15, 20],
 }
+
+
+@dataclass
+class _TrialBatch:
+    """每次 optimize 单独持有比较条件，禁止跨批复用题号或改变优化目标。"""
+    metric: str
+    dataset: str = ""
+    snapshot: str = ""
+    questions: tuple[str, ...] = ()
+
+    def __post_init__(self):
+        from knowledge.evaluation.retrieval_evaluator import METRICS
+
+        if self.metric not in METRICS:
+            raise ValueError("不支持的目标指标，不能排名")
+
+    def score(self, report):
+        from knowledge.evaluation.retrieval_evaluator import valid_query_id, valid_score, valid_snapshot
+
+        if not isinstance(report, dict) or report.get("group") != "trial":
+            raise ValueError("无效试验组，不能排名")
+        dataset, snapshot = report.get("dataset_sha256"), report.get("snapshot")
+        if (not isinstance(dataset, str) or not re.fullmatch("[0-9a-f]{64}", dataset)
+                or not valid_snapshot(snapshot)):
+            raise ValueError("试验指纹或快照无效，不能排名")
+
+        total, rows = report.get("num_queries"), report.get("per_query")
+        coverage = report.get("coverage")
+        counts = coverage.get(self.metric) if isinstance(coverage, dict) else None
+        if (type(total) is not int or total <= 0 or not isinstance(rows, list) or len(rows) != total
+                or not isinstance(counts, dict)
+                or any(type(counts.get(k)) is not int or counts[k] != total for k in ("valid", "expected"))):
+            raise ValueError("目标指标覆盖不完整，不能排名")
+
+        ids, values = [], []
+        for row in rows:
+            if (not isinstance(row, dict) or not valid_query_id(row.get("query_id"))
+                    or "error" not in row or row["error"] is not None
+                    or row.get("action") not in ("answer", "clarification", "insufficient")
+                    or not isinstance(row.get("missing"), dict) or self.metric in row["missing"]
+                    or not isinstance(row.get("scores"), dict) or not valid_score(row["scores"].get(self.metric))):
+                raise ValueError("逐题记录缺失或无效，不能排名")
+            ids.append(str(row["query_id"]))
+            values.append(row["scores"][self.metric])
+        summary = report.get("summary")
+        mean = summary.get(self.metric) if isinstance(summary, dict) else None
+        if len(set(ids)) != total or not valid_score(mean) or round(sum(values) / total, 4) != mean:
+            raise ValueError("重复题号或均值不符，不能排名")
+
+        questions = tuple(ids)
+        if not self.questions:
+            self.dataset, self.snapshot, self.questions = dataset, snapshot, questions
+        elif (dataset, snapshot, questions) != (self.dataset, self.snapshot, self.questions):
+            raise ValueError("题集、快照或题号发生变化，不能排名")
+        return float(mean)
 
 
 class RecallOptimizer:
@@ -47,13 +105,16 @@ class RecallOptimizer:
         Returns:
             优化结果 dict。
         """
+        batch = _TrialBatch(self.config.eval_target_metric)
         logger.info(
             f"超参数优化开始: method={self.config.eval_optimization_method}, "
-            f"target={self.config.eval_target_metric}"
+            f"target={batch.metric}"
         )
 
         # 1. 生成候选参数组合
         trials = self._generate_trials()
+        if not trials:
+            raise ValueError("没有试验，不能排名")
         logger.info(f"候选参数组合: {len(trials)} 组")
 
         # 2. 逐组评估
@@ -65,7 +126,7 @@ class RecallOptimizer:
             logger.info(f"[{i + 1}/{len(trials)}] {self._params_str(params)}")
             begin = time.time()
 
-            score = self._evaluate_params(params, testset_path)
+            score = self._evaluate_params(params, testset_path, batch=batch)
             elapsed = time.time() - begin
 
             result = {
@@ -75,7 +136,7 @@ class RecallOptimizer:
                 "elapsed_s": round(elapsed, 1),
             }
             results.append(result)
-            logger.info(f"  -> {self.config.eval_target_metric}={score:.4f} ({elapsed:.1f}s)")
+            logger.info(f"  -> {batch.metric}={score:.4f} ({elapsed:.1f}s)")
 
             if score > best_score:
                 best_score = score
@@ -84,18 +145,20 @@ class RecallOptimizer:
         # 3. 保存结果
         output = {
             "timestamp": datetime.now().isoformat(),
-            "testset": testset_path,
+            "testset": Path(testset_path).name,
+            "dataset_sha256": batch.dataset,
+            "snapshot": batch.snapshot,
             "method": self.config.eval_optimization_method,
-            "target_metric": self.config.eval_target_metric,
+            "target_metric": batch.metric,
             "num_trials": len(trials),
             "best_params": best_params,
             "best_score": round(best_score, 4),
             "all_trials": sorted(results, key=lambda r: r["score"], reverse=True),
         }
 
-        report_path = self._save_report(output)
+        self._save_report(output)
         self._print_result(output)
-        logger.info(f"优化报告已保存: {report_path}")
+        logger.info("优化报告已保存")
         return output
 
     # ------------------------------------------------------------------ #
@@ -136,31 +199,14 @@ class RecallOptimizer:
     #  单组参数评估                                                          #
     # ------------------------------------------------------------------ #
 
-    def _evaluate_params(self, params: Dict, testset_path: str) -> float:
+    def _evaluate_params(self, params: Dict, testset_path: str, *, batch: _TrialBatch | None = None) -> float:
         """用一组参数运行 RAGAS 评估，返回目标指标分数。"""
-        try:
-            from knowledge.processor.query_process.config import get_config
-        except ImportError as e:
-            logger.error(f"无法导入 QueryConfig: {e}")
-            return 0.0
+        from knowledge.evaluation.retrieval_evaluator import RetrievalEvaluator
 
-        qc = get_config()
-        backup = {}
-        for key, val in params.items():
-            backup[key] = getattr(qc, key, None)
-            setattr(qc, key, val)
-
-        try:
-            from knowledge.evaluation.retrieval_evaluator import RetrievalEvaluator
-            evaluator = RetrievalEvaluator(self.config)
-            report = evaluator.evaluate(testset_path)
-
-            target = self.config.eval_target_metric
-            score = report.get("summary", {}).get(target, 0.0)
-            return score if isinstance(score, (int, float)) else 0.0
-        finally:
-            for key, val in backup.items():
-                setattr(qc, key, val)
+        if batch is None:
+            batch = _TrialBatch(self.config.eval_target_metric)
+        evaluator = RetrievalEvaluator(self.config, group="trial", overrides={**params, "use_search_limits": True})
+        return batch.score(evaluator.evaluate(testset_path))
 
     # ------------------------------------------------------------------ #
     #  输出                                                                #
@@ -170,8 +216,8 @@ class RecallOptimizer:
         reports_dir = Path(self.config.eval_reports_dir)
         reports_dir.mkdir(parents=True, exist_ok=True)
         ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-        path = str(reports_dir / f"optimize_{ts}.json")
-        with open(path, "w", encoding="utf-8") as f:
+        path = str(reports_dir / f"optimize_{ts}_{uuid.uuid4().hex}.json")
+        with open(path, "x", encoding="utf-8") as f:
             json.dump(output, f, ensure_ascii=False, indent=2)
         return path
 

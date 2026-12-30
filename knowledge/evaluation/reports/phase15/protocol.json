@@ -1,0 +1,9 @@
+{
+  "evaluation/clause_benchmark.py": "36c7f624b618e3fdd8e5e07cf0b05ce13ab4fee083c8e2ed2cc5d509d1f5a4a7",
+  "evaluation/clause_metrics.py": "4a25d594c25232fb46875026548d40205178d24dcbacda0c963efd9e617620b3",
+  "evaluation/data/clause_pairs_v1.json": "d8bf311dd28d4865e47680d2a4ebcccc074951c4e557adf0072a981c16b4d52f",
+  "services/clause_limits.py": "cf30de9f29a42246e3a7ab4023d3ccca44039daa7b6b1362c0e04c9c3236d68a",
+  "services/clause_policy.py": "b770168b2100a0d33394fdc9a92235347ef436daf2af433c322adcba173adac0",
+  "services/clause_review.py": "13a1c33e90f697d26f7aba0f270575166f6c47818ba778bc0b1d67828bcf2342",
+  "test/live_phase15_probe.py": "7e9808f55c574704fa1f621fe8ee449f620750b28b445d110cad04df699cea25"
+}

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>真实手册问答 · Phase 10 留出评测</title>
+<style>
+:root{--bg:#f6f6f1;--ink:#182b2a;--dim:#536460;--line:#d8dfd9;--green:#057162;--mint:#e2f1e9;--brick:#a23a25;--rust:#fbece4;--blue:#3a5795}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1140px,92%);margin:auto}
+header,footer,.title,nav,.split,.item-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:24px 0;border-bottom:1px solid var(--line);letter-spacing:.07em;font-size:13px}
+.brand{font-weight:750;display:flex;align-items:center;gap:11px}
+.mark{width:24px;height:24px;border:6px solid var(--green);border-radius:50% 50% 50% 12%}
+small,footer,header span,.caption{font-size:13px;color:var(--dim)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,42px);line-height:1.3;letter-spacing:-.03em;margin:30px 0 8px}
+h2{font-size:21px;letter-spacing:-.025em}h3{font-size:16px}p{max-width:80ch}
+.lead{color:var(--dim);margin-bottom:24px}
+.badge{display:inline-flex;align-items:center;gap:7px;border-radius:6px;font-size:13px;font-weight:650;padding:5px 11px}
+.bad{background:var(--rust);color:var(--brick)}.good{background:var(--mint);color:var(--green)}
+.panel{border:1px solid var(--line);background:#fff;border-radius:16px;overflow:hidden}
+#metrics{display:grid;grid-template-columns:repeat(4,1fr)}
+.metric{padding:20px 22px;min-width:0;border-left:1px solid var(--line)}
+.metric:first-child{border:none}.metric h3{color:var(--dim);font-size:14px}
+.value{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:4px 0 14px}
+.value b{font-size:30px;font-weight:650;letter-spacing:-.035em}.value .badge{padding:2px 7px}
+.line{display:grid;grid-template-columns:42px 1fr 78px;align-items:center;gap:9px;font-size:13px;margin-top:6px}
+.track{width:100%;height:7px;background:#eff3ef;overflow:hidden;border-radius:3px}
+.bar{height:100%;border-radius:3px}.line span:last-child{text-align:right}
+.explain{background:#e7eeea;border-radius:12px;padding:16px 20px;display:flex;gap:16px;align-items:flex-start;margin-top:14px}.explain strong{min-width:5em;color:#164d42}
+section{margin:30px 0}.title{margin-bottom:14px}nav{gap:6px;justify-content:flex-start}
+button,select{font:inherit;font-size:14px;color:inherit;padding:7px 14px;border-radius:8px;background:#fff;border:1px solid var(--line);cursor:pointer}
+button:hover,select:hover{border-color:var(--green)}button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #188d7c;outline-offset:2px}
+#counter{margin-left:auto}.labels,.case summary{display:grid;grid-template-columns:52px minmax(190px,1fr) repeat(3,106px) 86px 22px;align-items:center;gap:12px;padding:13px 20px}
+.labels{color:var(--dim);background:#edf1ed;font-size:13px}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary:hover,.case[open] summary{background:#f7f9f5}
+.case{border-top:1px solid var(--line)}.case[open] .angle{transform:rotate(90deg)}.angle{text-align:center;font-size:22px;color:var(--dim)}
+.ident{font:600 14px/1.6 Consolas,monospace;color:var(--dim)}
+.row-title{font-weight:550}.col{font-size:14px}.pass{color:var(--green)}.fail{color:var(--brick)}.state{font-size:13px}
+.detail{padding:4px 20px 20px;background:#f7f9f5;font-size:14px}
+.detail p{max-width:none;margin:4px 0}.detail strong{color:var(--dim);display:inline-block;min-width:76px}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}
+.scroll{overflow:auto;margin-top:12px}th,td{padding:9px 14px;border-top:1px solid var(--line)}th{font-weight:500;color:var(--dim)}
+th:first-child,td:first-child{text-align:left}.detail table{background:#fff}
+.note{background:#fff4ed;color:#79331e;padding:10px 14px;margin:14px 0 0!important;border-radius:8px}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:18px}.split article{padding:21px;min-width:0}.split p{font-size:14px;margin-top:12px}
+footer{padding:22px 0 40px;border-top:1px solid var(--line)}
+@media(max-width:1000px){#metrics{grid-template-columns:1fr 1fr}.metric:nth-child(3),.metric:nth-child(4){border-top:1px solid var(--line)}.metric:nth-child(3){border-left:none}.case summary,.labels{grid-template-columns:40px minmax(130px,1fr) repeat(3,72px) 62px 18px;gap:6px;padding:12px}}
+@media(max-width:760px){.split{grid-template-columns:1fr}.explain{display:block}.explain strong{display:block;margin-bottom:4px}.labels{display:none}.case summary{grid-template-columns:repeat(3,1fr) 55px;gap:9px}.row-title{grid-area:1 / 1 / 2 / -1}.ident{grid-area:2 / 1}.state{grid-area:2 / 2 / 3 / 4}.col::before{content:attr(data-name);color:var(--dim);display:block;font-size:12px}.angle{grid-area:2 / 4}.col{grid-row:3}.detail{padding:5px 12px 14px}nav{width:100%}button,select{font-size:13px;padding:7px 10px}}
+@media(max-width:540px){.metric{padding:12px}.line{grid-template-columns:1fr 1fr;gap:0;font-size:12px}.track{display:none}.value b{font-size:24px}.value{display:block;margin-bottom:8px}.value .badge{display:table;font-size:12px}.metric h3{font-size:13px}.split article{padding:16px}header{padding:14px 0}.caption{display:block}.detail strong{display:block}}
+</style>
+</head>
+<body>
+<header><div class="brand"><i class="mark"></i>掌柜智库　/　效果评测</div><span>PHASE 10　·　2026.12.28　·　离线快照</span></header>
+<main>
+<div class="title"><h1>真实手册问答对照</h1><span class="badge bad">保留现有 Agent</span></div>
+<p class="lead">8 款商品，20 道新题，每题运行 3 种方法。候选仅去除模型请求中 JSON 的语法空白。</p>
+<div class="panel" id="metrics" aria-label="三种方法的关键指标"></div>
+<div class="explain"><strong>为何暂缓</strong><div>候选在 H05、H11 多通过了两题，却在 H04 退步。原文组 H07 另有一次执行失败。按事先约定，单题退化和对照组故障均会阻止切换。<br><small>上方大数字为候选的实测值，变化量均与现有 Agent 比较。原文组只抽取手册，不具备追问动作。</small></div></div>
+<section>
+<div class="title"><h2>逐题对照</h2><small>选择题目查看参考答案、判定动作、时延和用量</small></div>
+<div class="title"><nav aria-label="筛选题目"><button data-filter="all" aria-pressed="true">全部</button><button data-filter="change">有变化</button><button data-filter="lost">退步</button><button data-filter="gained">改善</button><button data-filter="error">有故障</button></nav>
+<select id="group" aria-label="题型"><option value="all">全部题型</option><option value="dual">双商品</option><option value="single">单商品</option><option value="unknown">依据不足</option><option value="clarify">需要澄清</option></select><span id="counter" class="caption" aria-live="polite"></span></div>
+<div class="panel"><div class="labels"><span>题号</span><span>合成问题</span><span>原文</span><span>现有</span><span>候选</span><span>对比现有</span></div><div id="cases"></div></div>
+<noscript>请打开 JavaScript 查看逐题数据，或使用项目中的 Markdown 报告。</noscript>
+</section>
+<section class="split">
+<article class="panel"><h2>语义评估的限制</h2>
+<div class="scroll"><table><thead><tr><th>RAGAS · 每组 4 题</th><th>现有</th><th>候选</th></tr></thead><tbody id="semantic"></tbody></table></div>
+<p>主评只把引文正文交给裁判，回答中还含商品名。事后给引文补上已核验的商品归属，两组忠实度均变为 1.000。此诊断不替换主评，两组都使用同一款模型裁判。</p></article>
+<article class="panel"><h2>如何读这组数据</h2>
+<p>通过一题需要动作正确、关键出处和事实片语齐全、引文可回查且没有执行故障。原文组只核对摘录。双商品分别有证据，也不能推导整套兼容。</p>
+<p>每题每种方法仅跑一次。服务预热后单并发测量，终态时延包含失败，不含浏览器传输。费用按 DeepSeek Flash 当时的非峰值美元价折算，不含裁判。</p>
+<p>本轮留出题已揭晓，后续调优只能将其用于回归。样本量不足以证明稳定的线上收益。</p></article>
+</section>
+</main>
+<footer><span>只读报告　·　所有数据已内嵌　·　无模型请求</span><span>三组共 60 次查询 · 回查 90 条引文 · 生产发布关闭</span></footer>
+<script type="application/json" id="batch">{"summary":{"methods":{"manual":{"n":20,"correct":17,"errors":1,"tool_errors":0,"first":{"n":0,"p50":null,"p95":null},"terminal":{"n":20,"p50":2674.723,"p95":3521.382},"success":{"n":19,"p50":2674.723,"p95":3661.009},"failure":{"n":1,"p50":3247.187,"p95":3247.187},"references":29,"hits":20,"required":22,"groups":{"dual":7,"single":6,"unknown":4,"clarify":0},"calls":40,"input":69000,"output":991,"usd":0.01056828},"agent":{"n":20,"correct":17,"errors":0,"tool_errors":0,"first":{"n":20,"p50":0.051,"p95":0.071},"terminal":{"n":20,"p50":4467.011,"p95":8405.857},"success":{"n":20,"p50":4467.011,"p95":8405.857},"failure":{"n":0,"p50":null,"p95":null},"references":30,"hits":21,"required":22,"groups":{"dual":6,"single":5,"unknown":4,"clarify":2},"calls":75,"input":84848,"output":2863,"usd":0.012713928},"compact":{"n":20,"correct":18,"errors":0,"tool_errors":0,"first":{"n":20,"p50":0.046,"p95":0.065},"terminal":{"n":20,"p50":4270.264,"p95":8732.375},"success":{"n":20,"p50":4270.264,"p95":8732.375},"failure":{"n":0,"p50":null,"p95":null},"references":31,"hits":21,"required":22,"groups":{"dual":6,"single":6,"unknown":4,"clarify":2},"calls":74,"input":76194,"output":2951,"usd":0.011562708}},"paired":{"manual_agent":{"lost":["H05","H08","H11"],"gained":["H07","H19","H20"]},"agent_compact":{"lost":["H04"],"gained":["H05","H11"]}},"semantic":{"faithfulness":{"agent":{"mean":0.125,"n":4,"expected":4},"compact":{"mean":0.125,"n":4,"expected":4}},"context_precision":{"agent":{"mean":0.999999999925,"n":4,"expected":4},"compact":{"mean":0.9999999999375,"n":4,"expected":4}},"context_recall":{"agent":{"mean":1,"n":4,"expected":4},"compact":{"mean":1,"n":4,"expected":4}}},"blockers":["incomplete_or_error","regression"],"recommend":false,"release":false},"diagnostic":{"agent":{"H01":{"faithfulness":1},"H03":{"faithfulness":1},"H09":{"faithfulness":1},"H11":{"faithfulness":1}},"compact":{"H01":{"faithfulness":1},"H03":{"faithfulness":1},"H09":{"faithfulness":1},"H11":{"faithfulness":1}}},"rows":[{"id":"H01","method":"manual","ok":true,"failed":false,"action":"extract","gold_hits":2,"required":2,"ms":3333.051,"input":3220,"output":60,"calls":2,"usd":0.000500184},{"id":"H01","method":"agent","ok":true,"failed":false,"action":"facts","gold_hits":2,"required":2,"ms":4440.32,"input":4139,"output":114,"calls":4,"usd":0.000613986},{"id":"H01","method":"compact","ok":true,"failed":false,"action":"facts","gold_hits":2,"required":2,"ms":3879.689,"input":3795,"output":114,"calls":4,"usd":0.000562386},{"id":"H02","method":"agent","ok":true,"failed":false,"action":"facts","gold_hits":2,"required":2,"ms":4739.411,"input":4132,"output":116,"calls":4,"usd":0.000614136},{"id":"H02","method":"compact","ok":true,"failed":false,"action":"facts","gold_hits":2,"required":2,"ms":4951.286,"input":3909,"output":120,"calls":4,"usd":0.000583086},{"id":"H02","method":"manual","ok":true,"failed":false,"action":"extract","gold_hits":2,"required":2,"ms":2703.183,"input":3240,"output":59,"calls":2,"usd":0.000502584},{"id":"H03","method":"compact","ok":true,"failed":false,"action":"restriction","gold_hits":2,"required":2,"ms":4452.084,"input":4003,"output":118,"calls":4,"usd":0.000595986},{"id":"H03","method":"manual","ok":true,"failed":false,"action":"extract","gold_hits":2,"required":2,"ms":3327.308,"input":3483,"output":54,"calls":2,"usd":0.000536034},{"id":"H03","method":"agent","ok":true,"failed":false,"action":"restriction","gold_hits":2,"required":2,"ms":5238.344,"input":4474,"output":118,"calls":4,"usd":0.000666636},{"id":"H04","method":"compact","ok":false,"failed":false,"action":"verification_rejected","gold_hits":2,"required":2,"ms":11225.86,"input":8014,"output":450,"calls":9,"usd":0.001321572},{"id":"H04","method":"agent","ok":true,"failed":false,"action":"facts","gold_hits":2,"required":2,"ms":10063.11,"input":8437,"output":383,"calls":8,"usd":0.001344822},{"id":"H04","method":"manual","ok":true,"failed":false,"action":"extract","gold_hits":2,"required":2,"ms":3661.009,"input":3423,"output":72,"calls":2,"usd":0.000537834},{"id":"H05","method":"manual","ok":true,"failed":false,"action":"extract","gold_hits":2,"required":2,"ms":3521.382,"input":3205,"output":70,"calls":2,"usd":0.000503934},{"id":"H05","method":"compact","ok":true,"failed":false,"action":"facts","gold_hits":2,"required":2,"ms":5165.05,"input":3885,"output":112,"calls":4,"usd":0.000574686},{"id":"H05","method":"agent","ok":false,"failed":false,"action":"verification_rejected","gold_hits":2,"required":2,"ms":5853.508,"input":4664,"output":151,"calls":5,"usd":0.00069612},{"id":"H06","method":"agent","ok":true,"failed":false,"action":"facts","gold_hits":2,"required":2,"ms":5518.503,"input":4626,"output":120,"calls":4,"usd":0.000690636},{"id":"H06","method":"manual","ok":true,"failed":false,"action":"extract","gold_hits":2,"required":2,"ms":2902.748,"input":3717,"output":60,"calls":2,"usd":0.000574734},{"id":"H06","method":"compact","ok":true,"failed":false,"action":"facts","gold_hits":2,"required":2,"ms":4922.114,"input":4069,"output":120,"calls":4,"usd":0.000607086},{"id":"H07","method":"manual","ok":false,"failed":true,"action":"failed","gold_hits":0,"required":2,"ms":3247.187,"input":3289,"output":68,"calls":2,"usd":0.000515334},{"id":"H07","method":"agent","ok":true,"failed":false,"action":"facts","gold_hits":2,"required":2,"ms":5532.718,"input":4566,"output":180,"calls":4,"usd":0.000717636},{"id":"H07","method":"compact","ok":true,"failed":false,"action":"facts","gold_hits":2,"required":2,"ms":4660.769,"input":4088,"output":178,"calls":4,"usd":0.000644736},{"id":"H08","method":"agent","ok":false,"failed":false,"action":"verification_rejected","gold_hits":1,"required":2,"ms":5740.008,"input":5102,"output":183,"calls":5,"usd":0.00078102},{"id":"H08","method":"compact","ok":false,"failed":false,"action":"verification_rejected","gold_hits":1,"required":2,"ms":5727.575,"input":4672,"output":183,"calls":5,"usd":0.00071652},{"id":"H08","method":"manual","ok":true,"failed":false,"action":"extract","gold_hits":2,"required":2,"ms":2674.723,"input":3513,"output":56,"calls":2,"usd":0.000541734},{"id":"H09","method":"compact","ok":true,"failed":false,"action":"facts","gold_hits":1,"required":1,"ms":2308.35,"input":3794,"output":65,"calls":3,"usd":0.000570468},{"id":"H09","method":"manual","ok":true,"failed":false,"action":"extract","gold_hits":1,"required":1,"ms":2925.372,"input":3887,"output":37,"calls":2,"usd":0.000586434},{"id":"H09","method":"agent","ok":true,"failed":false,"action":"facts","gold_hits":1,"required":1,"ms":2989.539,"input":4348,"output":67,"calls":3,"usd":0.000654768},{"id":"H10","method":"compact","ok":true,"failed":false,"action":"facts","gold_hits":1,"required":1,"ms":2830.299,"input":3453,"output":63,"calls":3,"usd":0.000518118},{"id":"H10","method":"agent","ok":true,"failed":false,"action":"facts","gold_hits":1,"required":1,"ms":3514.971,"input":3782,"output":64,"calls":3,"usd":0.000549252},{"id":"H10","method":"manual","ok":true,"failed":false,"action":"extract","gold_hits":1,"required":1,"ms":2828.64,"input":3509,"output":36,"calls":2,"usd":0.000529134},{"id":"H11","method":"manual","ok":true,"failed":false,"action":"extract","gold_hits":1,"required":1,"ms":2484.903,"input":3459,"output":36,"calls":2,"usd":0.000521634},{"id":"H11","method":"compact","ok":true,"failed":false,"action":"facts","gold_hits":1,"required":1,"ms":3037.352,"input":3564,"output":76,"calls":3,"usd":0.000523752},{"id":"H11","method":"agent","ok":false,"failed":false,"action":"verification_rejected","gold_hits":1,"required":1,"ms":3594.419,"input":4217,"output":80,"calls":4,"usd":0.000624102},{"id":"H12","method":"agent","ok":true,"failed":false,"action":"facts","gold_hits":1,"required":1,"ms":2785.2,"input":3720,"output":60,"calls":3,"usd":0.000518736},{"id":"H12","method":"manual","ok":true,"failed":false,"action":"extract","gold_hits":1,"required":1,"ms":1960.225,"input":3314,"output":34,"calls":2,"usd":0.000498684},{"id":"H12","method":"compact","ok":true,"failed":false,"action":"facts","gold_hits":1,"required":1,"ms":2585.654,"input":3353,"output":60,"calls":3,"usd":0.000463686},{"id":"H13","method":"manual","ok":true,"failed":false,"action":"extract","gold_hits":1,"required":1,"ms":1905.102,"input":3486,"output":40,"calls":2,"usd":0.000528084},{"id":"H13","method":"agent","ok":true,"failed":false,"action":"facts","gold_hits":1,"required":1,"ms":3269.132,"input":4005,"output":79,"calls":3,"usd":0.000572886},{"id":"H13","method":"compact","ok":true,"failed":false,"action":"facts","gold_hits":1,"required":1,"ms":3742.052,"input":3568,"output":79,"calls":3,"usd":0.000507336},{"id":"H14","method":"agent","ok":true,"failed":false,"action":"facts","gold_hits":1,"required":1,"ms":3140.952,"input":4471,"output":95,"calls":3,"usd":0.000652386},{"id":"H14","method":"compact","ok":true,"failed":false,"action":"facts","gold_hits":1,"required":1,"ms":3940.389,"input":3885,"output":95,"calls":3,"usd":0.000583302},{"id":"H14","method":"manual","ok":true,"failed":false,"action":"extract","gold_hits":1,"required":1,"ms":2206.473,"input":3885,"output":38,"calls":2,"usd":0.000586734},{"id":"H15","method":"compact","ok":true,"failed":false,"action":"no_progress","gold_hits":0,"required":0,"ms":5069.5,"input":3730,"output":286,"calls":5,"usd":0.000655836},{"id":"H15","method":"manual","ok":true,"failed":false,"action":"empty","gold_hits":0,"required":0,"ms":2125.712,"input":3199,"output":60,"calls":2,"usd":0.000497034},{"id":"H15","method":"agent","ok":true,"failed":false,"action":"no_progress","gold_hits":0,"required":0,"ms":6124.713,"input":4058,"output":285,"calls":5,"usd":0.000704436},{"id":"H16","method":"compact","ok":true,"failed":false,"action":"no_progress","gold_hits":0,"required":0,"ms":8732.375,"input":7242,"output":511,"calls":7,"usd":0.000978948},{"id":"H16","method":"agent","ok":true,"failed":false,"action":"no_progress","gold_hits":0,"required":0,"ms":8405.857,"input":8142,"output":429,"calls":7,"usd":0.001027116},{"id":"H16","method":"manual","ok":true,"failed":false,"action":"empty","gold_hits":0,"required":0,"ms":3206.362,"input":3464,"output":62,"calls":2,"usd":0.000537984},{"id":"H17","method":"manual","ok":true,"failed":false,"action":"empty","gold_hits":0,"required":0,"ms":1851.744,"input":3307,"output":33,"calls":2,"usd":0.000497034},{"id":"H17","method":"compact","ok":true,"failed":false,"action":"no_progress","gold_hits":0,"required":0,"ms":4531.296,"input":3490,"output":160,"calls":3,"usd":0.000563052},{"id":"H17","method":"agent","ok":true,"failed":false,"action":"no_progress","gold_hits":0,"required":0,"ms":4467.011,"input":3736,"output":144,"calls":3,"usd":0.000590352},{"id":"H18","method":"agent","ok":true,"failed":false,"action":"no_progress","gold_hits":0,"required":0,"ms":5021.894,"input":4229,"output":195,"calls":3,"usd":0.000694902},{"id":"H18","method":"manual","ok":true,"failed":false,"action":"empty","gold_hits":0,"required":0,"ms":1768.47,"input":3859,"output":39,"calls":2,"usd":0.000583434},{"id":"H18","method":"compact","ok":true,"failed":false,"action":"no_progress","gold_hits":0,"required":0,"ms":4270.264,"input":3680,"output":161,"calls":3,"usd":0.000592152},{"id":"H19","method":"manual","ok":false,"failed":false,"action":"extract","gold_hits":0,"required":0,"ms":1345.659,"input":3298,"output":37,"calls":2,"usd":0.000498084},{"id":"H19","method":"agent","ok":true,"failed":false,"action":"clarify","gold_hits":0,"required":0,"ms":0.137,"input":0,"output":0,"calls":0,"usd":0},{"id":"H19","method":"compact","ok":true,"failed":false,"action":"clarify","gold_hits":0,"required":0,"ms":0.053,"input":0,"output":0,"calls":0,"usd":0},{"id":"H20","method":"agent","ok":true,"failed":false,"action":"clarify","gold_hits":0,"required":0,"ms":0.042,"input":0,"output":0,"calls":0,"usd":0},{"id":"H20","method":"compact","ok":true,"failed":false,"action":"clarify","gold_hits":0,"required":0,"ms":0.038,"input":0,"output":0,"calls":0,"usd":0},{"id":"H20","method":"manual","ok":false,"failed":false,"action":"extract","gold_hits":0,"required":0,"ms":1526.674,"input":3243,"output":40,"calls":2,"usd":0.000491634}],"cases":[{"id":"H01","items":["HUAWEI MateStation B515","HUAWEI Matestation B520"],"question":"这两款主机分别用哪种接口插网线？","reference":"两款主机都用 RJ45 接口连接网线。","expected":"facts"},{"id":"H02","items":["HUAWEI MateStation B515","HUAWEI MateStation S 12代酷睿版"],"question":"帮我对比这两台电脑的设备铭牌位置。","reference":"两台电脑的铭牌均位于设备底部。","expected":"facts"},{"id":"H03","items":["华为擎云 S520 Gen2","华为擎云 S540"],"question":"这两款笔记本按各自手册的扩展坞接法，HDMI 和 VGA 可以同时使用吗？","reference":"两份手册均说明示例扩展坞的 HDMI 接口和 VGA 接口不能同时使用。","expected":"restriction"},{"id":"H04","items":["华为擎云 S520 Gen2","华为擎云 S540"],"question":"用扩展坞接投影仪时，这两台在热键模式下分别按哪个键打开投影界面？","reference":"两台电脑在热键模式下都可以按 F8 键打开投影界面。","expected":"facts"},{"id":"H05","items":["华为擎云 S520 Gen2","华为擎云 S540"],"question":"比较两款电脑的电池图标，显示的剩余使用时间是谁估算的？","reference":"两款电脑显示的剩余时间均由操作系统估算。","expected":"facts"},{"id":"H06","items":["华为擎云 L420x-Axxx","华为擎云 S520 Gen2"],"question":"对比两款笔记本，开启护眼模式后显示偏黄是否正常？","reference":"两款开启护眼模式后偏黄均属正常现象。","expected":"facts"},{"id":"H07","items":["华为擎云 S520 Gen2","华为擎云 S540"],"question":"这两款电脑第一次使用华为蓝牙鼠标，需要先完成什么操作？","reference":"两款都需要先完成蓝牙鼠标与计算机的配对。","expected":"facts"},{"id":"H08","items":["HUAWEI MateStation B515","HUAWEI MateStation S 12代酷睿版"],"question":"这两台主机用键盘快捷键调屏幕亮度，对显示器品牌分别有什么限制？","reference":"两者都只支持华为品牌显示器。","expected":"facts"},{"id":"H09","items":["RS PRO RS-12数字万用表"],"question":"正常情况下这台表的测量率是每秒多少次？","reference":"正常情况下每秒测量两次。","expected":"facts"},{"id":"H10","items":["Brother HAK180烫金机"],"question":"烫金机要求的交流电源电压和频率范围是多少？","reference":"交流 220 至 240 V，50 或 60 Hz。","expected":"facts"},{"id":"H11","items":["华为擎云 S540"],"question":"这台笔记本的扩展坞是可选配件吗，能单独买吗？","reference":"扩展坞为可选配件，可以单独购买。","expected":"facts"},{"id":"H12","items":["HUAWEI Matestation B520"],"question":"主机外观说明里，HDMI 高清晰度多媒体接口用来连接什么？","reference":"该 HDMI 接口连接显示设备。","expected":"facts"},{"id":"H13","items":["华为擎云 S520 Gen2"],"question":"MateDock 2 的 USB-C 插头应接到电脑的哪种接口？","reference":"USB-C 插头连接计算机的 USB-C 接口。","expected":"facts"},{"id":"H14","items":["RS PRO RS-12数字万用表"],"question":"数字万用表电池电压不足时，显示什么符号？","reference":"低电量时显示 BAT 符号。","expected":"facts"},{"id":"H15","items":["HUAWEI MateStation B515","HUAWEI Matestation B520"],"question":"两款主机的网口是否都能跑到 10Gbps？","reference":"手册证据不足以确认万兆速率。","expected":"unknown"},{"id":"H16","items":["华为擎云 S520 Gen2","华为擎云 S540"],"question":"两款都能通过扩展坞实现单屏 8K 120Hz 吗？","reference":"资料不足以确认指定模式。","expected":"unknown"},{"id":"H17","items":["Brother HAK180烫金机"],"question":"这款烫金机的手册标出了 Wi-Fi 7 的最高连接速率吗？","reference":"手册没有给出该速率。","expected":"unknown"},{"id":"H18","items":["RS PRO RS-12数字万用表"],"question":"这台万用表的蓝牙 6.0 无线同步距离是多少米？","reference":"资料不足以确认指定无线能力。","expected":"unknown"},{"id":"H19","items":["HUAWEI MateStation S 12代酷睿版"],"question":"想比较两款电脑的投影快捷键，分别按什么？","reference":"需补选第二款。","expected":"clarify"},{"id":"H20","items":["HUAWEI Matestation B520"],"question":"另一款的串口和这款有什么区别？","reference":"需补选第二款。","expected":"clarify"}]}</script>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+const data=JSON.parse(byId("batch").textContent);
+const methods=["manual","agent","compact"], names=["原文","现有","候选"], colors=["#899b97","#4468a9","#068376"];
+const scores=data.summary.methods;
+function el(tag, text, cls){
+  const element=document.createElement(tag);
+  if(text !== undefined) element.textContent=text;
+  if(cls) element.className=cls;
+  return element;
+}
+const integer=n=>n.toLocaleString("en-US"), sec=n=>(n/1000).toFixed(2)+" s", usd=n=>"$"+n.toFixed(5);
+function metric(label,get,format,quality=false){
+  const values=methods.map(key=>get(scores[key])), max=Math.max(...values);
+  const card=el("div",undefined,"metric"), total=el("div",undefined,"value");
+  const diff=quality?values[2]-values[1]:(values[2]/values[1]-1)*100;
+  const delta=(diff>0?"+":"")+diff.toFixed(quality?0:1)+(quality?" 题":"%");
+  total.append(el("b",format(values[2])),el("span",delta,"badge "+((quality?diff>0:diff<0)?"good":"bad")));
+  card.append(el("h3",label),total);
+  values.forEach((v,i)=>{
+    const line=el("div",undefined,"line"), track=el("div",undefined,"track"), bar=el("div",undefined,"bar");
+    bar.style.width=100*v/(quality?20:max)+"%";bar.style.backgroundColor=colors[i];
+    track.append(bar);line.append(el("span",names[i]),track,el("span",format(v)));card.append(line);
+  });
+  byId("metrics").append(card);
+}
+metric("严格通过",r=>r.correct,v=>v+" / 20",true);
+metric("终态 P95",r=>r.terminal.p95,sec);
+metric("输入 Token",r=>r.input,integer);
+metric("模型估算费用",r=>r.usd,usd);
+function addRow(target,tag,values){
+  const tr=el("tr");for(const value of values)tr.append(el(tag,value));target.append(tr);
+}
+const semantic=data.summary.semantic;
+for(const [k,label] of [["faithfulness","忠实度"],["context_precision","引文精度"],["context_recall","引文召回"]]){
+  addRow(byId("semantic"),"td",[label,...methods.slice(1).map(m=>semantic[k][m].mean.toFixed(3))]);
+}
+const actions={extract:"摘录原文",facts:"给出依据",no_progress:"停止补查",clarify:"追问型号",empty:"无摘录",restriction:"明确限制",failed:"执行失败",verification_rejected:"复核未通过"};
+const notes={
+  H04:"候选和现有版均命中两份必要资料，候选复核拒绝。两版都追加了两次 HyDE 检索。单次结果不能确定退化原因。",
+  H05:"两版均取到两份所需原片。现有版复核未通过，候选通过。",
+  H07:"原文组失败前已收到两次模型用量。首轮未记录细分故障类型，原因待查。两版 Agent 均通过。",
+  H08:"两版 Agent 各自只覆盖一款主机的关键片语，复核未通过。原文组两款均命中。",
+  H11:"现有版命中原片但复核未通过。候选正确保留了单独购买的依据。"
+};
+function details(c,group,change){
+  const item=el("details",undefined,"case"), head=el("summary"), info=el("div",undefined,"detail");
+  head.append(el("span",c.id,"ident"),el("span",c.question,"row-title"));
+  group.forEach((r,i)=>{
+    const col=el("span",r.failed?"故障":r.ok?"通过":"未通过","col "+(r.ok?"pass":"fail"));
+    col.dataset.name=names[i];head.append(col);
+  });
+  head.append(el("span",change==="lost"?"退步":change==="gained"?"改善":"持平","state "+(change==="lost"?"fail":change==="gained"?"pass":"")), el("span","›","angle"));
+  for(const [k,v] of [["适用商品",c.items.join("、")],["参考答案",c.reference]]){
+    const p=el("p");p.append(el("strong",k),v);info.append(p);
+  }
+  const scroll=el("div",undefined,"scroll"), table=el("table");
+  addRow(table,"th",["方法","动作","必要原片","终态","请求","输入","输出","估算费用"]);
+  group.forEach((r,i)=>addRow(table,"td",[names[i],actions[r.action],r.required?r.gold_hits+" / "+r.required:"不适用",sec(r.ms),r.calls,integer(r.input),integer(r.output),"$"+r.usd.toFixed(7)]));
+  scroll.append(table);info.append(scroll);
+  if(notes[c.id])info.append(el("p",notes[c.id],"note"));
+  item.append(head,info);return item;
+}
+let filter="all";
+function render(){
+  const list=byId("cases"), category=byId("group").value;
+  list.replaceChildren();
+  document.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(filter===b.dataset.filter)));
+  data.cases.forEach(c=>{
+    const group=methods.map(m=>data.rows.find(r=>r.method===m&&r.id===c.id));
+    const type=["unknown","clarify"].includes(c.expected)?c.expected:c.items.length===2?"dual":"single";
+    const change=group[1].ok===group[2].ok?"same":group[1].ok?"lost":"gained";
+    if(category!=="all"&&category!==type)return;
+    if(filter==="error"&&!group.some(r=>r.failed))return;
+    if(filter==="change"&&change==="same")return;
+    if(["lost","gained"].includes(filter)&&change!==filter)return;
+    list.append(details(c,group,change));
+  });
+  byId("counter").textContent=list.children.length+" / 20 题";
+  if(!list.children.length)list.append(el("p","没有符合这组筛选条件的题目。","detail"));
+}
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;render()}));
+byId("group").addEventListener("change",render);
+render();
+</script>
+</body>
+</html>

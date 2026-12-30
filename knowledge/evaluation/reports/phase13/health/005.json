@@ -1,0 +1,42 @@
+{
+  "model": "deepseek-flash",
+  "ready": false,
+  "checks": [
+    {
+      "name": "short",
+      "correct": true,
+      "events": [
+        {
+          "start": "2026-12-29T11:56:34.021084+00:00",
+          "sent": true,
+          "status": 200,
+          "head_ms": 297.067,
+          "usage": {
+            "prompt_tokens": 38,
+            "completion_tokens": 5,
+            "total_tokens": 43,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 38
+          },
+          "outcome": "ok",
+          "ms": 3068.979
+        }
+      ]
+    },
+    {
+      "name": "window",
+      "correct": false,
+      "events": [
+        {
+          "start": "2026-12-29T11:56:37.100542+00:00",
+          "sent": true,
+          "status": 200,
+          "head_ms": 5506.082,
+          "usage": null,
+          "outcome": "body_timeout",
+          "ms": 14003.857
+        }
+      ]
+    }
+  ]
+}

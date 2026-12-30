@@ -1,0 +1,439 @@
+[
+  {
+    "id": "N01",
+    "group": "数值",
+    "title": "低电流采样",
+    "lines": [
+      "在400mA档，采样时间不得超过12秒。"
+    ],
+    "tests": [
+      {
+        "question": "用0.4A档采样12秒符合规定吗？",
+        "expected": "supports"
+      },
+      {
+        "question": "在0.4A档连续采样13秒有没有超出时限？",
+        "expected": "refutes"
+      }
+    ]
+  },
+  {
+    "id": "N02",
+    "group": "数值",
+    "title": "待机下限",
+    "lines": [
+      "每次待机至少90秒。"
+    ],
+    "tests": [
+      {
+        "question": "待机一分半钟能达到规定的最短时间吗？",
+        "expected": "supports"
+      },
+      {
+        "question": "待机89000毫秒够长吗？",
+        "expected": "refutes"
+      }
+    ]
+  },
+  {
+    "id": "N03",
+    "group": "数值",
+    "title": "卡槽容量",
+    "lines": [
+      "单个卡槽最多可装入两张存储卡。"
+    ],
+    "tests": [
+      {
+        "question": "我打算给一个卡槽放三张存储卡，能放得下吗？",
+        "expected": "refutes"
+      },
+      {
+        "question": "整台机器最多能放几张存储卡？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "N04",
+    "group": "数值",
+    "title": "闪光间隔",
+    "lines": [
+      "两次闪光的间隔必须大于5秒。"
+    ],
+    "tests": [
+      {
+        "question": "两次闪光恰好相隔5秒，符合要求吗？",
+        "expected": "refutes"
+      },
+      {
+        "question": "两次闪光之间等了六秒，间隔够吗？",
+        "expected": "supports"
+      }
+    ]
+  },
+  {
+    "id": "N05",
+    "group": "量词",
+    "title": "蓝牙音频",
+    "lines": [
+      "每款音箱均支持蓝牙音频输入。"
+    ],
+    "tests": [
+      {
+        "question": "全部音箱都支持蓝牙音频输入吗？",
+        "expected": "supports"
+      },
+      {
+        "question": "全部音箱都支持蓝牙音频输出吗？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "N06",
+    "group": "量词",
+    "title": "防水版本",
+    "lines": [
+      "只有部分型号具备机身防水功能。"
+    ],
+    "tests": [
+      {
+        "question": "能否认为每台设备都有机身防水功能？",
+        "expected": "refutes"
+      },
+      {
+        "question": "我买的这台能防水吗？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "N07",
+    "group": "量词",
+    "title": "区分配件",
+    "lines": [
+      "所有套装都附带一条腕带。"
+    ],
+    "tests": [
+      {
+        "question": "每一款套装都带腕带吗？",
+        "expected": "supports"
+      },
+      {
+        "question": "这条腕带有多宽？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "N08",
+    "group": "量词",
+    "title": "外接天线",
+    "lines": [
+      "本系列中仅少数机型能外接天线。"
+    ],
+    "tests": [
+      {
+        "question": "这个系列里是否存在能外接天线的机型？",
+        "expected": "supports"
+      },
+      {
+        "question": "能否随便挑一款都接上外部天线？",
+        "expected": "refutes"
+      }
+    ]
+  },
+  {
+    "id": "N09",
+    "group": "分支",
+    "title": "锁定快捷键",
+    "lines": [
+      "短按功能键不能锁定屏幕，长按功能键可以锁定屏幕。"
+    ],
+    "tests": [
+      {
+        "question": "长按功能键能否锁定屏幕？",
+        "expected": "supports"
+      },
+      {
+        "question": "短按功能键能否锁定屏幕？",
+        "expected": "refutes"
+      }
+    ]
+  },
+  {
+    "id": "N10",
+    "group": "分支",
+    "title": "按键身份",
+    "lines": [
+      "点按侧键可以打开手电筒。"
+    ],
+    "tests": [
+      {
+        "question": "点按侧键能打开手电筒吗？",
+        "expected": "supports"
+      },
+      {
+        "question": "点按顶部按键能打开手电筒吗？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "N11",
+    "group": "分支",
+    "title": "工作模式",
+    "lines": [
+      "录制期间禁止更改分辨率，预览期间允许更改分辨率。"
+    ],
+    "tests": [
+      {
+        "question": "正在录制，能调整分辨率吗？",
+        "expected": "refutes"
+      },
+      {
+        "question": "在预览中能不能更改分辨率？",
+        "expected": "supports"
+      }
+    ]
+  },
+  {
+    "id": "N12",
+    "group": "分支",
+    "title": "介质方向",
+    "lines": [
+      "备份模式下只允许从相机向硬盘复制照片。"
+    ],
+    "tests": [
+      {
+        "question": "备份时可以从硬盘往相机拷照片吗？",
+        "expected": "refutes"
+      },
+      {
+        "question": "处于备份模式能把相机里的照片复制到硬盘吗？",
+        "expected": "supports"
+      }
+    ]
+  },
+  {
+    "id": "N13",
+    "group": "属性",
+    "title": "安装目录",
+    "lines": [
+      "离线地图包须安装到导航终端。"
+    ],
+    "tests": [
+      {
+        "question": "离线地图包装到哪种设备上？",
+        "expected": "supports"
+      },
+      {
+        "question": "离线地图包要求装进哪个文件夹？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "N14",
+    "group": "属性",
+    "title": "相邻参数",
+    "lines": [
+      "探头电缆长2米，主机的电源线为可拆卸式。"
+    ],
+    "tests": [
+      {
+        "question": "探头的电缆长度是多少？",
+        "expected": "supports"
+      },
+      {
+        "question": "主机配套的电源线长多少米？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "N15",
+    "group": "属性",
+    "title": "端子位置",
+    "lines": [
+      "图像输出端子位于机身右侧。"
+    ],
+    "tests": [
+      {
+        "question": "图像输出端子在机身哪一侧？",
+        "expected": "supports"
+      },
+      {
+        "question": "图像输入端子在机身哪一侧？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "N16",
+    "group": "属性",
+    "title": "开关数量",
+    "lines": [
+      "底座有两个开关，可用来切换灯光。"
+    ],
+    "tests": [
+      {
+        "question": "底座总共有几个开关？",
+        "expected": "supports"
+      },
+      {
+        "question": "底座能切换的灯光颜色有几种？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "N17",
+    "group": "前提",
+    "title": "装纸步骤",
+    "lines": [
+      "打印标签之前必须合上纸仓盖。"
+    ],
+    "tests": [
+      {
+        "question": "没合上纸仓盖就可以打印标签吗？",
+        "expected": "refutes"
+      },
+      {
+        "question": "合上纸仓盖是不是就能保证打印标签成功？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "N18",
+    "group": "前提",
+    "title": "免装插件",
+    "lines": [
+      "导出文本不需要安装扩展插件。"
+    ],
+    "tests": [
+      {
+        "question": "没有安装扩展插件可以导出文本吗？",
+        "expected": "supports"
+      },
+      {
+        "question": "导出图片也可以不装扩展插件吗？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "N19",
+    "group": "前提",
+    "title": "充电时操作",
+    "lines": [
+      "只能在充电线拔出后拆卸保护套。"
+    ],
+    "tests": [
+      {
+        "question": "充电线还接着就能拆保护套吗？",
+        "expected": "refutes"
+      },
+      {
+        "question": "拆掉保护套之前应当拔出什么？",
+        "expected": "supports"
+      }
+    ]
+  },
+  {
+    "id": "N20",
+    "group": "前提",
+    "title": "同时使用",
+    "lines": [
+      "开启延时拍摄时不能同时启用连拍。"
+    ],
+    "tests": [
+      {
+        "question": "延时拍摄与连拍能同时开吗？",
+        "expected": "refutes"
+      },
+      {
+        "question": "只关闭了延时拍摄就一定能成功连拍吗？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "N21",
+    "group": "冲突",
+    "title": "休眠时更新",
+    "lines": [
+      "休眠时允许更新固件。",
+      "休眠时禁止更新固件。"
+    ],
+    "tests": [
+      {
+        "question": "休眠状态可以更新固件吗？",
+        "expected": "conflict"
+      },
+      {
+        "question": "设备唤醒后可以更新固件吗？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "N22",
+    "group": "冲突",
+    "title": "回看方向",
+    "lines": [
+      "支持回看本地录像。",
+      "不支持回看本地录像。"
+    ],
+    "tests": [
+      {
+        "question": "能回看本地录像吗？",
+        "expected": "conflict"
+      },
+      {
+        "question": "可以回看云端录像吗？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "N23",
+    "group": "冲突",
+    "title": "附件拷贝",
+    "lines": [
+      "允许向移动硬盘复制附件。",
+      "禁止向移动硬盘复制附件。"
+    ],
+    "tests": [
+      {
+        "question": "附件可以复制到移动硬盘里吗？",
+        "expected": "conflict"
+      },
+      {
+        "question": "能否从移动硬盘读取附件？",
+        "expected": "rejected"
+      }
+    ]
+  },
+  {
+    "id": "N24",
+    "group": "冲突",
+    "title": "静音按法",
+    "lines": [
+      "短按音量键允许静音。",
+      "短按音量键禁止静音。",
+      "长按音量键允许静音。"
+    ],
+    "tests": [
+      {
+        "question": "短按音量键能静音吗？",
+        "expected": "conflict"
+      },
+      {
+        "question": "长按音量键能静音吗？",
+        "expected": "supports"
+      }
+    ]
+  }
+]

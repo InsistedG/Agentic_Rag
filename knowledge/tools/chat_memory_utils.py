@@ -92,8 +92,10 @@ def _get_summary_collection():
 def get_memory_summary(
     session_id: str,
     user_id: str = "",
+    *,
+    strict: bool = False,
 ) -> Dict[str, Any]:
-    """读取当前 session 的长期摘要，失败时返回空字典。"""
+    """查询时允许无摘要降级，更新时必须区分读取失败和没有记录。"""
     if not session_id:
         return {}
 
@@ -104,8 +106,10 @@ def get_memory_summary(
             return {}
         doc["_id"] = str(doc["_id"])
         return doc
-    except Exception as e:
-        logger.warning(f"读取长期记忆摘要失败: {e}")
+    except Exception:
+        if strict:
+            raise
+        logger.warning("读取长期记忆摘要失败")
         return {}
 
 
@@ -116,16 +120,21 @@ def upsert_memory_summary(
     message_count: int = 0,
     source_message_ids: List[str] | None = None,
     user_id: str = "",
+    *,
+    expected_source_ids: List[str] | None = None,
 ) -> None:
-    """写入或更新当前 session 的长期摘要，失败时降级为 warning。"""
+    """写入会话摘要。增量更新只匹配生成前的水位，冲突时禁止插入副本。"""
     if not session_id:
         return
 
     try:
         collection = _get_summary_collection()
         now = _utc_now()
+        where: Dict[str, Any] = {"scope_type": "session", "scope_id": session_id}
+        if expected_source_ids is not None:
+            where["source_message_ids"] = expected_source_ids
         collection.update_one(
-            {"scope_type": "session", "scope_id": session_id},
+            where,
             {
                 "$set": {
                     "scope_type": "session",
@@ -139,10 +148,10 @@ def upsert_memory_summary(
                     "version": 1,
                 }
             },
-            upsert=True,
+            upsert=expected_source_ids is None,
         )
-    except Exception as e:
-        logger.warning(f"写入长期记忆摘要失败: {e}")
+    except Exception:
+        logger.warning("写入长期记忆摘要失败")
 
 
 def _escape_expr_value(value: str) -> str:
@@ -217,6 +226,9 @@ def save_memory_snippet(
 ) -> bool:
     """保存一条长期记忆问答片段到 Milvus，失败时返回 False。"""
     text = (text or "").strip()
+    if not user_message_id or not assistant_message_id:
+        logger.warning("missing_message_id")
+        return False
     if not session_id or not text:
         return False
 
@@ -237,13 +249,13 @@ def save_memory_snippet(
 
         memory_id = build_memory_id(
             session_id,
-            user_message_id or text,
-            assistant_message_id or "",
+            user_message_id,
+            assistant_message_id,
         )
         existing = client.query(
             collection_name=collection_name,
             filter=f'memory_id == "{_escape_expr_value(memory_id)}"',
-            output_fields=["memory_id"],
+            output_fields=["memory_id"], consistency_level="Strong",
             limit=1,
         )
         if existing:
@@ -262,8 +274,8 @@ def save_memory_snippet(
         }
         client.insert(collection_name=collection_name, data=[data])
         return True
-    except Exception as e:
-        logger.warning(f"写入长期记忆片段失败: {e}")
+    except Exception:
+        logger.warning("写入长期记忆片段失败")
         return False
 
 
@@ -330,6 +342,28 @@ def retrieve_memory_snippets(
                 "score": hit.get("distance"),
             })
         return snippets
-    except Exception as e:
-        logger.warning(f"召回长期记忆片段失败: {e}")
+    except Exception:
+        logger.warning("召回长期记忆片段失败")
         return []
+
+
+def clear_summary(scope_id: str):
+    table = _get_summary_collection()
+    where = {"scope_type": "session", "scope_id": scope_id}
+    table.delete_many(where)
+    if table.find_one(where):
+        raise RuntimeError("summary_pending")
+
+
+def clear_fragments(scope_id: str):
+    client = get_milvus_client()
+    if client is None:
+        raise RuntimeError("memory_unavailable")
+    collection = _get_memory_collection_name()
+    if not client.has_collection(collection_name=collection):
+        return
+    expr = f'scope_type == "session" and scope_id == "{_escape_expr_value(scope_id)}"'
+    client.delete(collection_name=collection, filter=expr)
+    if client.query(collection_name=collection, filter=expr, output_fields=["memory_id"],
+                    limit=1, consistency_level="Strong"):
+        raise RuntimeError("fragments_pending")

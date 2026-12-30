@@ -1,0 +1,20 @@
+{"id": "R01", "state": "measured", "slots": [{"slot": 1, "target": "466677542607937301", "fused": 1, "ranked": 1, "owned": true, "base": true, "focused": true}, {"slot": 2, "target": "466677542607937372", "fused": 1, "ranked": 1, "owned": true, "base": true, "focused": true}], "ms": 1989.112}
+{"id": "R02", "state": "measured", "slots": [{"slot": 1, "target": "466677542607936219", "fused": 1, "ranked": 1, "owned": true, "base": true, "focused": true}], "ms": 680.402}
+{"id": "R03", "state": "measured", "slots": [{"slot": 1, "target": "466677542607933417", "fused": 2, "ranked": 1, "owned": true, "base": true, "focused": true}], "ms": 567.001}
+{"id": "R04", "state": "measured", "slots": [{"slot": 1, "target": "466677542607937693", "fused": 1, "ranked": 1, "owned": true, "base": true, "focused": true}], "ms": 683.228}
+{"id": "R05", "state": "measured", "slots": [{"slot": 1, "target": "467075427877744152", "fused": 5, "ranked": 1, "owned": true, "base": true, "focused": true}], "ms": 661.794}
+{"id": "R06", "state": "measured", "slots": [{"slot": 1, "target": "466677542607936227", "fused": 1, "ranked": 1, "owned": true, "base": true, "focused": true}], "ms": 658.072}
+{"id": "R07", "state": "measured", "slots": [{"slot": 1, "target": "466677542607933984", "fused": 1, "ranked": 1, "owned": true, "base": true, "focused": true}, {"slot": 2, "target": "466677542607937690", "fused": 2, "ranked": 2, "owned": true, "base": true, "focused": true}], "ms": 1346.632}
+{"id": "R08", "state": "measured", "slots": [{"slot": 1, "target": "466677542607938175", "fused": 3, "ranked": 4, "owned": true, "base": true, "focused": true}, {"slot": 2, "target": "466677542607937877", "fused": 3, "ranked": 1, "owned": true, "base": true, "focused": true}], "ms": 1179.41}
+{"id": "R09", "state": "measured", "slots": [{"slot": 1, "target": "466677542607933807", "fused": 4, "ranked": 1, "owned": true, "base": true, "focused": true}, {"slot": 2, "target": "466677542607937694", "fused": 4, "ranked": 2, "owned": true, "base": true, "focused": true}], "ms": 1381.317}
+{"id": "R10", "state": "measured", "slots": [{"slot": 1, "target": "466677542607937915", "fused": 1, "ranked": 1, "owned": true, "base": true, "focused": true}], "ms": 719.786}
+{"id": "R11", "state": "measured", "slots": [{"slot": 1, "target": "466677542607933885", "fused": 2, "ranked": 1, "owned": true, "base": true, "focused": true}], "ms": 454.682}
+{"id": "R12", "state": "measured", "slots": [{"slot": 1, "target": "466677542607933415", "fused": 1, "ranked": 1, "owned": true, "base": true, "focused": true}], "ms": 550.521}
+{"id": "R13", "state": "measured", "slots": [{"slot": 1, "target": "466677542607934931", "fused": 4, "ranked": 1, "owned": true, "base": true, "focused": true}], "ms": 667.164}
+{"id": "R14", "state": "measured", "slots": [{"slot": 1, "target": "466677542607937272", "fused": 1, "ranked": 1, "owned": true, "base": true, "focused": true}], "ms": 700.277}
+{"id": "R15", "state": "measured", "slots": [{"slot": 1, "target": null, "fused": null, "ranked": null, "owned": false, "base": false, "focused": false}, {"slot": 2, "target": null, "fused": null, "ranked": null, "owned": false, "base": false, "focused": false}], "ms": 1365.416}
+{"id": "R16", "state": "measured", "slots": [{"slot": 1, "target": null, "fused": null, "ranked": null, "owned": false, "base": false, "focused": false}, {"slot": 2, "target": null, "fused": null, "ranked": null, "owned": false, "base": false, "focused": false}], "ms": 1233.483}
+{"id": "R17", "state": "measured", "slots": [{"slot": 1, "target": null, "fused": null, "ranked": null, "owned": false, "base": false, "focused": false}], "ms": 424.262}
+{"id": "R18", "state": "measured", "slots": [{"slot": 1, "target": null, "fused": null, "ranked": null, "owned": false, "base": false, "focused": false}], "ms": 659.593}
+{"id": "R19", "state": "clarify", "slots": [], "ms": 1.787}
+{"id": "R20", "state": "clarify", "slots": [], "ms": 0.076}

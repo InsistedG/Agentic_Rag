@@ -42,6 +42,14 @@ class QueryConfig:
     rrf_kg_weight: float = field(
         default_factory=lambda: float(os.getenv("RRF_KG_WEIGHT", "0.7"))
     )
+    rrf_web_weight: Optional[float] = None
+    rrf_embedding_weight: float = field(default_factory=lambda: float(os.getenv("RRF_EMBEDDING_WEIGHT", "1")))
+    rrf_hyde_weight: float = field(default_factory=lambda: float(os.getenv("RRF_HYDE_WEIGHT", "1")))
+
+    def __post_init__(self):
+        if self.rrf_web_weight is None:
+            self.rrf_web_weight = float(os.getenv("RRF_WEB_WEIGHT", str(self.rrf_kg_weight)))
+
     rrf_max_results: int = field(
         default_factory=lambda: int(os.getenv("RRF_MAX_RESULTS", "10"))
     )
@@ -172,6 +180,24 @@ class QueryConfig:
     mcp_dashscope_base_url: str = field(
         default_factory=lambda: os.getenv("MCP_DASHSCOPE_BASE_URL", "")
     )
+
+    # 只有上线前审核过的精确公开文本可发往 Web。空列表关闭外发。
+    web_public_queries: tuple = field(default_factory=lambda: tuple(
+        s.strip() for s in os.getenv("WEB_PUBLIC_QUERIES", "").splitlines() if s.strip()))
+    web_timeout_s: float = field(default_factory=lambda: float(os.getenv("WEB_TIMEOUT_S", "8")))
+    kg_timeout_s: float = field(default_factory=lambda: float(os.getenv("KG_TIMEOUT_S", "15")))
+    embedding_timeout_s: float = field(default_factory=lambda: float(os.getenv("EMBEDDING_TIMEOUT_S", "15")))
+    hyde_timeout_s: float = field(default_factory=lambda: float(os.getenv("HYDE_TIMEOUT_S", "20")))
+    retrieval_timeout_s: float = field(default_factory=lambda: float(os.getenv("RETRIEVAL_TIMEOUT_S", "25")))
+
+    # 旧环境即使配过更大的 K，也须显式开启后才影响召回。
+    use_search_limits: bool = field(default_factory=lambda: os.getenv("USE_SEARCH_LIMITS") == "1")
+
+    def search_limit(self, source: str) -> int:
+        limit = getattr(self, source + "_search_limit") if self.use_search_limits else 10
+        if type(limit) is not int or not 1 <= limit <= 16384:
+            raise ValueError("检索上限超出范围")
+        return limit
 
     @classmethod
     def from_env(cls) -> "QueryConfig":

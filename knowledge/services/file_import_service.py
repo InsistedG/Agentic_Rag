@@ -9,6 +9,7 @@ from pathlib import Path
 from knowledge.core.paths import get_local_base_dir
 from knowledge.processor.import_process.main_graph import graph as import_graph
 from knowledge.processor.import_process.state import create_default_state
+from knowledge.services.task_service import IMPORT_FAILURE_MESSAGE
 
 
 class FileImportService:
@@ -67,10 +68,10 @@ class FileImportService:
     def run_upload_file_task(self, task_id: str, file_dir: str, import_file_path: str):
         """后台任务：流式执行 LangGraph 导入流水线。"""
         from knowledge.processor.import_process.base import setup_logging
-        setup_logging()
         try:
             if self._task_service:
                 self._task_service.update_task_status(task_id, "processing")
+            setup_logging()
 
             # 构建初始状态
             initial_state = create_default_state(
@@ -87,13 +88,13 @@ class FileImportService:
             if self._task_service:
                 self._task_service.update_task_status(task_id, "completed")
 
-        except Exception as e:
-            err_msg = str(e) or e.__class__.__name__
+        except Exception:
+            # 不解释底层异常。先写固定提示，再向轮询者发布失败状态。
             if self._task_service:
-                self._task_service.update_task_status(task_id, "failed")
                 try:
                     from knowledge.utils.task_utils import set_task_result
-                    set_task_result(task_id, "error", err_msg)
+                    set_task_result(task_id, "error", IMPORT_FAILURE_MESSAGE)
                 except Exception:
-                    pass
-            print(f"[{task_id}] 导入失败: {type(e).__name__}: {err_msg}", flush=True)
+                    pass  # 明细不可写时，状态接口仍能按 failed 返回相同提示。
+                self._task_service.update_task_status(task_id, "failed")
+            print(f"[{task_id}] {IMPORT_FAILURE_MESSAGE}", flush=True)

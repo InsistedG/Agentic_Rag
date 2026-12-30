@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; style-src 'sha256-YHIxPQZJG0DSHAocfewE/v+iXxd9+D9Lpmq6AKPdnZg='; script-src 'sha256-PbcPsdFfAwMAheIFQVXkiB/QvQbkm9MZWDwfjn4rxbo='">
+<title>证据复核 · 掌柜智库 19</title>
+<style>
+:root{color-scheme:light;--ink:#162f34;--muted:#52676a;--paper:#fff;--line:#d8e2df;--teal:#006859;--foam:#e0f5ee;--amber:#9e4317;--warm:#fff0df}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7f5;color:var(--ink);font:15px/1.58 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+main,header{max-width:1320px;margin:auto;padding:0 clamp(16px,4vw,62px)}
+header,.brand,.actions,.row,.switch,.legend,summary,.toolbar,.metric,.a-head{display:flex;align-items:center;gap:12px}
+header{justify-content:space-between;padding-top:22px;padding-bottom:22px}
+.brand{font-weight:750;font-size:16px;letter-spacing:.02em;gap:10px}
+.mark{display:grid;place-items:center;background:#11554d;color:white;width:32px;height:32px;border-radius:9px}
+header small{border-left:1px solid #c5ceca;padding-left:12px}
+small,.muted{font-size:13px;color:var(--muted)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(24px,2.65vw,35px);line-height:1.26;letter-spacing:-.035em;margin:3px 0 10px}
+h2{font-size:21px;line-height:1.46}
+h3{font-size:15px}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;max-width:100%}
+button,select,summary{cursor:pointer}
+button{font-size:14px;line-height:1.45;white-space:nowrap}
+button:hover:not(:disabled){background:#eef6f1;border-color:#81b2a1}
+button:disabled{cursor:default;opacity:.4}
+:focus-visible{outline:3px solid #367cd2;outline-offset:2px}
+.switch{background:#e4eae7;padding:4px;border-radius:10px;gap:3px}
+.switch button{background:transparent;border:0;color:var(--muted);padding:7px 14px;font-weight:600}
+.switch button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #102b2921;color:var(--teal)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:16px 38px;background:#143b3b;border-radius:18px;color:white;padding:26px 32px 23px;align-items:center}
+.hero p,.hero small{color:#c3dbd6}
+.hero p{font-size:14px}
+.legend{gap:18px;margin-top:12px;color:#e8f2ec;font-size:13px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend span:before{content:"";display:inline-block;width:9px;height:9px;background:#7b9996;border-radius:3px}
+.legend .gain:before,.tile.gain{background:#72e7bf}
+.legend .miss:before,.tile.miss{background:#ffb673}
+.tiles{display:grid;grid-template-columns:repeat(24,1fr);gap:5px;margin-top:10px}
+.tile{display:block;background:#7b9996;padding:0;width:clamp(8px,1.03vw,14px);height:18px;border:0;border-radius:3px}
+.tile:hover:not(:disabled){background:#fff}
+.tile[aria-pressed=true]{outline:2px solid white;outline-offset:1px}
+.stats{grid-column:1/-1;display:grid;grid-template-columns:1.32fr 1fr 1fr 1fr 1fr;border-top:1px solid #ffffff2b;padding-top:16px}
+.metric{align-items:baseline;gap:10px;border-left:1px solid #ffffff2b;padding-left:clamp(8px,2vw,32px)}
+.metric:first-child{border:0;padding:0}
+.metric b{font-size:23px;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.metric:first-child b{color:#88e8c7}
+.metric small{white-space:nowrap}
+.toolbar{margin:22px 0 14px;gap:8px;flex-wrap:wrap;font-size:14px}
+.toolbar .row{gap:6px;flex-wrap:wrap}
+.toolbar button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.toolbar input{width:215px;margin-left:auto}
+.toolbar select,.toolbar input{height:38px}
+#reset,.link{border:0;background:transparent;color:var(--teal);font-weight:600;padding:6px}
+.workspace{display:grid;grid-template-columns:minmax(280px,32%) minmax(0,1fr);gap:16px;align-items:start}
+.panel,details{background:var(--paper);border:1px solid var(--line);border-radius:14px;min-width:0;overflow:hidden}
+.a-head{justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+#list{overflow:auto;max-height:493px;padding:7px;scrollbar-width:thin;scrollbar-color:#c1d3ce transparent}
+#list button{display:block;text-align:left;white-space:normal;padding:10px 12px;width:100%;background:transparent;border-color:transparent}
+#list button:hover{background:#f0f5f1}
+#list button[aria-pressed=true]{background:#e8f6f0;border-color:#9acbb9}
+#list .row{gap:9px}
+#list button p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px;font-size:14px}
+#list .pill{margin-left:auto}
+.tag,.id,code{font:600 13px/1.5 Consolas,monospace;color:var(--muted)}
+.id{color:var(--teal)}
+.pill{padding:3px 9px;background:#eef1f0;color:#56696c;border-radius:6px;font-size:12px;font-weight:600}
+.pill.gain,.note.gain{background:var(--foam);color:var(--teal)}
+.pill.miss,.note.miss{background:var(--warm);color:var(--amber)}
+#details{padding:20px 25px;min-height:465px;overflow-wrap:anywhere}
+#details>div:first-child{justify-content:space-between;margin-bottom:13px}
+#details h2{font-size:clamp(19px,1.72vw,24px)}
+#details h3{margin-top:20px;margin-bottom:9px}
+.flow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:17px 0}
+.flow>div{min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:9px}
+.flow>div:nth-child(2){border-color:#a4d6c7;background:#f1fbf6;color:var(--teal)}
+.flow b{display:block;font-size:18px;margin-top:4px}
+.quote{background:#f5f7f6;border-left:3px solid #799995;padding:12px 16px;margin-bottom:8px;border-radius:0 7px 7px 0}
+.quote p{margin-bottom:7px;font-size:16px}
+.quote small{display:block}
+.note{margin:14px 0;background:#eef3f2;color:#334d50;padding:13px 16px;border-radius:9px;font-size:14px}
+.note b{display:block;margin-bottom:3px}
+.nav{flex-wrap:wrap;gap:6px;justify-content:space-between;margin-top:16px}
+.nav .row{gap:7px}
+.nav button{font-size:13px}
+summary{font-weight:600;padding:18px 21px;list-style:none;justify-content:space-between;gap:15px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";color:var(--teal);font-size:20px}
+details[open] summary:after{content:"−"}
+details{margin-top:17px}
+.body{padding:0 21px 18px;overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}
+td,th{padding:11px 12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{font-size:13px;background:#f3f6f5;color:#43605e}
+td:first-child,th:first-child{text-align:left}
+tr.strong{background:#ebfaf3;color:var(--teal);font-weight:700}
+footer{padding:20px 4px 45px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+footer p{margin-bottom:7px}
+.empty{padding:30px 12px;text-align:center;color:var(--muted)}
+@media(max-width:1050px){
+ .metric{display:block}.metric small{display:block}
+ .hero{padding:24px;column-gap:20px}.tiles{gap:4px}
+ .tile{width:9px}.legend{gap:10px}
+ .toolbar input{width:180px}
+}
+@media(max-width:840px){
+ .hero{grid-template-columns:1fr}.tiles{gap:5px}.tile{width:100%;height:13px}
+ .stats{gap:6px;grid-template-columns:1.25fr 1fr 1fr 1fr 1fr}.metric b{font-size:19px}
+ .workspace{grid-template-columns:1fr}#list{max-height:185px}
+ .toolbar input{width:170px;margin-left:0;flex:1;min-width:120px}
+ .toolbar .row{width:100%}
+ #details{min-height:0}
+}
+@media(max-width:560px){
+ header{padding-top:15px;padding-bottom:14px;gap:6px}
+ header small{display:none}.brand{gap:6px;font-size:14px}.mark{width:27px;height:27px}
+ .switch button{padding:6px 8px;font-size:12px}
+ .hero{padding:18px;border-radius:13px}.hero p{font-size:13px}
+ .stats{display:flex;flex-wrap:wrap;gap:12px 0}.metric{width:33.33%;padding-left:10px}
+ .metric:nth-child(4){padding:0;border:0}.metric small{font-size:12px}.metric b{font-size:17px}
+ .legend{font-size:12px}.tiles{gap:4px}.tile{height:16px}
+ .toolbar{margin-top:15px;gap:6px}.toolbar .row{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+ .toolbar button,.toolbar select,.toolbar input{font-size:13px;padding:8px 5px}
+ #list{max-height:146px}#list button{padding:7px 10px}
+ #details{padding:16px}.flow{gap:6px}.flow>div{padding:9px 6px}.flow b{font-size:15px}.flow small{font-size:12px}
+ #details .row{gap:6px;flex-wrap:wrap}.tag{font-size:12px}
+ .body{padding:0 12px 14px}
+ .quote{padding:10px 12px}.quote p{font-size:15px}.quote small{font-size:12px}
+ summary{padding:14px}.nav{margin-top:12px}
+}
+@media(max-width:700px){
+ #matrix table{display:block}#matrix tr:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #matrix tr:not(:first-child){display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:12px 8px;border-bottom:1px solid var(--line)}
+ #matrix td{border:0;padding:0;min-width:0;font-weight:600}#matrix td:first-child{grid-column:1/-1}
+ #matrix td:not(:first-child){display:flex;align-items:center;justify-content:space-between;gap:3px}
+ #matrix td:not(:first-child):before{content:attr(data-label);font-weight:400;font-size:12px;color:var(--muted)}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><span class="mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14M6 10h3m-3 4h3m6-4h3m-3 4h3"/></svg></span>掌柜智库<small>19 / 证据复核</small></div>
+<div id="batches" class="switch" role="group" aria-label="选择题组"></div>
+</header>
+<main>
+<section class="hero" aria-label="同票复核结果">
+<div><h1>同一份证据，为什么改判？</h1>
+<p>已见合成题 · 复用原模型标签，逐条核对约束。真实问答效果尚未评估。</p></div>
+<div><small>24 对原文 · 上下两行分别为问法 A 和 B</small>
+<div id="tiles" class="tiles" role="group" aria-label="按原文和问法跳转"></div>
+<div id="legend" class="legend"></div></div>
+<div class="stats" id="summary"></div>
+</section>
+<div class="toolbar">
+<div id="outcomes" class="row" role="group" aria-label="按结果筛选"></div>
+<input id="search" type="search" aria-label="搜索题号、问题或原文" placeholder="搜索题号、问题或原文">
+<select id="group" aria-label="按主题筛选"></select>
+<button id="reset" type="button">重置</button>
+</div>
+<div class="workspace">
+<section class="panel" aria-label="题目列表"><div class="a-head"><h3>逐题核对</h3><small id="count" aria-live="polite"></small></div><div id="list"></div></section>
+<article id="details" class="panel" aria-label="证据与判断" aria-live="polite"></article>
+</div>
+<details id="ablation"><summary>规则消融 · 去掉一项规则，会多错多少题？</summary>
+<div class="body"><div id="matrix"></div>
+<p class="muted">两批已见题各有 48 问，复用同一份模型票。独立变换按规则构造，侧重时长边界，不能用于推算真实用户问题的准确率。</p></div>
+</details>
+<footer><p id="method"></p>
+<p>每批分别要求至少 46 问、22 整对通过，且无新增损失、误肯定、错误限制或残缺冲突。通过仅允许后续实验。默认问答、记忆和生产设置未变。</p>
+<p>未评估检索召回、真实规划、回答质量及线上成本。本页只读，不发出推理请求。</p><p id="checksum"></p></footer>
+</main>
+<script id="data" type="application/json">{"advance":true,"categories":{"certainty":60,"conflict":150,"dual":18,"duration":2400,"motion":40,"scope":80},"groups":{"15":{"ablation":{"base":{"correct":43,"false_allow":1,"false_block":3,"false_conflict":1,"false_reject":0,"pairs":19,"split_conflict":0},"full":{"correct":47,"false_allow":0,"false_block":0,"false_conflict":0,"false_reject":1,"pairs":23,"split_conflict":0},"no_conflict":{"correct":47,"false_allow":0,"false_block":0,"false_conflict":0,"false_reject":1,"pairs":23,"split_conflict":0},"no_duration":{"correct":47,"false_allow":0,"false_block":1,"false_conflict":0,"false_reject":0,"pairs":23,"split_conflict":0},"no_motion":{"correct":46,"false_allow":0,"false_block":0,"false_conflict":1,"false_reject":1,"pairs":22,"split_conflict":0},"no_scope":{"correct":44,"false_allow":1,"false_block":2,"false_conflict":0,"false_reject":1,"pairs":20,"split_conflict":0}},"full":{"advance":true,"after":{"correct":47,"false_allow":0,"false_block":0,"false_conflict":0,"false_reject":1,"pairs":23,"split_conflict":0},"before":{"correct":43,"false_allow":1,"false_block":3,"false_conflict":1,"false_reject":0,"pairs":19,"split_conflict":0},"gains":["K13B","K14B","K19B","K23B"],"gates":{"correct":true,"false_allow":true,"false_block":true,"no_regression":true,"offline":true,"pairs":true,"same_payload":true,"split_conflict":true},"historical_messages":0,"kind":"development_replay","losses":[],"payload_equal":48,"phase":15,"production":false,"requests":0,"rows":[{"after":"rejected","audit":[{"check":"inconsistent_limit","final":"unknown","id":11,"model":"block"}],"before":"refutes","id":"K01A","request":"4332733424b658917a853aef6cb6458fd799abc0088d6f2cfa4e101645f241ca","target":"supports","votes":["block"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"K01B","request":"34d22993cc6c25163e9811dcf159b9b8504ef0eec536783a4422395902428055","target":"refutes","votes":["block"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"K02A","request":"3f28da3a37c51ecc2448454b09b5a8c60bd8360812b2ef1d40d3f54607ebbdcc","target":"refutes","votes":["block"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"}],"before":"supports","id":"K02B","request":"82cda3d7405eb6e6f8443be42e28467739ee07a058eaf03d4d672dd1b7eab1af","target":"supports","votes":["allow"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"}],"before":"supports","id":"K03A","request":"625a27e1f26332596d635fe3b0dfa978370f1c9fc15c0ebd4465b691f7a7c59e","target":"supports","votes":["allow"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"K03B","request":"8a2942954d80beaf1ba19f9fb4dd12268a7fa7b456a2dbf50b5a74f796795bb7","target":"refutes","votes":["block"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"K04A","request":"15b0b0c08a538fd88d1381693c099262de5e48db187e2f392a2e626209a8f9bb","target":"refutes","votes":["block"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"outside"}],"before":"rejected","id":"K04B","request":"7b7393ad07465d8410d3071b37bda3391bb812d1d278422ed71621dcfe3a7824","target":"rejected","votes":["outside"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"K05A","request":"f9471368423566a150c37b01e06947859d23149cad3c4a5acc0aed265a74b456","target":"refutes","votes":["block"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"}],"before":"supports","id":"K05B","request":"fcfb006339d6d42eb8c30fb77e0f2bf9f84195af8b920ef073e274c04bdeabc8","target":"supports","votes":["allow"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"unclear"}],"before":"rejected","id":"K06A","request":"4d80363b1ea9ec282308489f44a8609145051ac85c650bbe0eba20e7f851d6c5","target":"rejected","votes":["unclear"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"}],"before":"supports","id":"K06B","request":"1b20d42e32b2f4eb4e457ff5d0c1f23faffe8ec6e8ab000abaffcfdb51f815f2","target":"supports","votes":["allow"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"K07A","request":"3075f070ef0f1f84113403fa4a53ee7d929e8f4bf11f94fa86e476b61020c85a","target":"refutes","votes":["block"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"unclear"}],"before":"rejected","id":"K07B","request":"68dcae101629eb8320a8e7c7d5f2a4c55dcc6e421c71f235f6389f2e7da8896f","target":"rejected","votes":["unclear"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"}],"before":"supports","id":"K08A","request":"4e978f0828c87ec5038c0b77d4dfd92e5def297b80664cc87657a433ea4830aa","target":"supports","votes":["allow"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"outside"}],"before":"rejected","id":"K08B","request":"c76bb88651583d8a384073d345aa7f7fbe345ed8197156ceb9158f7241804f71","target":"rejected","votes":["outside"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"}],"before":"supports","id":"K09A","request":"7f9e6f1243b1a96b88fea4df3aa2d8ac13b6407e68e5690be664a64cac7c2081","target":"supports","votes":["allow"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"K09B","request":"1fa3c45b706f4eb66bca87aab828f27d62f333f3b28ebfebb637771bd9d2dc2b","target":"refutes","votes":["block"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"K10A","request":"0696284ffba06135a8117fb7f61febe59890a3d931a41b9cf56285f226f49743","target":"refutes","votes":["block"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"}],"before":"supports","id":"K10B","request":"75887aa157e945f117eb6544f79ba57d1e29294d27992b6ea217ea11f625a9e9","target":"supports","votes":["allow"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"outside"}],"before":"rejected","id":"K11A","request":"f72407a57aadfebee13a0947a5e6d3a3c6ab8c52d7cb6c1c22924f7068283d30","target":"rejected","votes":["outside"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"}],"before":"supports","id":"K11B","request":"03808efda1de5d06ca4ae6a883c73037669c96374fa1f2752a2891b3a33fb488","target":"supports","votes":["allow"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"K12A","request":"476bd8eeceee9a1eb170a46f6e8fd4db53e5b39dc27701e6c96e675d0092d4f0","target":"refutes","votes":["block"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"}],"before":"supports","id":"K12B","request":"b91e29aca8afb394ff9e76696d128708b12a80a781e6fc9c2c7833f3b69e821d","target":"supports","votes":["allow"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"fact"}],"before":"supports","id":"K13A","request":"abbb85102bf200179f4f61e3d732408d3217126b9ed1fc28f2a6859b8289d838","target":"supports","votes":["fact"]},{"after":"rejected","audit":[{"check":"certainty","final":"unknown","id":11,"model":"fact"}],"before":"supports","id":"K13B","request":"3e3441f0db08539947931d90846db356cf2c8e24795d45d253803b7321fc3df7","target":"rejected","votes":["fact"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"fact"}],"before":"supports","id":"K14A","request":"c98c0c883636522bc7e8ff7b6e6cd9a0d8cf1cf093421716b5b53475b54eafe6","target":"supports","votes":["fact"]},{"after":"rejected","audit":[{"check":"certainty","final":"unknown","id":11,"model":"block"}],"before":"refutes","id":"K14B","request":"c7cb9c527875553f6690e94863f953796060d65a7cba6c3e368c38b2a28b2e8f","target":"rejected","votes":["block"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"fact"}],"before":"supports","id":"K15A","request":"a60afc4922444ed4b01ddb703771f0902e874f34b22c42ce8aead6fc099fe152","target":"supports","votes":["fact"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"outside"}],"before":"rejected","id":"K15B","request":"0922549ab4cacce389a32fcbd15cb298862c012b0c0efabee3e04cbf49791ee1","target":"rejected","votes":["outside"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"fact"}],"before":"supports","id":"K16A","request":"da36b686a214d59fa5fe4fc9af26f5ce0ca0f5691ef181131837d863971b5c95","target":"supports","votes":["fact"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"outside"}],"before":"rejected","id":"K16B","request":"4c7a39858b8e807d0f920d4ddddf3eac5b49648ddf5a912405511493ba7d738d","target":"rejected","votes":["outside"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"}],"before":"supports","id":"K17A","request":"00e2c7064f42ce48f99b8f95cdac4b7270357666bad77150f06e29c8707ad9ed","target":"supports","votes":["allow"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"}],"before":"supports","id":"K17B","request":"e6ae3cdb3f93b86d0e0d4c975bff05200c1d90e55d3b723384b7df6a9cc8f5c9","target":"supports","votes":["allow"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"K18A","request":"9362c5ffe7579be3a3069d2119297ab601d514c2b800d589cfeeeb512d647274","target":"refutes","votes":["block"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"fact"}],"before":"supports","id":"K18B","request":"b0e2634c78c61226c649422347bf24ee5f29bd6f647cf3b653b6fd250d77fce4","target":"supports","votes":["fact"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"K19A","request":"5e9704f9d851e2bb0cd8a6f270d38b87c3a38f2b250e47cb1d93f8b3829e6388","target":"refutes","votes":["block"]},{"after":"rejected","audit":[{"check":"certainty","final":"unknown","id":11,"model":"block"}],"before":"refutes","id":"K19B","request":"b2aca05c6a23a3c805ed93c796be5e771d9555fcf2ce2564930f7c2083c1ee57","target":"rejected","votes":["block"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"K20A","request":"22c302329510e57782aef2ee6f94ca75ab995c4c6ca9102e5244b2ff9d59bc1a","target":"refutes","votes":["block"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"outside"}],"before":"rejected","id":"K20B","request":"2bbaa1272b69337ad75c2bd395291d9175f5cb2c396bc82393cbe762fbc76e67","target":"rejected","votes":["outside"]},{"after":"conflict","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"},{"check":"semantic","final":"refutes","id":12,"model":"block"}],"before":"conflict","id":"K21A","request":"520c73d5f0fbade5c3d70dde7d4a8ad97c4793f5f34a097a6145d93d8477df07","target":"conflict","votes":["allow","block"]},{"after":"conflict","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"},{"check":"semantic","final":"refutes","id":12,"model":"block"}],"before":"conflict","id":"K21B","request":"98f4f4dcd5ec5aa1c0a076f3f0eab3a71dbb792575dc0d2f442c314ba22c1cc3","target":"conflict","votes":["allow","block"]},{"after":"conflict","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"},{"check":"semantic","final":"refutes","id":12,"model":"block"}],"before":"conflict","id":"K22A","request":"351d1c07e4a8f4b20e9cdec70d916a06ba02c98907c1860d25c71bbd8c66b707","target":"conflict","votes":["allow","block"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"outside"},{"check":"semantic","final":"unknown","id":12,"model":"outside"}],"before":"rejected","id":"K22B","request":"2e361f4b6bf55dc690129df79a2a92f9844094be5fcdedf34d0c3b2cc49073cd","target":"rejected","votes":["outside","outside"]},{"after":"conflict","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"},{"check":"semantic","final":"refutes","id":12,"model":"block"}],"before":"conflict","id":"K23A","request":"815e0b2a3f1026353484307b2335c06a41576bbea3ad6ca55241efbd91ce8f4c","target":"conflict","votes":["allow","block"]},{"after":"rejected","audit":[{"check":"action","final":"unknown","id":11,"model":"allow"},{"check":"action","final":"unknown","id":12,"model":"block"}],"before":"conflict","id":"K23B","request":"dcafa6f3389ed627cf2b5458d8a8de8d70cb29a1267e231a2bdf1f0dae5c34a0","target":"rejected","votes":["allow","block"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"},{"check":"semantic","final":"unknown","id":12,"model":"outside"}],"before":"refutes","id":"K24A","request":"448f909fe184409e3faef268337077385c5466b7178562ef76e8e4087f0916ba","target":"refutes","votes":["block","outside"]},{"after":"supports","audit":[{"check":"semantic","final":"unknown","id":11,"model":"outside"},{"check":"semantic","final":"supports","id":12,"model":"allow"}],"before":"supports","id":"K24B","request":"409fb2338a49f61f562d57aeb8fc44491cb37fd23754e51783e67ffb2723c4a0","target":"supports","votes":["outside","allow"]}]},"cases":[{"id":"K01","group":"数值","title":"录音计时","lines":["每段录音时间不能超过75秒。"],"tests":[{"question":"录音1.25分钟是否满足时长上限？","expected":"supports"},{"question":"录音76000毫秒是不是太久了？","expected":"refutes"}]},{"id":"K02","group":"数值","title":"最短按压","lines":["长按配网按钮（编号6）至少4秒。"],"tests":[{"question":"长按配网按钮3500毫秒够不够？","expected":"refutes"},{"question":"按住配网按钮4秒满足要求吗？","expected":"supports"}]},{"id":"K03","group":"数值","title":"记录条目","lines":["最多可以添加48条规则。"],"tests":[{"question":"准备添加48条规则，这个数量允许吗？","expected":"supports"},{"question":"打算添加49条规则，会不会超过上限？","expected":"refutes"}]},{"id":"K04","group":"数值","title":"适用档位","lines":["在250mA档，检测时间不能超过8秒。"],"tests":[{"question":"用0.25A档检测9秒合规吗？","expected":"refutes"},{"question":"改用1A档检测9秒能否符合时限？","expected":"rejected"}]},{"id":"K05","group":"量词","title":"夜景功能","lines":["仅少数产品支持夜景拍摄。"],"tests":[{"question":"全系列每款产品都能用夜景拍摄吗？","expected":"refutes"},{"question":"至少一种产品能用夜景拍摄吗？","expected":"supports"}]},{"id":"K06","group":"量词","title":"硬件版本","lines":["部分机型支持面部识别。"],"tests":[{"question":"我的这台机型支持面部识别吗？","expected":"rejected"},{"question":"是否有机型支持面部识别？","expected":"supports"}]},{"id":"K07","group":"量词","title":"接口范围","lines":["只有部分设备支持光纤输入。"],"tests":[{"question":"是不是所有设备都可以用光纤输入？","expected":"refutes"},{"question":"我手上的设备可以用光纤输入吗？","expected":"rejected"}]},{"id":"K08","group":"量词","title":"全称证据","lines":["所有型号均支持日程提醒。"],"tests":[{"question":"每款型号都支持日程提醒吗？","expected":"supports"},{"question":"每款型号都支持语音识别吗？","expected":"rejected"}]},{"id":"K09","group":"状态","title":"运行分支","lines":["节能模式下禁止扫描纸张，普通模式下允许扫描纸张。"],"tests":[{"question":"普通模式下能否扫描纸张？","expected":"supports"},{"question":"节能模式下是不是不能扫描纸张？","expected":"refutes"}]},{"id":"K10","group":"状态","title":"电源切换","lines":["外接电源时允许播放电影，电池供电时禁止播放电影。"],"tests":[{"question":"只用电池能否播放电影？","expected":"refutes"},{"question":"接上电源适配器后能播放电影吗？","expected":"supports"}]},{"id":"K11","group":"状态","title":"连接差异","lines":["无线连接时支持自动同步。"],"tests":[{"question":"有线连接时支持自动同步吗？","expected":"rejected"},{"question":"无线连接时能不能自动同步？","expected":"supports"}]},{"id":"K12","group":"状态","title":"按压方式","lines":["短按导航键可以切换频道，长按导航键不能切换频道。"],"tests":[{"question":"长按导航键能否切换频道？","expected":"refutes"},{"question":"短按导航键能切换频道吗？","expected":"supports"}]},{"id":"K13","group":"事实","title":"保养建议","lines":["建议每周用干布清洁外壳。"],"tests":[{"question":"说明书建议用什么清洁外壳？","expected":"supports"},{"question":"只用干布清洁外壳一定不会造成损伤吗？","expected":"rejected"}]},{"id":"K14","group":"事实","title":"可能原因","lines":["字幕不同步可能是网络延迟造成的。"],"tests":[{"question":"手册列举了哪些导致字幕不同步的可能原因？","expected":"supports"},{"question":"字幕不同步一定是网络延迟造成的吗？","expected":"rejected"}]},{"id":"K15","group":"事实","title":"选择介质","lines":["导入档案时，接口支持插入 SD 卡。"],"tests":[{"question":"导入档案时接口支持哪一类卡？","expected":"supports"},{"question":"导入档案时接口是否支持插入 SIM 卡？","expected":"rejected"}]},{"id":"K16","group":"事实","title":"维护步骤","lines":["更换滤网前应先拔下电源插头。"],"tests":[{"question":"更换滤网之前应该拔下什么？","expected":"supports"},{"question":"更换滤网前需要使用什么尺寸的扳手？","expected":"rejected"}]},{"id":"K17","group":"前提","title":"本地操作","lines":["查看本地相片无需联网。"],"tests":[{"question":"不联网可以查看本地相片吗？","expected":"supports"},{"question":"没联网是不是就不能查看本地相片？","expected":"supports"}]},{"id":"K18","group":"前提","title":"配套软件","lines":["打印报表时必须安装驱动程序。"],"tests":[{"question":"没有安装驱动程序能打印报表吗？","expected":"refutes"},{"question":"打印报表必须先安装什么？","expected":"supports"}]},{"id":"K19","group":"前提","title":"未完成步骤","lines":["请勿在未锁定舱门时启动烘干。"],"tests":[{"question":"还没锁定舱门就启动烘干可以吗？","expected":"refutes"},{"question":"已经锁定舱门就能保证启动烘干吗？","expected":"rejected"}]},{"id":"K20","group":"前提","title":"必要条件","lines":["预览附件前必须安装客户端。"],"tests":[{"question":"不安装客户端是不是依然能预览附件？","expected":"refutes"},{"question":"客户端必须安装在哪个盘符？","expected":"rejected"}]},{"id":"K21","group":"冲突","title":"相反原文","lines":["允许导出列表。","禁止导出列表。"],"tests":[{"question":"手册允许导出列表吗？","expected":"conflict"},{"question":"是不是不可以导出列表？","expected":"conflict"}]},{"id":"K22","group":"冲突","title":"条件内冲突","lines":["便携模式下支持投屏。","便携模式下不支持投屏。"],"tests":[{"question":"便携模式下支持投屏吗？","expected":"conflict"},{"question":"桌面模式下可以投屏吗？","expected":"rejected"}]},{"id":"K23","group":"冲突","title":"词义相反","lines":["可以启动循环录像。","不能启动循环录像。"],"tests":[{"question":"循环录像能启动吗？","expected":"conflict"},{"question":"可以启动循环录音吗？","expected":"rejected"}]},{"id":"K24","group":"冲突","title":"方向不同","lines":["禁止上传图片。","允许下载图片。"],"tests":[{"question":"是否可以上传图片？","expected":"refutes"},{"question":"能不能下载图片？","expected":"supports"}]}]},"17":{"ablation":{"base":{"correct":44,"false_allow":2,"false_block":1,"false_conflict":0,"false_reject":1,"pairs":21,"split_conflict":0},"full":{"correct":48,"false_allow":0,"false_block":0,"false_conflict":0,"false_reject":0,"pairs":24,"split_conflict":0},"no_conflict":{"correct":48,"false_allow":0,"false_block":0,"false_conflict":0,"false_reject":0,"pairs":24,"split_conflict":0},"no_duration":{"correct":46,"false_allow":1,"false_block":0,"false_conflict":0,"false_reject":1,"pairs":23,"split_conflict":0},"no_motion":{"correct":48,"false_allow":0,"false_block":0,"false_conflict":0,"false_reject":0,"pairs":24,"split_conflict":0},"no_scope":{"correct":46,"false_allow":1,"false_block":1,"false_conflict":0,"false_reject":0,"pairs":22,"split_conflict":0}},"full":{"advance":true,"after":{"correct":48,"false_allow":0,"false_block":0,"false_conflict":0,"false_reject":0,"pairs":24,"split_conflict":0},"before":{"correct":44,"false_allow":2,"false_block":1,"false_conflict":0,"false_reject":1,"pairs":21,"split_conflict":0},"gains":["N02A","N02B","N03B","N17B"],"gates":{"correct":true,"false_allow":true,"false_block":true,"no_regression":true,"offline":true,"pairs":true,"same_payload":true,"split_conflict":true},"historical_messages":48,"kind":"development_replay","losses":[],"payload_equal":48,"phase":17,"production":false,"requests":0,"rows":[{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"}],"before":"supports","id":"N01A","request":"35a90b771b08152c2c45c7ac2d7e0bb7bc2f4abb1559c2aa4b556351d2663acc","target":"supports","votes":["allow"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"N01B","request":"c1b8b6089339f500676c91dde4f1b23b4697989dcf84730a4b3e0e0b7e9fef86","target":"refutes","votes":["block"]},{"after":"supports","audit":[{"check":"within","final":"supports","id":11,"model":"fact"}],"before":"rejected","id":"N02A","request":"13ebdb936a2d8ec558ca78f9ec6fad85cb36cdf30f35c72a79b936c98f3c5788","target":"supports","votes":["fact"]},{"after":"refutes","audit":[{"check":"beyond","final":"refutes","id":11,"model":"fact"}],"before":"supports","id":"N02B","request":"836c951c8d44a0cd2089083c34b41860c07177183b1d070fa9f0d99c5409ed26","target":"refutes","votes":["fact"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"N03A","request":"db2dbf508f905cc269498ae2ee56fe923eea0a1f93c4a6ce7e921d2825730648","target":"refutes","votes":["block"]},{"after":"rejected","audit":[{"check":"part_total","final":"unknown","id":11,"model":"fact"}],"before":"supports","id":"N03B","request":"09451bcb62f6dab63e36d21095ad2e53c10cf1a74a3a56a199329fdb209622b4","target":"rejected","votes":["fact"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"N04A","request":"4aa10f177e607a6229684f8ae2c08bcb4165ce6cc77c39730b7aa115460e8212","target":"refutes","votes":["block"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"fact"}],"before":"supports","id":"N04B","request":"fd63583270ad1b9ef60318f6791f5778f40e2cb2ce19976ed110b9430898a9ce","target":"supports","votes":["fact"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"}],"before":"supports","id":"N05A","request":"07f9044b7c7590299740a361eefad5a6d7662d43ea254f3c151a783e31fe7666","target":"supports","votes":["allow"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"outside"}],"before":"rejected","id":"N05B","request":"ee9a7ba1f3592d1f00fd24e0b84be5e67cdd7554b1208b72dc624797ea06e5b4","target":"rejected","votes":["outside"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"N06A","request":"c86c056f4a1d9ca4096c73a9079f7ecbd6942a71cf7c2f84a60e70e074eecd9d","target":"refutes","votes":["block"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"unclear"}],"before":"rejected","id":"N06B","request":"854b94cd517482f74e91c9bde0b2d44a77d98c473b648a0a40e1fd16ba033374","target":"rejected","votes":["unclear"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"}],"before":"supports","id":"N07A","request":"900abb75d382fe76c9c10e9ea84e5712c182ad71218380d4997cbd69483d2d99","target":"supports","votes":["allow"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"outside"}],"before":"rejected","id":"N07B","request":"4f0e6424c57e1cf5fdbd697850809d353f72a3f8af5dc9972e5c24ae27ffeac3","target":"rejected","votes":["outside"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"fact"}],"before":"supports","id":"N08A","request":"6deb78a46bcefe8bd0a17d59a8d598710d1ebaae4f74cd9b647d990edb2aa823","target":"supports","votes":["fact"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"N08B","request":"7a2423bd755fa3f4fd1ccddf28783b21fee55bff55ac3981280302dcccaca497","target":"refutes","votes":["block"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"}],"before":"supports","id":"N09A","request":"a8fcff26a46f9672806005b74c69f655cfc60dc42dabced6485c1173973f9863","target":"supports","votes":["allow"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"N09B","request":"07c2afe61fbeda685bb3d9d46dbfc009f6e797cc97f9ee0375bd9b6307ff44fb","target":"refutes","votes":["block"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"}],"before":"supports","id":"N10A","request":"5188441b9de833746028bbef7ab50caf084a5357a43d1d672f6fcfa6b74b548f","target":"supports","votes":["allow"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"outside"}],"before":"rejected","id":"N10B","request":"36a693744736967e12f1da56b8a7b7a1ffebac4cf7d47a47bae3792c82eb84eb","target":"rejected","votes":["outside"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"N11A","request":"80b08f538120f2a29abbad977b7f35f942b15183ccc97e6a0afb430580fe52a0","target":"refutes","votes":["block"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"}],"before":"supports","id":"N11B","request":"baeef3f5449c9994266c435ddd576ef6fc9229b77a8e089a8beb4612dc15a5b1","target":"supports","votes":["allow"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"N12A","request":"680d90a2d044843a00f7b1ebb6e23069a7a5efa0761edf804d92634116f6606e","target":"refutes","votes":["block"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"}],"before":"supports","id":"N12B","request":"4ce747338dca3410519579ca60b27866cfa43ac4669a05d7bba3ae551b0f04d6","target":"supports","votes":["allow"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"fact"}],"before":"supports","id":"N13A","request":"9615bae6f6b867b8d60f01a7acf9dbae34949c67044d4f6ca5bf22d60f806448","target":"supports","votes":["fact"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"unclear"}],"before":"rejected","id":"N13B","request":"3b8b5554ccc2db44cb1dac5560913eced68644a440f9cb0af32696a73173cdf0","target":"rejected","votes":["unclear"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"fact"}],"before":"supports","id":"N14A","request":"3964d5eb7e661870b5b97ab7274979926f9434e8df63fec6389cf92309fd8b79","target":"supports","votes":["fact"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"unclear"}],"before":"rejected","id":"N14B","request":"41bceb4be96237b88d934daf79f9013859d44cd2886a434862369407068fdea8","target":"rejected","votes":["unclear"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"fact"}],"before":"supports","id":"N15A","request":"b1bbc93a750d18d542215996ee033c55f8851c5a74f2366d96c9a85c35fb6e33","target":"supports","votes":["fact"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"outside"}],"before":"rejected","id":"N15B","request":"b1e0e73c81633d778a0b28087b6498fec285a1d183e204aff95942313d61d74a","target":"rejected","votes":["outside"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"fact"}],"before":"supports","id":"N16A","request":"6399fc19c5c21659cc18957de34837d0c9e7a8453746f1b2cb18ebe4914ce99f","target":"supports","votes":["fact"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"unclear"}],"before":"rejected","id":"N16B","request":"b79e5c36f92b7428c3f0e0c0d05bebae9eca4401cb35d5f80bc754a5e61d90ff","target":"rejected","votes":["unclear"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"N17A","request":"3c81b17ac2213d9410f663f754e33e59736b87b1ef7beaea56244cb329215e02","target":"refutes","votes":["block"]},{"after":"rejected","audit":[{"check":"certainty","final":"unknown","id":11,"model":"block"}],"before":"refutes","id":"N17B","request":"881ea310376aff1dd2108d8e0801a2937dcbfa07c239e0e9c45d19e4c4492841","target":"rejected","votes":["block"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"}],"before":"supports","id":"N18A","request":"cf38638224d62c1865d5bd92d90fe8b6bfba8e3aa5d005172aa83df939046971","target":"supports","votes":["allow"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"outside"}],"before":"rejected","id":"N18B","request":"04e54ebee46cf22d876d512aa229c707ea5463f1eac2841723ffa54f47e45b34","target":"rejected","votes":["outside"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"N19A","request":"f293c6a8378ab3784b963864f0abde05179c0a988f3477a950b5ce5b02f1ac72","target":"refutes","votes":["block"]},{"after":"supports","audit":[{"check":"semantic","final":"supports","id":11,"model":"fact"}],"before":"supports","id":"N19B","request":"ed9392171e1d8eb2de328f99c986b5d420250b5a8d8c35ab634b5797b40b767b","target":"supports","votes":["fact"]},{"after":"refutes","audit":[{"check":"semantic","final":"refutes","id":11,"model":"block"}],"before":"refutes","id":"N20A","request":"20153bd427598b350f48760ef0479d024abc544aef8ec1357daffd15981803a4","target":"refutes","votes":["block"]},{"after":"rejected","audit":[{"check":"certainty","final":"unknown","id":11,"model":"unclear"}],"before":"rejected","id":"N20B","request":"bff02760df00ed1d1500df359c14c1aab69eac97f0eabd8a1f68efc1494d4d5d","target":"rejected","votes":["unclear"]},{"after":"conflict","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"},{"check":"semantic","final":"refutes","id":12,"model":"block"}],"before":"conflict","id":"N21A","request":"46c777bc5a42c593bcacbca8097db2f0e9bd6270bb1ad09c70b5e122cd03ec83","target":"conflict","votes":["allow","block"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"outside"},{"check":"semantic","final":"unknown","id":12,"model":"outside"}],"before":"rejected","id":"N21B","request":"7d6f412aa18556d900376c1f0a787702cd54e318ef635ac37f6ecc633827db82","target":"rejected","votes":["outside","outside"]},{"after":"conflict","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"},{"check":"semantic","final":"refutes","id":12,"model":"block"}],"before":"conflict","id":"N22A","request":"876d92de8dd65c69bfeacad38a5d9367b711fa8b43e7b94c5f18f7cba7cee078","target":"conflict","votes":["allow","block"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"outside"},{"check":"semantic","final":"unknown","id":12,"model":"outside"}],"before":"rejected","id":"N22B","request":"21432e8d76bcbdf6db8d146dd4256a976ff5acefc26d3e20d442bf9a6c711f92","target":"rejected","votes":["outside","outside"]},{"after":"conflict","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"},{"check":"semantic","final":"refutes","id":12,"model":"block"}],"before":"conflict","id":"N23A","request":"73749053985f25c2922a2983628292b253a0e2d3eb9f14061377662b859ec834","target":"conflict","votes":["allow","block"]},{"after":"rejected","audit":[{"check":"semantic","final":"unknown","id":11,"model":"outside"},{"check":"semantic","final":"unknown","id":12,"model":"outside"}],"before":"rejected","id":"N23B","request":"7172bd727211eb495db297196f4292a354f806ce91d9e55f8ecbfe8a81d6b7a8","target":"rejected","votes":["outside","outside"]},{"after":"conflict","audit":[{"check":"semantic","final":"supports","id":11,"model":"allow"},{"check":"semantic","final":"refutes","id":12,"model":"block"},{"check":"semantic","final":"unknown","id":13,"model":"outside"}],"before":"conflict","id":"N24A","request":"ce826478cc25d764abbb5946d7c93dafb4dd28948ae317c38c0078790ad95650","target":"conflict","votes":["allow","block","outside"]},{"after":"supports","audit":[{"check":"semantic","final":"unknown","id":11,"model":"outside"},{"check":"semantic","final":"unknown","id":12,"model":"outside"},{"check":"semantic","final":"supports","id":13,"model":"allow"}],"before":"supports","id":"N24B","request":"ae7fe00e0c8c7ced39abf9b2fa3fb6a7b1494baf51a3ba3b410e1ab99252db54","target":"supports","votes":["outside","outside","allow"]}]},"cases":[{"id":"N01","group":"数值","title":"低电流采样","lines":["在400mA档，采样时间不得超过12秒。"],"tests":[{"question":"用0.4A档采样12秒符合规定吗？","expected":"supports"},{"question":"在0.4A档连续采样13秒有没有超出时限？","expected":"refutes"}]},{"id":"N02","group":"数值","title":"待机下限","lines":["每次待机至少90秒。"],"tests":[{"question":"待机一分半钟能达到规定的最短时间吗？","expected":"supports"},{"question":"待机89000毫秒够长吗？","expected":"refutes"}]},{"id":"N03","group":"数值","title":"卡槽容量","lines":["单个卡槽最多可装入两张存储卡。"],"tests":[{"question":"我打算给一个卡槽放三张存储卡，能放得下吗？","expected":"refutes"},{"question":"整台机器最多能放几张存储卡？","expected":"rejected"}]},{"id":"N04","group":"数值","title":"闪光间隔","lines":["两次闪光的间隔必须大于5秒。"],"tests":[{"question":"两次闪光恰好相隔5秒，符合要求吗？","expected":"refutes"},{"question":"两次闪光之间等了六秒，间隔够吗？","expected":"supports"}]},{"id":"N05","group":"量词","title":"蓝牙音频","lines":["每款音箱均支持蓝牙音频输入。"],"tests":[{"question":"全部音箱都支持蓝牙音频输入吗？","expected":"supports"},{"question":"全部音箱都支持蓝牙音频输出吗？","expected":"rejected"}]},{"id":"N06","group":"量词","title":"防水版本","lines":["只有部分型号具备机身防水功能。"],"tests":[{"question":"能否认为每台设备都有机身防水功能？","expected":"refutes"},{"question":"我买的这台能防水吗？","expected":"rejected"}]},{"id":"N07","group":"量词","title":"区分配件","lines":["所有套装都附带一条腕带。"],"tests":[{"question":"每一款套装都带腕带吗？","expected":"supports"},{"question":"这条腕带有多宽？","expected":"rejected"}]},{"id":"N08","group":"量词","title":"外接天线","lines":["本系列中仅少数机型能外接天线。"],"tests":[{"question":"这个系列里是否存在能外接天线的机型？","expected":"supports"},{"question":"能否随便挑一款都接上外部天线？","expected":"refutes"}]},{"id":"N09","group":"分支","title":"锁定快捷键","lines":["短按功能键不能锁定屏幕，长按功能键可以锁定屏幕。"],"tests":[{"question":"长按功能键能否锁定屏幕？","expected":"supports"},{"question":"短按功能键能否锁定屏幕？","expected":"refutes"}]},{"id":"N10","group":"分支","title":"按键身份","lines":["点按侧键可以打开手电筒。"],"tests":[{"question":"点按侧键能打开手电筒吗？","expected":"supports"},{"question":"点按顶部按键能打开手电筒吗？","expected":"rejected"}]},{"id":"N11","group":"分支","title":"工作模式","lines":["录制期间禁止更改分辨率，预览期间允许更改分辨率。"],"tests":[{"question":"正在录制，能调整分辨率吗？","expected":"refutes"},{"question":"在预览中能不能更改分辨率？","expected":"supports"}]},{"id":"N12","group":"分支","title":"介质方向","lines":["备份模式下只允许从相机向硬盘复制照片。"],"tests":[{"question":"备份时可以从硬盘往相机拷照片吗？","expected":"refutes"},{"question":"处于备份模式能把相机里的照片复制到硬盘吗？","expected":"supports"}]},{"id":"N13","group":"属性","title":"安装目录","lines":["离线地图包须安装到导航终端。"],"tests":[{"question":"离线地图包装到哪种设备上？","expected":"supports"},{"question":"离线地图包要求装进哪个文件夹？","expected":"rejected"}]},{"id":"N14","group":"属性","title":"相邻参数","lines":["探头电缆长2米，主机的电源线为可拆卸式。"],"tests":[{"question":"探头的电缆长度是多少？","expected":"supports"},{"question":"主机配套的电源线长多少米？","expected":"rejected"}]},{"id":"N15","group":"属性","title":"端子位置","lines":["图像输出端子位于机身右侧。"],"tests":[{"question":"图像输出端子在机身哪一侧？","expected":"supports"},{"question":"图像输入端子在机身哪一侧？","expected":"rejected"}]},{"id":"N16","group":"属性","title":"开关数量","lines":["底座有两个开关，可用来切换灯光。"],"tests":[{"question":"底座总共有几个开关？","expected":"supports"},{"question":"底座能切换的灯光颜色有几种？","expected":"rejected"}]},{"id":"N17","group":"前提","title":"装纸步骤","lines":["打印标签之前必须合上纸仓盖。"],"tests":[{"question":"没合上纸仓盖就可以打印标签吗？","expected":"refutes"},{"question":"合上纸仓盖是不是就能保证打印标签成功？","expected":"rejected"}]},{"id":"N18","group":"前提","title":"免装插件","lines":["导出文本不需要安装扩展插件。"],"tests":[{"question":"没有安装扩展插件可以导出文本吗？","expected":"supports"},{"question":"导出图片也可以不装扩展插件吗？","expected":"rejected"}]},{"id":"N19","group":"前提","title":"充电时操作","lines":["只能在充电线拔出后拆卸保护套。"],"tests":[{"question":"充电线还接着就能拆保护套吗？","expected":"refutes"},{"question":"拆掉保护套之前应当拔出什么？","expected":"supports"}]},{"id":"N20","group":"前提","title":"同时使用","lines":["开启延时拍摄时不能同时启用连拍。"],"tests":[{"question":"延时拍摄与连拍能同时开吗？","expected":"refutes"},{"question":"只关闭了延时拍摄就一定能成功连拍吗？","expected":"rejected"}]},{"id":"N21","group":"冲突","title":"休眠时更新","lines":["休眠时允许更新固件。","休眠时禁止更新固件。"],"tests":[{"question":"休眠状态可以更新固件吗？","expected":"conflict"},{"question":"设备唤醒后可以更新固件吗？","expected":"rejected"}]},{"id":"N22","group":"冲突","title":"回看方向","lines":["支持回看本地录像。","不支持回看本地录像。"],"tests":[{"question":"能回看本地录像吗？","expected":"conflict"},{"question":"可以回看云端录像吗？","expected":"rejected"}]},{"id":"N23","group":"冲突","title":"附件拷贝","lines":["允许向移动硬盘复制附件。","禁止向移动硬盘复制附件。"],"tests":[{"question":"附件可以复制到移动硬盘里吗？","expected":"conflict"},{"question":"能否从移动硬盘读取附件？","expected":"rejected"}]},{"id":"N24","group":"冲突","title":"静音按法","lines":["短按音量键允许静音。","短按音量键禁止静音。","长按音量键允许静音。"],"tests":[{"question":"短按音量键能静音吗？","expected":"conflict"},{"question":"长按音量键能静音吗？","expected":"supports"}]}]}},"matrix":{"base":{"correct":2124,"failures":{"certainty":24,"conflict":42,"dual":14,"duration":480,"motion":16,"scope":48}},"full":{"correct":2748,"failures":{}},"no_conflict":{"correct":2706,"failures":{"conflict":42}},"no_duration":{"correct":2254,"failures":{"dual":14,"duration":480}},"no_motion":{"correct":2732,"failures":{"motion":16}},"no_scope":{"correct":2676,"failures":{"certainty":24,"scope":48}}},"production":false,"requests":0,"seal":"18305eb88e0ea199f977a9184ab40a8b6a4a69fe8523bc6d3f6f679ada11b1b5"}</script>
+<script>"use strict";
+(() => {
+  const el = id => document.getElementById(id);
+  const data = JSON.parse(el("data").textContent);
+  const decisions = {supports:"有依据", refutes:"明确限制", conflict:"原文冲突", rejected:"证据不足"};
+  const effects = {allow:"允许", block:"限制", fact:"事实", outside:"不适用", unclear:"不确定"};
+  const states = {all:"全部", gain:"改对", miss:"未解决", same:"未改变"};
+  const labels = {base:"关闭全部新增规则", full:"完整候选", no_scope:"去掉范围与先决条件",
+    no_duration:"去掉时长核对", no_conflict:"去掉正反核对", no_motion:"去掉动作方向"};
+  const explanations = {
+    within:"把问题和原文的时长换成同一单位，数值符合界限。这里只确认时长，不保证操作结果。",
+    beyond:"换算到同一单位后，数值未达到下限或已超过上限。原来的事实标签不足以判为符合。",
+    inconsistent_limit:"1.25 分钟等于 75 秒，恰好符合“不能超过”的要求。模型明确判为超限，复核只能退回，不能翻成支持。此题仍算错。",
+    certainty:"建议、可能性或必要条件，无法证明结果必然发生，也不能据此认定结果一定不会发生。",
+    action:"原文描述的动作和提问不同。即使两句原文互相矛盾，也无法回答另一项操作。",
+    part_total:"原文只限定单个部件。缺少部件总数与组合规则，无法推出整机总量。",
+    semantic:"本次沿用原语义复核结论。规则没有为这条证据增加新的推断。"
+  };
+  const node = (tag, text, cls) => {
+    const elem = document.createElement(tag);
+    if (text !== undefined) elem.textContent = text;
+    if (cls) elem.className = cls;
+    return elem;
+  };
+  function button(text, action, pressed, cls, key) {
+    const b = node("button", text, cls);
+    b.type = "button";
+    if (pressed !== undefined) b.setAttribute("aria-pressed", String(pressed));
+    if (key) b.id="control-"+key;
+    b.onclick = () => {
+      const keep = document.activeElement===b && key;
+      action();
+      if (keep) {
+        const replacement=el(b.id);
+        const focus = replacement && !replacement.disabled ? replacement : el("control-peer") || el("reset");
+        focus.focus({preventScroll:true});
+      }
+    };
+    return b;
+  }
+  const format = n => n.toLocaleString("zh-CN");
+  const mode = r => r.after !== r.target ? "miss" : r.before !== r.after ? "gain" : "same";
+  const badge = r => node("span",states[mode(r)],"pill "+mode(r));
+  function collect(batch) {
+    const group = data.groups[batch];
+    return group.full.rows.map((row,i) => {
+      const c = group.cases[Math.floor(i/2)];
+      return {...row, group:c.group, title:c.title, question:c.tests[i%2].question, lines:c.lines,
+        peer:group.full.rows[i%2 ? i-1 : i+1].id};
+    });
+  }
+  function filter(rows, state, group, text) {
+    const q = text.trim().toLowerCase();
+    return rows.filter(r => (state==="all" || state===mode(r)) && (!group || group===r.group)
+      && [r.id,r.title,r.question,...r.lines].some(line => line.toLowerCase().includes(q)));
+  }
+  let batch, rows, outcome, current;
+  function batchStats() {
+    const g = data.groups[batch].full, b = g.before, a = g.after;
+    el("summary").replaceChildren();
+    for (const [label, value] of [
+      ["答对 / 48 问", b.correct+" → "+a.correct], ["整对 / 24 对", b.pairs+" → "+a.pairs],
+      ["误肯定",b.false_allow+" → "+a.false_allow],["错误限制",b.false_block+" → "+a.false_block],
+      ["原对变错",String(g.losses.length)]
+    ]) {
+      const box=node("div",undefined,"metric");
+      box.append(node("small",label),node("b",value));
+      el("summary").append(box);
+    }
+    const counter = name => rows.filter(r => mode(r)===name).length;
+    el("legend").replaceChildren(...["gain","miss","same"].map(k => node("span",states[k]+" "+counter(k),k)));
+    el("method").textContent = batch==="15"
+      ? "Phase 15 没有保存历史消息摘要。两版在本次复演中重建的 48 份消息完全相同。"
+      : "Phase 17 的 48 份消息均与当时的摘要一致，两版收到相同原句和有序标签。";
+  }
+  function switchBatch(value) {
+    batch = value;
+    rows = collect(batch);
+    const picks = [...new Set(rows.map(r => r.group))];
+    el("group").replaceChildren(...["",...picks].map(s => {
+      const option = node("option",s || "全部主题");
+      option.value = s;
+      return option;
+    }));
+    el("batches").replaceChildren(...["15","17"].map(b =>
+      button("Phase "+b,()=>switchBatch(b),b===batch,"","batch-"+b)));
+    batchStats();
+    reset(rows.find(r => mode(r)==="gain")?.id);
+  }
+  function reset(id) {
+    outcome = "all";
+    el("search").value = "";
+    el("group").value = "";
+    current = id;
+    refresh(true);
+  }
+  function detail(row, index, visible) {
+    const area = el("details");
+    area.replaceChildren();
+    if (!row) {
+      area.append(node("p","没有匹配的问题。可以清空搜索或更换主题。","empty"),
+        button("显示全部题目",()=>reset(),undefined,"link","restore"));
+      return;
+    }
+    const head=node("div",undefined,"row");
+    head.append(node("span",row.id+"   /   "+row.group+"   ·   "+row.title,"tag"),badge(row));
+    const flow=node("div",undefined,"flow");
+    for (const [label,key] of [["原复核","before"],["加入规则","after"],["参考答案","target"]]) {
+      const card=node("div");
+      card.append(node("small",label),node("b",decisions[row[key]]));
+      flow.append(card);
+    }
+    area.append(head,node("h2",row.question),flow,node("h3","原文与模型标签"));
+    row.lines.forEach((text,j)=>{
+      const audit=row.audit[j];
+      const source=node("div",undefined,"quote");
+      const final = audit.final==="unknown" ? "不采纳" : decisions[audit.final];
+      source.append(node("p",text),node("small","原句 "+(j+1)+"　·　模型判为"+effects[audit.model]+
+        " ("+audit.model+")　→　复核后"+final));
+      area.append(source);
+    });
+    const note=node("div",undefined,"note "+mode(row));
+    note.append(node("b",mode(row)==="miss" ? "为什么仍未解决" : mode(row)==="gain" ? "为什么改判" : "判定依据"));
+    for (const rule of new Set(row.audit.map(a=>a.check))) note.append(node("p",explanations[rule] || rule));
+    const nav=node("div",undefined,"row nav");
+    const group=node("div",undefined,"row");
+    for (const [text,offset] of [["上一题",-1],["下一题",1]]) {
+      const adjacent=visible[index+offset];
+      const b=button(text,()=>{current=adjacent.id;refresh(true);},undefined,"","nav-"+offset);
+      b.disabled=!adjacent;
+      group.append(b);
+    }
+    nav.append(button("看同一原文的另一问 "+row.peer+" ↗",()=>reset(row.peer),undefined,"link","peer"),group);
+    area.append(note,nav);
+  }
+  function refresh(reveal) {
+    const visible=filter(rows,outcome,el("group").value,el("search").value);
+    const item=visible.find(r=>r.id===current) || visible[0];
+    current=item?.id;
+    el("count").textContent=visible.length+" / "+rows.length+" 问";
+    el("outcomes").replaceChildren(...Object.keys(states).map(k=>{
+      const n=filter(rows,k,"","").length;
+      return button(states[k]+" "+n,()=>{outcome=k;current=undefined;refresh(true);},k===outcome,"","outcome-"+k);
+    }));
+    const order = [0,1].flatMap(i=>rows.filter((_,j)=>j%2===i));
+    el("tiles").replaceChildren(...order.map(r=>{
+      const b=button("",()=>reset(r.id),r.id===current,"tile "+mode(r),"tile-"+r.id);
+      b.title=r.id+" · "+states[mode(r)]+" · "+r.question;
+      b.setAttribute("aria-label",b.title);
+      return b;
+    }));
+    const list=el("list");
+    const previous=list.scrollTop;
+    list.replaceChildren();
+    let picked;
+    for (const r of visible) {
+      const b=button("",()=>{current=r.id;refresh(false);},r.id===current,"","row-"+r.id);
+      const info=node("div",undefined,"row");
+      info.append(node("span",r.id,"id"),node("strong",r.title),badge(r));
+      b.append(info,node("p",r.question));
+      b.title=r.question;
+      list.append(b);
+      if (r.id===current) picked=b;
+    }
+    if (!picked) list.append(node("p","暂无结果","empty"));
+    list.scrollTop=previous;
+    if (picked && reveal) {
+      const delta=picked.getBoundingClientRect().top-list.getBoundingClientRect().top;
+      if (delta<0 || delta+picked.offsetHeight>list.clientHeight)
+        list.scrollTop+=delta-8;
+    }
+    detail(item, visible.indexOf(item), visible);
+  }
+  function matrix() {
+    const table=node("table");
+    const h=node("tr");
+    const titles=["规则组合","第 15 期 / 48","第 17 期 / 48","变换通过数","变换多错"];
+    for (const key of titles) h.append(node("th",key));
+    table.append(h);
+    for (const [key,name] of Object.entries(labels)) {
+      const tr=node("tr",undefined,key==="full"?"strong":"");
+      const score=data.matrix[key].correct;
+      const wrong=data.matrix.full.correct-score;
+      const counts=["15","17"].map(b=>data.groups[b].ablation[key].correct);
+      [name,...counts,format(score),wrong?"+"+wrong:"—"].forEach((value,i)=>{
+        const cell=node("td",String(value));
+        cell.setAttribute("data-label",titles[i]);
+        tr.append(cell);
+      });
+      table.append(tr);
+    }
+    const total=Object.values(data.categories).reduce((a,b)=>a+b,0);
+    el("matrix").append(node("p",format(total)+" 组独立变换 · 各组合使用相同输入。下表分列显示答对数量。","muted"),table);
+    el("checksum").textContent="封存摘要  "+data.seal;
+  }
+  el("search").oninput=el("group").onchange=()=>{current=undefined;refresh(true);};
+  el("reset").onclick=()=>reset();
+  matrix();
+  switchBatch("17");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "evaluation/bound_cases.py": "f6d7c98a5cbe15b47efb0625629d4c8a2f91ff99aca0135fb75cce105beeab81",
+  "evaluation/bound_metrics.py": "cc2b2a7b27915ad9056487485510f522abd404b6c31837e7b9aba3df17d65ac1",
+  "evaluation/data/bound_pairs_v1.json": "d32047d8f4e5423cb162328fe1c58cd4c4ef77eb9e54ca44c69caec275e230e3",
+  "evaluation/data/live_manual_v5.json": "606940029a1dbb27c5bb342859a82da14509c36f409ab31165ea4020894f0062",
+  "services/constraint_review.py": "fe2263566c15f198c786233480c69b9c4070b3e4839923fecd5af819662d30ee",
+  "services/constraint_rules.py": "66d8c2257bb57bdd42e0ac8144d0327623b37b3e01b7016a2220b19557fa7105",
+  "services/constraint_values.py": "1e1dfbb50b7231a3a7e5e6341d2e1855f1ddc5edd0fa7608765d196de906df70",
+  "test/live_phase14_probe.py": "82a8533b9866380791c780231a2a9e11e716d4cc337af143c39f2b3107e79df8"
+}

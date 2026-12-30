@@ -3,7 +3,8 @@
 定义完整的查询状态结构和辅助函数。
 """
 
-from typing import TypedDict, List
+from typing import Annotated, TypedDict, List, NotRequired
+from .retrieval.merge import merge_events
 import copy
 
 
@@ -13,8 +14,23 @@ class QueryGraphState(TypedDict):
     Attributes:
     各个属性的结构
     """
+    accessories: NotRequired[list]
+    entities: NotRequired[list]
+    eval_overrides: NotRequired[dict]
+    visible_evidence: NotRequired[list]
+    omitted: NotRequired[dict]
+    embedding_status: NotRequired[dict]
+    hyde_status: NotRequired[dict]
+    kg_status: NotRequired[dict]
+    web_status: NotRequired[dict]
+    retrieval_deadline: NotRequired[float]
+    outcome: NotRequired[str]
+    error_code: NotRequired[str]
+    usage: NotRequired[dict]
+    evaluation: NotRequired[bool]  # 隔离评测禁止会话副作用
     session_id: str # 会话ID
     task_id:str # 任务ID
+    assistant_message_id: NotRequired[str]
     message_id: str # 消息ID
     original_query: str # 原始查询
     embedding_chunks: list # 已向量化的切片
@@ -95,3 +111,12 @@ def get_default_state() -> QueryGraphState:
 
 
 graph_default_state = DEFAULT_STATE
+
+
+class GovernedState(QueryGraphState, total=False):
+    """候选图独有通道，不改变全局默认图的字段集合。"""
+    retrieval_request: dict
+    retrieval_events: Annotated[dict, merge_events]
+    retrieval_usage: dict
+    evidence_pool: dict
+    task_rankings: dict

@@ -1,0 +1,28 @@
+{
+  "stage": "judge",
+  "model": "deepseek-flash",
+  "start": "2026-12-29T12:31:10.653194+00:00",
+  "end": "2026-12-29T12:32:08.044134+00:00",
+  "identity": {
+    "protocol": "3ca27c6a5c008370531e5da2331a17a4cb5f0f9c6265a293e772898e6ca4d8c8",
+    "cases": "37207b6afc5c8f25ce0c1a1ade5fe1ca54e899a4b4dbb3213d4fd7e0f154d339",
+    "controls": "4b050e8c43ab02fa737b762b5097b3436bb56ad9c0742122e2215861bdbe73b3",
+    "corpus": "171988d1d810791c1b32f295aa3637dbace793e23e7f8e3576d4bac0713081f6",
+    "owners": "85323e8b07b5fee5566be451dc628b0a36ee09214f988a063da81613ef644d65",
+    "exposed": "32505ce117d767183a2cf42eb3fa433fd3a883579c97bff52039279d71090301",
+    "facts": "1cab460cb3183bf9fd700ddc722a959b17e382b49bd06a7d07a5d4d3d94cfcc2"
+  },
+  "positions": 48,
+  "expected": 48,
+  "stop": null,
+  "complete": true,
+  "preflight": [
+    {
+      "name": "011.json",
+      "before": 0
+    }
+  ],
+  "limit": 48,
+  "sent": 45,
+  "sha256": "389663db0d92ff9105e4ab3cc4132149755b5b98a36ad4b253bdcd4abb0f0944"
+}

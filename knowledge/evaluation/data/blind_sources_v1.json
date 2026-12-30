@@ -1,0 +1,134 @@
+[
+  {
+    "tag": "DJ01",
+    "name": "osmo-pocket-3",
+    "source": "https://www.dji.com/cn/downloads/products/osmo-pocket-3",
+    "url": "https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/pocket-3/DJI_Osmo_Pocket_3_User_Manual_v1.0_chs.pdf",
+    "sha256": "a92e16ea3b01efd3e88016f9d2b1e364f7fe0bcb8588115445e40d3fe9bfea00",
+    "size": 6789383,
+    "item": "DJI Osmo Pocket 3",
+    "pages": 38,
+    "extract": "87638d6cce3e7cd3417da3ac9acd5da02d73a1bae0de5dfb8ccaaf9309441ff8"
+  },
+  {
+    "tag": "DJ02",
+    "name": "osmo-action-5-pro",
+    "source": "https://www.dji.com/cn/downloads/products/osmo-action-5-pro",
+    "url": "https://dl.djicdn.com/downloads/DJI_Osmo_Action_5_Pro/UM/20250627/DJI_Osmo_Action_5_Pro_User_Manual_v1.0_chs.pdf",
+    "sha256": "b67d189df05433f1703568b740af3fbedb1d33e6810a701bc44b1e218be3e6b7",
+    "size": 2931090,
+    "item": "DJI Osmo Action 5 Pro",
+    "pages": 35,
+    "extract": "1d5aa230a4457f93f329070395a1b8b5fcadba9947ea5b282872c86a8d79e766"
+  },
+  {
+    "tag": "DJ03",
+    "name": "osmo-action-4",
+    "source": "https://www.dji.com/cn/downloads/products/osmo-action-4",
+    "url": "https://dl.djicdn.com/downloads/DJI_Osmo_Action_4/UM/20230906/DJI_Osmo_Action_4_User_Manual_v1.2_chs.pdf",
+    "sha256": "f97d541e5d618539ca2721180a6f5ba7faf5332dd30951a721835e203973b383",
+    "size": 6507996,
+    "item": "DJI Osmo Action 4",
+    "pages": 34,
+    "extract": "39aa45f9bacc83b3931804bc02767e96bb1ccfe7bae82ccf903b7c17b06e1468"
+  },
+  {
+    "tag": "DJ05",
+    "name": "osmo-mobile-6",
+    "source": "https://www.dji.com/cn/downloads/products/osmo-mobile-6",
+    "url": "https://dl.djicdn.com/downloads/DJI_Osmo_Mobile_6/UM/20260520/Osmo_Mobile_6_User_Manual_V1.8_zh-cn.pdf",
+    "sha256": "11d5f413575ba245943c9c4724fe23c5f3577ddc5100d07df279a8f1f02ae4c8",
+    "size": 5383251,
+    "item": "DJI Osmo Mobile 6",
+    "pages": 22,
+    "extract": "f36cf6a1c78d1bee6d4148e6f03d5011599a965e2cf81293d3c3c6b36f295020"
+  },
+  {
+    "tag": "DJ06",
+    "name": "osmo-mobile-se",
+    "source": "https://www.dji.com/cn/downloads/products/osmo-mobile-se",
+    "url": "https://dl.djicdn.com/downloads/DJI_Osmo_Mobile_SE/20260520/Osmo_Mobile_SE_User_Manual_v1.2_cn.pdf",
+    "sha256": "4bdd404f60ace5f8955d5abf319a706e1af46e5b6bccf1465ea633b257ca1669",
+    "size": 5160124,
+    "item": "DJI Osmo Mobile SE",
+    "pages": 18,
+    "extract": "d3c9c5c3b2408fc2f4b93a19d3cf66f16d7aa4c75b9a98b384974b31de87d269"
+  },
+  {
+    "tag": "DJ07",
+    "name": "osmo-mobile-7-series",
+    "source": "https://www.dji.com/cn/downloads/products/osmo-mobile-7-series",
+    "url": "https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/osmo-mobile-7-series/UM/20261202/Osmo_Mobile_7_Series_User_Manual_v1.6_zh-cn.pdf",
+    "sha256": "8f464b6325411c27710a65cb59f2ac473664384ad4cc5ef8aed3386195dca4bd",
+    "size": 7534971,
+    "item": "DJI Osmo Mobile 7 系列",
+    "pages": 29,
+    "extract": "738d59029bcc90df71e32b48333eccb773b8184773fbee8d2277e855f7d8f19e"
+  },
+  {
+    "tag": "DJ08",
+    "name": "mic",
+    "source": "https://www.dji.com/cn/downloads/products/mic",
+    "url": "https://dl.djicdn.com/downloads/DJI_Mic/DJI_Mic_User_Manual_v1.2_cn.pdf",
+    "sha256": "f8f117f87e9226840c111625390f989d8d39d22a4572e0bcc8b380893d9c632a",
+    "size": 2993203,
+    "item": "DJI Mic",
+    "pages": 14,
+    "extract": "3675e0fcd5aae8acb43d90dc2b807e35abd2f76ae0e0708f65f2196e3b0f3bea"
+  },
+  {
+    "tag": "DJ10",
+    "name": "mic-mini",
+    "source": "https://www.dji.com/cn/downloads/products/mic-mini",
+    "url": "https://dl.djicdn.com/downloads/DJI_Mic_Mini/20251230/DJI_Mic_Mini_User_Manual_CHS.pdf",
+    "sha256": "85c370206c4be902e12ccce75de578f1f3fbf18d654274caf44d1a5c62ceca31",
+    "size": 2027487,
+    "item": "DJI Mic Mini",
+    "pages": 17,
+    "extract": "aea027cb1f2d1c6f09794bdfd54074552faa3d3807376099221e40fc1637c4a4"
+  },
+  {
+    "tag": "DJ13",
+    "name": "rs-3-mini",
+    "source": "https://www.dji.com/cn/downloads/products/rs-3-mini",
+    "url": "https://dl.djicdn.com/downloads/DJI_RS_3_Mini/UM/20230118/DJI_RS_3_Mini_User_Manual_V1.0_chs.pdf",
+    "sha256": "2246ecd4db8b8b5443e64fe7311e509b360a439f412c9960b8e33664855d067f",
+    "size": 30942773,
+    "item": "DJI RS 3 Mini",
+    "pages": 42,
+    "extract": "63fde69bcd0567c9c7a7a688c8deac6fc1c27dc4fef33e559008fb535c896549"
+  },
+  {
+    "tag": "DJ14",
+    "name": "rs-4-mini",
+    "source": "https://www.dji.com/cn/downloads/products/rs-4-mini",
+    "url": "https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/rs-4-mini/2026/RS4_Mini_User_Manual_chs.pdf",
+    "sha256": "b1bb3999ca3a7120707cffea4a20a78857bbff37f27f0f4f9dfdfb7dbc34e77c",
+    "size": 17319752,
+    "item": "DJI RS 4 Mini",
+    "pages": 31,
+    "extract": "57a7401c4f44f32a47edb7018921e0d25d7c6046fa6cd3bf41d30aa4c4d8df3e"
+  },
+  {
+    "tag": "DJ16",
+    "name": "rs-4",
+    "source": "https://www.dji.com/cn/downloads/products/rs-4",
+    "url": "https://terra-1-g.djicdn.com/6189933d30024fc1b331bffe4fe41837/rs-4-series/2026/DJI_RS_4_series_User_Manual_v1.0_chs.pdf",
+    "sha256": "f43eec0b470589ae8df7829f8fccbc5fa170c14c0d3d26e76abe64d4736640ef",
+    "size": 31206898,
+    "item": "DJI RS 4 系列",
+    "pages": 54,
+    "extract": "a8b2de1557082536184b9cb8419321c228c3a67cc51e390c9145ba916dec9a7a"
+  },
+  {
+    "tag": "DJ17",
+    "name": "osmo-action-6",
+    "source": "https://www.dji.com/cn/downloads/products/osmo-action-6",
+    "url": "https://dl.djicdn.com/downloads/DJI_Osmo_Action_6/UM/1104/DJI_Osmo_Action_6_User_Manual_v1.0_zh-cn.pdf",
+    "sha256": "5f3d75d2bc6db1d99f0f12ceb8b76bc322a352e64942a69a4bc5ab8e3272bbd3",
+    "size": 808304,
+    "item": "DJI Osmo Action 6",
+    "pages": 22,
+    "extract": "c0faf868120849521f3831acfb05926d5fe6ba971e242e35973e23d981e030a0"
+  }
+]

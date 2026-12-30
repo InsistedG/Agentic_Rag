@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>掌柜智库 · 设备核验</title>
+<style>
+:root{--ink:#202d2a;--dim:#657670;--line:#dfe7e3;--green:#0c775e;--pale:#e3f4ec;
+  font:15px/1.65 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}
+body,h1,h2,p,ol{margin:0}
+body{height:100dvh;display:grid;grid-template-columns:242px minmax(0,1fr);overflow:hidden}
+button,textarea,input{font:inherit;color:inherit}
+button{border:0;cursor:pointer;background:none;padding:0;text-align:left}
+button:disabled{cursor:default;opacity:.55}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #47af99;outline-offset:2px}
+button:not(:disabled):active{transform:translateY(1px)}
+svg{display:block}
+[hidden]{display:none!important}
+aside{background:#f3f7f5;display:flex;flex-direction:column;padding:23px 16px 18px;gap:18px;border-right:1px solid var(--line);min-height:0;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;padding:0 8px;letter-spacing:.5px}
+.new{border:1px solid #d2deda;box-shadow:0 1px 2px #193c2c09;background:white;color:#224a3c;
+  display:flex;justify-content:space-between;align-items:center;font-weight:600;padding:9px 14px;border-radius:10px}
+.new:hover{border-color:#70ab95}
+.section{color:var(--dim);font-size:12px;padding:4px 12px 8px;letter-spacing:.8px}
+nav{display:grid;gap:3px}
+nav button{display:flex;align-items:center;gap:12px;flex:1;min-height:41px;border-radius:9px;padding:7px 11px;font-size:14px}
+nav button span{font:12px/1.2 Consolas,monospace;background:#fff;border:1px solid #d6e3dc;color:#547369;
+  border-radius:5px;width:32px;padding:4px 0;text-align:center}
+nav button:hover,nav button[aria-pressed=true]{color:var(--green);background:#e2eee8}
+nav button[aria-pressed=true] span{background:#147b60;border-color:transparent;color:white}
+.note{margin-top:auto;border-top:1px solid #dce6e1;padding:15px 11px 0;font-size:12px;color:#60756b}
+.note b{color:#3c584e;font-size:13px;display:block;margin-bottom:5px}
+main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;min-height:0}
+header{padding:0 30px;min-height:70px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #edf1ef}
+header strong{font-size:15px}
+header label{margin-left:auto;font-size:13px;display:flex;align-items:center;color:#54665f;gap:8px;cursor:pointer}
+input[type=checkbox]{appearance:none;background:#c6d2cb;border-radius:20px;padding:3px;width:32px;height:19px;margin:0;cursor:pointer}
+input[type=checkbox]:before{content:"";display:block;width:13px;height:13px;background:#fff;border-radius:50%}
+input:checked[type=checkbox]{background:var(--green)}
+input:checked[type=checkbox]:before{transform:translateX(13px)}
+.tag{display:inline-flex;align-items:center;gap:6px;background:#edf6f1;color:#40745f;border-radius:6px;font-size:12px;padding:3px 9px}
+.tag:before{content:"";width:6px;height:6px;border-radius:50%;background:#3d9975}
+#menu,#veil{display:none}
+#scroll{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable both-edges}
+.inner{width:min(780px,100% - 64px);margin:0 auto}
+#home{text-align:center;min-height:100%;padding:28px 0;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#home>svg{width:325px;max-width:89%;margin-bottom:18px}
+h1{font-size:clamp(23px,2.45vw,32px);letter-spacing:-.4px;line-height:1.4;font-weight:700}
+#home p{color:var(--dim);margin-top:9px;font-size:14px}
+#suggest{display:grid;gap:10px;margin-top:26px;width:min(565px,100%)}
+#suggest button{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:13px;padding:12px 16px;font-size:14px}
+#suggest button:after{content:"↗";margin-left:auto;font-size:17px;color:#8fa099}
+#suggest button:hover{background:#f6faf7;border-color:#afd3c5}
+#suggest b{flex-shrink:0;color:var(--green);background:#e7f5ee;padding:3px 9px;font-size:12px;border-radius:6px}
+#suggest button:nth-child(2) b{color:#5a6592;background:#edf0fb}
+#suggest button:nth-child(3) b{color:#9a5e21;background:#fcf2df}
+#dialog{padding:7px 0 24px;overflow-wrap:anywhere}
+.user{margin:20px 0 25px auto;width:fit-content;max-width:90%;background:#eaf4ef;border-radius:17px 17px 4px 17px;padding:12px 17px;white-space:pre-wrap}
+article{padding:0 0 20px;border-bottom:1px solid #e9eeeb}
+.label{display:flex;gap:9px;align-items:center;font-weight:600;font-size:14px}
+.label svg{height:26px;width:26px}
+.content{margin:9px 0 0 35px}
+h2{font-size:17px;line-height:1.6}
+.content p{margin-top:10px}
+.proof{padding:11px 14px;margin:9px 0;border-left:3px solid #7ab59f;border-radius:2px 8px 8px 2px;background:#f5f8f6}
+.proof small{display:block;color:var(--dim);font-size:12px;margin-top:3px;user-select:all}
+.limit{background:#fff7ec;border-color:#d39541}
+details{margin:12px 0 0 35px;color:var(--dim);font-size:13px}
+summary{width:fit-content;cursor:pointer}
+ol{margin-top:6px;padding-left:23px}
+.live{color:var(--green);font-size:14px}
+footer{padding-top:10px}
+form{border:1px solid #cddbd4;border-radius:18px;padding:14px 14px 12px 18px;box-shadow:0 4px 22px #1841310c}
+form:focus-within{border-color:#67ab91;box-shadow:0 0 0 3px #e1f1ea}
+textarea{display:block;resize:none;width:100%;height:47px;line-height:23px;background:none;outline:none;border:0;padding:0}
+textarea::placeholder{color:#83938b}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.actions span{font-size:12px;color:#76867e}
+#send{display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 15px;border-radius:11px;background:var(--green);color:white;font-size:14px}
+#send:hover{background:#06614c}
+.disclaimer{color:#687971;font-size:12px;text-align:center;padding:10px 0 14px}
+@media(max-height:760px){#home>svg{width:242px;margin-bottom:13px}#suggest{margin-top:20px;gap:8px}#home{padding:16px 0}
+  header{min-height:60px}#suggest button{padding:9px 12px}aside{gap:14px}nav button{min-height:36px;padding:5px 11px}}
+@media(max-width:840px){
+  body{display:block}main{height:100%}aside{display:none}
+  #menu{display:block;font-size:22px;padding:3px}
+  body.open aside{display:flex;position:fixed;inset:0 auto 0 0;width:min(285px,85vw);z-index:3}
+  body.open #veil{display:block;position:fixed;inset:0;background:#163e354d;z-index:2}
+  header{padding:0 16px;min-height:58px;gap:9px}header strong{font-size:14px}
+  .inner{width:calc(100% - 34px)}#scroll{scrollbar-gutter:auto}
+  .content,details{margin-left:3px}#suggest button{font-size:13px;padding:10px;gap:8px}
+  .actions span{font-size:11px}#send{padding:8px 11px}#home p{font-size:13px}#home>svg{width:245px}
+  .tag{padding:1px 5px;font-size:11px}header label{font-size:12px;gap:5px}
+  textarea{font-size:16px}.disclaimer{padding:9px 0 12px}form{padding:11px 12px}
+}
+</style>
+</head>
+<body>
+<button id="veil" aria-label="收起场景"></button>
+<aside id="side">
+ <div class="brand">
+  <svg id="logo" width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+    <rect width="36" height="36" rx="11" fill="#0c775e"/>
+    <path d="M8 12 18 7l10 5-10 5zM8 18l10 5 10-5M8 24l10 5 10-5" stroke="white" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+  </svg>掌柜智库
+ </div>
+ <button class="new" id="reset">新对话 <svg width="17" height="17" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.7"><path d="M9 2v14M2 9h14"/></svg></button>
+ <section><div class="section">试一试</div><nav id="examples" aria-label="验收场景"></nav></section>
+ <div class="note"><b>模拟设备清单</b>H1 主机 · D1 至 D5 扩展坞<br>S1 屏接 VGA，S2 屏接 HDMI<br>目标为双屏 1080p 75Hz</div>
+</aside>
+<main>
+ <header><button id="menu" aria-label="展开场景" aria-controls="side">☰</button><strong>设备核验</strong><span class="tag">离线模拟</span><label>实时进度<input id="stream" type="checkbox" checked></label></header>
+ <div id="scroll">
+  <div class="inner" id="home">
+   <svg viewBox="0 0 340 124" fill="none" aria-hidden="true">
+    <defs>
+     <pattern id="grid" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#c8dcd4"/></pattern>
+     <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#e8f7ea"/><stop offset="1" stop-color="#a2e3cf"/></linearGradient>
+    </defs>
+    <rect x="8" y="3" width="324" height="118" fill="url(#grid)"/>
+    <g stroke="#528877" stroke-width="2" stroke-linejoin="round">
+     <path d="M97 83h24q8 0 8-8V65h20m33-1h12q7 0 7-7V34h25m-25 22v36h35" stroke-dasharray="4 3"/>
+     <rect x="25" y="38" width="83" height="55" rx="5" fill="white"/>
+     <rect x="30" y="43" width="73" height="45" rx="2" stroke="none" fill="url(#glass)"/>
+     <path d="m17 93 99 0-7 6H24z" fill="#ecf8f2"/>
+     <path d="m53 66 9 8 18-19" stroke="#188466" stroke-linecap="round" stroke-width="3.5"/>
+     <rect x="143" y="49" width="41" height="31" rx="6" fill="white"/>
+     <path d="M149 60h12m5 0h10m-27 9h6m5 0h5" stroke="#267b61" stroke-linecap="round"/>
+     <circle cx="175" cy="69" r="2" fill="#efb05a" stroke="none"/>
+     <rect x="225" y="10" width="74" height="47" rx="5" fill="#fff"/>
+     <rect x="230" y="15" width="64" height="37" rx="1.5" fill="url(#glass)" stroke="none"/>
+     <path d="M250 64h24m-12 0v-7M263 115h24m-12 0v-7" stroke-linecap="round"/>
+     <rect x="238" y="69" width="74" height="39" rx="5" fill="white"/>
+     <rect x="243" y="74" width="64" height="29" rx="1.5" fill="#f9eace" stroke="none"/>
+     <path d="m236 42 12-12 8 7 16-12 14 10" stroke="#4eb99a" stroke-linecap="round"/>
+     <path d="M249 95h8v-9h10v9h10V81h10v14h14" stroke="#cf904a" stroke-linecap="round"/>
+    </g>
+   </svg>
+   <h1>这套设备能一起用吗？</h1>
+   <p>对照模拟手册，逐项核实接口、连接方式和输出条件。</p>
+   <div id="suggest"></div>
+  </div>
+  <section class="inner" id="dialog" aria-label="对话" aria-live="polite" hidden></section>
+ </div>
+ <footer class="inner">
+  <form id="form">
+   <textarea id="question" aria-label="输入问题" placeholder="输入设备型号和想核实的问题…" maxlength="2000" required></textarea>
+   <div class="actions"><span>Enter 发送　Shift + Enter 换行</span>
+    <button id="send" type="submit">发送<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M8 14V2m-5 5 5-5 5 5"/></svg></button>
+   </div>
+  </form>
+  <div class="disclaimer">仅使用虚构资料 · 刷新后不保留对话 · 请勿输入真实信息</div>
+ </footer>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const make = (tag,cls,value) => {
+  const node = document.createElement(tag);
+  if(cls) node.className = cls;
+  if(value) node.textContent = value;
+  return node;
+};
+const examples = [
+  ['D1','双屏互斥','H1 通过 D1 同时连接 S1 和 S2，1080p 75Hz 可行吗？'],
+  ['D2','可行接法','H1 通过 D2 同时连接 S1 和 S2，1080p 75Hz 可行吗？'],
+  ['D3','资料不足','H1 通过 D3 同时连接 S1 和 S2，1080p 75Hz 可行吗？'],
+  ['D4','定向补查','H1 通过 D4 同时连接 S1 和 S2，1080p 75Hz 可行吗？'],
+  ['D5','证据冲突','H1 通过 D5 同时连接 S1 和 S2，1080p 75Hz 可行吗？'],
+  ['?','缺少型号','H1 通过扩展坞同时连接 S1 和 S2，1080p 75Hz 可行吗？'],
+  ['A1','单品查参','A1 有哪些接口？'],
+  ['B2','接口对比','对比 A1 和 B2 的接口'],
+  ['T1','模拟故障','T1 有哪些接口？']
+];
+let busy = false, session;
+const field=el('question'), dialog=el('dialog'), home=el('home'), pane=el('scroll');
+const bottom = () => { pane.scrollTop=pane.scrollHeight; };
+function toggleMenu(show) {
+  document.body.classList.toggle('open',show);
+  el('menu').setAttribute('aria-expanded',String(show));
+}
+el('menu').onclick=()=>toggleMenu(true);
+el('veil').onclick=()=>toggleMenu(false);
+document.addEventListener('keydown',event=>{if(event.key==='Escape')toggleMenu(false);});
+function sample(index){
+  if(busy) return;
+  toggleMenu(false);
+  field.value=examples[index][2];
+  el('form').requestSubmit();
+}
+examples.forEach(([code,name,q],index)=>{
+  const button=make('button');
+  button.append(make('span','',code),document.createTextNode(name));
+  button.title=q;
+  button.setAttribute('aria-label',name);
+  button.onclick=()=>sample(index);
+  el('examples').append(button);
+});
+for(const [index,title] of [[0,'兼容性'],[7,'对比'],[3,'补查']]){
+  const button=make('button');
+  button.append(make('b','',title),document.createTextNode(examples[index][2]));
+  button.onclick=()=>sample(index);
+  el('suggest').append(button);
+}
+function active(query){
+  Array.from(el('examples').children).forEach((item,i)=>{
+    item.setAttribute('aria-pressed',String(examples[i][2]===query));
+  });
+}
+function lock(value){
+  busy=value;
+  document.querySelectorAll('#examples button,#suggest button,#send,#reset,#stream').forEach(b=>b.disabled=value);
+  field.readOnly=value;
+}
+el('reset').onclick=()=>{
+  if(busy) return;
+  toggleMenu(false);
+  session=undefined;
+  active('');
+  dialog.replaceChildren();
+  dialog.hidden=true;
+  home.hidden=false;
+  field.value='';
+  field.focus();
+};
+function render(body,reply) {
+  const lines=reply.split('\n').map(s=>s.trim()).filter(Boolean);
+  body.replaceChildren(make('h2','',lines.shift()||'没有可显示的结果'));
+  for(const line of lines){
+    const parts=proofParts(line);
+    if(!parts){ body.append(make('p','',line)); continue; }
+    const proof=make('div',/不支持|不能|互斥/.test(parts[1])?'proof limit':'proof',parts[1]);
+    proof.append(make('small','',parts[2]));
+    body.append(proof);
+  }
+}
+function proofParts(line){
+  // 与多轮页一致，按原十进制串显示并校验有符号 INT64。
+  const parts=line.match(/^(.+)〔([^〔〕]+ · 原片 (0|-?[1-9][0-9]{0,18}))〕$/u);
+  if(!parts)return null;
+  const digits=parts[3].replace(/^-/, '');
+  const limit=parts[3].startsWith('-')?'9223372036854775808':'9223372036854775807';
+  return digits.length===19&&digits>limit ? null : parts;
+}
+function subscribe(task, progress){
+  return new Promise((resolve,reject)=>{
+    const stream=new EventSource('/stream/'+encodeURIComponent(task));
+    let done=false;
+    function finish(result){
+      if(done) return;
+      done=true;
+      clearTimeout(timer);
+      stream.close();
+      if(result) resolve(result); else reject(new Error('disconnected'));
+    }
+    const timer=setTimeout(()=>finish(null),35000);
+    stream.addEventListener('progress',e=>{
+      if(done)return;
+      try{progress(JSON.parse(e.data));}catch{finish(null);}
+    });
+    stream.addEventListener('final',e=>{
+      try{finish(JSON.parse(e.data));}catch{finish(null);}
+    });
+    stream.onerror=()=>finish(null);
+  });
+}
+const stages=new Set(['路径与取证','核对必要条件','定向补查 1','定向补查 2','复核条件 1',
+  '复核条件 2','重排剩余任务','整理可见证据','核验陈述和来源','答案已核验','保守退出']);
+const safeStages=items=>Array.isArray(items)?items.filter(s=>stages.has(s)):[];
+// 独立页只接收 DecisionService 的确定性渲染。普通问候和澄清不具有发布资料的资格。
+const titles=new Map([
+  ['yes','指定条件下可行。以下必要条件都有资料支持。'],
+  ['no','指定接法不可行。至少一个必要条件不满足。'],
+  ['facts','已核实的接口规格'],['unknown','资料不足，尚无法确认。'],
+  ['conflict','资料冲突，尚无法确认。请核对对应版本的手册。']
+]);
+const missing=new Set(['连续书写的设备型号和模式数值','要对比的另一款型号','B系列（B1 或 B2）',
+  '扩展坞型号','演示目录内的双屏接法','目标分辨率','刷新率','双屏接法及附加条件',
+  '演示目录内的查询目标（如 A1 有哪些接口）','商品']);
+function publishable(result){
+  const {status,error,outcome,answer,done_list:steps,running_list:running}=result;
+  if(status!=='completed'||error!==''||typeof answer!=='string'||!Array.isArray(steps)||
+     !Array.isArray(running)||running.length)return false;
+  const verified=steps.includes('答案已核验'), fallback=steps.includes('保守退出');
+  if(fallback)return !verified&&outcome==='unknown'&&answer==='资料未通过核验，尚无法确认。';
+  if(!verified){
+    if(outcome==='direct')return answer==='你好，可以问我设备接口和双屏接法。';
+    const match=answer.match(/^请补充或确认(.+)。$/u);
+    return outcome==='clarify'&&match&&match[1].split('、').every(s=>missing.has(s)||/^[A-Z]\d{1,3}$/.test(s));
+  }
+  const [title,...lines]=answer.split(/\n\n/);
+  if(titles.get(outcome)!==title||!lines.length)return false;
+  let refs=0;
+  for(const line of lines){
+    if(proofParts(line)){refs++;continue;}
+    if(!/^[A-Z]\d{1,3} 的(?:资料暂时无法读取，请稍后重试|[^〔〕。\r\n]+(?:受上下文长度限制，本次省略|未找到适用依据))。$/u.test(line))
+      return false;
+  }
+  return outcome==='unknown'||refs>0;
+}
+field.addEventListener('keydown',e=>{
+  if(e.key==='Enter' && !e.shiftKey && !e.isComposing){
+    e.preventDefault();
+    if(!busy)el('form').requestSubmit();
+  }
+});
+el('form').onsubmit=async e=>{
+  e.preventDefault();
+  const query=field.value.trim();
+  if(!query || busy) return;
+  active(query);
+  lock(true);
+  field.value='';
+  home.hidden=true;
+  dialog.hidden=false;
+  const card=make('article'), label=make('div','label'), logo=el('logo').cloneNode(true);
+  logo.removeAttribute('id');
+  label.append(logo,document.createTextNode('掌柜智库'));
+  const body=make('div','content'), live=make('div','live','正在核对问题…');
+  body.append(live);
+  const details=make('details'), info=make('summary'), list=make('ol');
+  details.append(info,list);
+  details.hidden=true;
+  card.append(label,body,details);
+  dialog.append(make('p','user',query),card);
+  bottom();
+  const progress=data=>{
+    const steps=safeStages(data.done_list), running=safeStages(data.running_list);
+    details.hidden=!steps.length;
+    info.textContent='查看处理过程 · '+steps.length+' 个阶段';
+    list.replaceChildren(...steps.map(s=>make('li','',s)));
+    if(running.length)live.textContent=running.join('、')+'…';
+    bottom();
+  };
+  try{
+    const streaming=el('stream').checked;
+    const response=await fetch('/query',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({query,session_id:session,is_stream:streaming}),signal:AbortSignal.timeout(35000)});
+    if(!response.ok){
+      if([401,403,404].includes(response.status))session=undefined;
+      throw new Error('request_failed');
+    }
+    const data=await response.json();
+    session=data.session_id;
+    const result=streaming ? await subscribe(data.task_id,progress) : data;
+    if(!publishable(result)) throw new Error('not_completed');
+    progress(result);
+    render(body,result.answer);
+  }catch{
+    body.replaceChildren(make('h2','','本次查询未完成'),make('p','','请稍后重试，或选择其他样例。'));
+  }finally{
+    lock(false);
+    bottom();
+    if(window.innerWidth>840)field.focus();
+  }
+};
+</script>
+</body>
+</html>

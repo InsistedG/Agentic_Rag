@@ -1,0 +1,21 @@
+{
+  "model": "deepseek-flash",
+  "ready": false,
+  "checks": [
+    {
+      "name": "short",
+      "correct": false,
+      "events": [
+        {
+          "start": "2026-12-29T12:00:32.300454+00:00",
+          "sent": true,
+          "status": 200,
+          "head_ms": 243.383,
+          "usage": null,
+          "outcome": "body_timeout",
+          "ms": 14005.013
+        }
+      ]
+    }
+  ]
+}

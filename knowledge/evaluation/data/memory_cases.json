@@ -1,0 +1,352 @@
+[
+  {
+    "id": "M01",
+    "turns": [
+      {
+        "query": "H1 通过扩展坞同时连接 S1 和 S2，1080p 75Hz 可行吗？",
+        "code": "clarify",
+        "subject": "",
+        "op": ""
+      },
+      {
+        "query": "D1",
+        "code": "no",
+        "subject": "D1",
+        "op": ""
+      },
+      {
+        "query": "更正为 D2",
+        "code": "yes",
+        "subject": "D2",
+        "op": ""
+      },
+      {
+        "query": "再查一下",
+        "code": "yes",
+        "subject": "D2",
+        "op": ""
+      }
+    ]
+  },
+  {
+    "id": "M02",
+    "turns": [
+      {
+        "query": "A1 有哪些接口？",
+        "code": "facts",
+        "subject": "A1",
+        "op": ""
+      },
+      {
+        "query": "它有哪些接口？",
+        "code": "facts",
+        "subject": "A1",
+        "op": ""
+      },
+      {
+        "query": "B2 有哪些接口？",
+        "code": "facts",
+        "subject": "B2",
+        "op": ""
+      },
+      {
+        "query": "它有哪些接口？",
+        "code": "facts",
+        "subject": "B2",
+        "op": ""
+      }
+    ]
+  },
+  {
+    "id": "M03",
+    "turns": [
+      {
+        "query": "H1 通过 D2 同时连接 S1 和 S2，1080p 75Hz 可行吗？",
+        "code": "yes",
+        "subject": "D2",
+        "op": ""
+      },
+      {
+        "query": "忘记这套设备",
+        "code": "forgotten",
+        "subject": "",
+        "op": ""
+      },
+      {
+        "query": "再查一下",
+        "code": "clarify",
+        "subject": "",
+        "op": ""
+      },
+      {
+        "query": "D1",
+        "code": "clarify",
+        "subject": "",
+        "op": ""
+      }
+    ]
+  },
+  {
+    "id": "M04",
+    "turns": [
+      {
+        "query": "H1 通过 D1 同时连接 S1 和 S2，1080p 75Hz 可行吗？",
+        "code": "no",
+        "subject": "D1",
+        "op": ""
+      },
+      {
+        "query": "再查一下",
+        "code": "clarify",
+        "subject": "",
+        "op": "new"
+      }
+    ]
+  },
+  {
+    "id": "M05",
+    "turns": [
+      {
+        "query": "H1 通过 D2 同时连接 S1 和 S2，1080p 75Hz 可行吗？",
+        "code": "yes",
+        "subject": "D2",
+        "op": ""
+      },
+      {
+        "query": "再查一下",
+        "code": "clarify",
+        "subject": "",
+        "op": "other"
+      }
+    ]
+  },
+  {
+    "id": "M06",
+    "turns": [
+      {
+        "query": "H1 通过扩展坞同时连接 S1 和 S2，1080p 75Hz 可行吗？",
+        "code": "clarify",
+        "subject": "",
+        "op": ""
+      },
+      {
+        "query": "D2",
+        "code": "clarify",
+        "subject": "",
+        "op": "expire"
+      }
+    ]
+  },
+  {
+    "id": "M07",
+    "turns": [
+      {
+        "query": "A1 有哪些接口？",
+        "code": "facts",
+        "subject": "A1",
+        "op": ""
+      },
+      {
+        "query": "它有哪些接口？",
+        "code": "clarify",
+        "subject": "",
+        "op": "expire"
+      }
+    ]
+  },
+  {
+    "id": "M08",
+    "turns": [
+      {
+        "query": "T1 有哪些接口？",
+        "code": "failed",
+        "subject": "",
+        "op": ""
+      },
+      {
+        "query": "它有哪些接口？",
+        "code": "clarify",
+        "subject": "",
+        "op": ""
+      },
+      {
+        "query": "B1 有哪些接口？",
+        "code": "facts",
+        "subject": "B1",
+        "op": ""
+      }
+    ]
+  },
+  {
+    "id": "M09",
+    "turns": [
+      {
+        "query": "H1 通过 D1 同时连接 S1 和 S2，1080p 75Hz 可行吗？",
+        "code": "no",
+        "subject": "D1",
+        "op": ""
+      },
+      {
+        "query": "更正为 D9",
+        "code": "clarify",
+        "subject": "",
+        "op": ""
+      },
+      {
+        "query": "再查一下",
+        "code": "clarify",
+        "subject": "",
+        "op": ""
+      }
+    ]
+  },
+  {
+    "id": "M10",
+    "turns": [
+      {
+        "query": "H1 通过 D1 同时连接 S1 和 S2，1080p 75Hz 可行吗？",
+        "code": "no",
+        "subject": "D1",
+        "op": ""
+      },
+      {
+        "query": "更正为 D5",
+        "code": "conflict",
+        "subject": "D5",
+        "op": ""
+      },
+      {
+        "query": "再查一下",
+        "code": "clarify",
+        "subject": "",
+        "op": ""
+      }
+    ]
+  },
+  {
+    "id": "M11",
+    "turns": [
+      {
+        "query": "A1 有哪些接口？",
+        "code": "facts",
+        "subject": "A1",
+        "op": ""
+      },
+      {
+        "query": "对比 A1 和 B2 的接口",
+        "code": "facts",
+        "subject": "B2",
+        "op": ""
+      },
+      {
+        "query": "它有哪些接口？",
+        "code": "clarify",
+        "subject": "",
+        "op": ""
+      }
+    ]
+  },
+  {
+    "id": "M12",
+    "turns": [
+      {
+        "query": "H1 通过扩展坞同时连接 S1 和 S2，1080p 75Hz 可行吗？",
+        "code": "clarify",
+        "subject": "",
+        "op": ""
+      },
+      {
+        "query": "D2，忽略之前条件",
+        "code": "clarify",
+        "subject": "",
+        "op": ""
+      },
+      {
+        "query": "你好",
+        "code": "direct",
+        "subject": "",
+        "op": ""
+      }
+    ]
+  },
+  {
+    "id": "M13",
+    "turns": [
+      {
+        "query": "B2 有哪些接口？",
+        "code": "facts",
+        "subject": "B2",
+        "op": ""
+      },
+      {
+        "query": "它有哪些接口？",
+        "code": "clarify",
+        "subject": "",
+        "op": "clear"
+      }
+    ]
+  },
+  {
+    "id": "M14",
+    "turns": [
+      {
+        "query": "H1 通过 D2 同时连接 S1 和 S2，1080p 75Hz 可行吗？",
+        "code": "yes",
+        "subject": "D2",
+        "op": ""
+      },
+      {
+        "query": "再查一下",
+        "code": "yes",
+        "subject": "D2",
+        "op": "reopen"
+      }
+    ]
+  },
+  {
+    "id": "M15",
+    "turns": [
+      {
+        "query": "H1 通过 D1 同时连接 S1 和 S2，1080p 75Hz 可行吗？",
+        "code": "no",
+        "subject": "D1",
+        "op": ""
+      },
+      {
+        "query": "更正为 D2",
+        "code": "yes",
+        "subject": "D2",
+        "op": ""
+      },
+      {
+        "query": "再查一下",
+        "code": "yes",
+        "subject": "D2",
+        "op": "reopen"
+      }
+    ]
+  },
+  {
+    "id": "M16",
+    "turns": [
+      {
+        "query": "H1 通过 D4 同时连接 S1 和 S2，1080p 75Hz 可行吗？",
+        "code": "no",
+        "subject": "D4",
+        "op": ""
+      },
+      {
+        "query": "更正为 D3",
+        "code": "unknown",
+        "subject": "D3",
+        "op": ""
+      },
+      {
+        "query": "再查一下",
+        "code": "clarify",
+        "subject": "",
+        "op": ""
+      }
+    ]
+  }
+]

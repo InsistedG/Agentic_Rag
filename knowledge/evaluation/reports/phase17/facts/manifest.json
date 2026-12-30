@@ -1,0 +1,38 @@
+{
+  "stage": "facts",
+  "model": "deepseek-flash",
+  "start": "2026-12-29T19:11:08.205964+00:00",
+  "end": "2026-12-29T19:17:38.609761+00:00",
+  "identity": {
+    "protocol": "f0a413ae78061581964a20f536a38733c9819a58115657da7693048aa4a9d3cc",
+    "previous": "6767037f2ee5738e80c26ddac53776dc154bda61b1fc249a63d823e7fdfe12bc",
+    "field": "7621e1a184c736089e547ce3fb8b148d1eb37f81a6fc5329e4180e6c76961dd2",
+    "cases": "97f7f3010668a8ee25650aeddf2b9219ced5b94d985d0889c917c5ad1ad4a6d2",
+    "pairs": "06d6fe2092061872c83f0ee13f2aeb9d4188b17b37c8bf9c19955eab42789795",
+    "history": "aab4ac078691b3ef82d61ed7d1ae844a963af6f54b1f7c4a5b52db9cdbac1135",
+    "corpus": "171988d1d810791c1b32f295aa3637dbace793e23e7f8e3576d4bac0713081f6",
+    "owners": "85323e8b07b5fee5566be451dc628b0a36ee09214f988a063da81613ef644d65"
+  },
+  "positions": 112,
+  "expected": 120,
+  "stop": "recovery_limit",
+  "postcheck": "verified",
+  "complete": false,
+  "preflight": [
+    {
+      "name": "002.json",
+      "before": 0
+    },
+    {
+      "name": "003.json",
+      "before": 108
+    },
+    {
+      "name": "004.json",
+      "before": 110
+    }
+  ],
+  "limit": 1440,
+  "sent": 352,
+  "sha256": "c1624111dbc90b7665e9c7c811c950ebe5ce762cef20322ab23730c22220a8c1"
+}

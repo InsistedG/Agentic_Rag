@@ -1,0 +1,16 @@
+{
+  "stage": "replica",
+  "model": "deepseek-flash",
+  "start": "2026-12-29T08:16:46.402183+00:00",
+  "cases": "0993dfe7a49aaeaf9f3b97272ca3b25180fd8f43b691e9fd717ea36a6fcdb2f8",
+  "corpus": "72f1ee0bdb4ab6d3925c97bae0a3148f7aa838d4fed1d39125425f9609a538e8",
+  "ownership": "154d9b47f05ca193af35839bde17b028d8fe4fbcd0c967afa375c4a6accbc7c1",
+  "limit": 1332,
+  "previous_calls": 108,
+  "end": "2026-12-29T08:20:25.350839+00:00",
+  "complete": false,
+  "positions": 26,
+  "expected": 120,
+  "stop": "missing_receipts",
+  "sha256": "e603b0106ea8a3a4ce2c8e847a1691e1c5e5b9396eafd9938eb8fbcae5ed732e"
+}
